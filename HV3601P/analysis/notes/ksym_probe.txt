@@ -1,0 +1,64 @@
+=== CMD: cat /proc/sys/kernel/kptr_restrict 2>/dev/null; echo ---
+cat /proc/sys/kernel/kptr_restrict 2>/dev/null; echo ---; echo __M''K__
+0
+---
+
+=== CMD: cat /proc/kallsyms 2>/dev/null | grep -i -E 'version|verinfo|cspver|backver' | head -80; echo ---END1
+cat /proc/kallsyms 2>/dev/null | grep -i -E 'version|verinfo|cspver|backver'
+ | head -80; echo ---END1; echo __M''K__
+/bin/sh: head: not found
+---END1
+
+=== CMD: cat /proc/modules 2>/dev/null; echo ---END2
+cat /proc/modules 2>/dev/null; echo ---END2; echo __M''K__
+mtlk 1578556 0 - Live 0xbf32d000 (O)
+mtlkroot 273888 1 mtlk, Live 0xbf2df000 (O)
+mac80211 394739 1 mtlk, Live 0xbf269000 (O)
+cfg80211 307685 2 mtlk,mac80211, Live 0xbf20b000 (O)
+compat 38415 4 mtlk,mtlkroot,mac80211,cfg80211, Live 0xbf1fa000 (O)
+idmfdb 54075 0 - Live 0xbf1e7000 (O)
+switch 161439 1 idmfdb, Live 0xbf1b1000 (O)
+tm 1176859 2 mtlk,switch, Live 0xbf055000 (O)
+plat_zxylzb_9128S 169269 7 mtlk,mtlkroot,mac80211,cfg80211,idmfdb,switch,tm, Live 0xbf01f000 (O)
+zx_ponreg 2256 2 switch,tm, Live 0xbf01b000 (O)
+patch 2057 0 - Live 0xbf017000 (O)
+shellproc 47904 1 patch,[permanent], Live 0xbf007000 (O)
+bspdriver 8607 0 - Live 0xbf000000 (O)
+---END2
+
+=== CMD: ls -la /proc/kallsyms /proc/modules /dev/kmem /dev/mem 2>&1; echo ---END3
+ls -la /proc/kallsyms /proc/modules /dev/kmem /dev/mem 2>&1; echo ---END3; e
+cho __M''K__
+crw-r--r--    1 root     root        1,   2 Aug 20  2024 /dev/kmem
+crw-r--r--    1 root     root        1,   1 Aug 20  2024 /dev/mem
+-r--r--rwx    1 root     root             0 Jan  1 00:12 /proc/kallsyms
+-r--r--rwx    1 root     root             0 Jan  1 00:12 /proc/modules
+---END3
+
+=== CMD: cat /proc/zte/verinfo/versionstates; echo ---END4
+cat /proc/zte/verinfo/versionstates; echo ---END4; echo __M''K__
+=========================Version Information=========================
+curverBootStartPhyAddr: 0x02500000
+currentverphyaddr: 0x02500000
+curverheaderaddr: 0x038a0000
+curverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000001
+curverIsBad: 0x00000000
+curverheader_lowstart: 0x00700000
+curverheader_lowendstart: 0x02500000
+curverheader_highstart: 0x02500000
+curverheader_highendStart: 0x04300000
+curversignsize: 0x00000000
+curFirmwareForm: 0x00000001
+curFirmwareType: 0x00000000
+curUpgradeKey1: 0x00000239
+curUpgradeKey2: 0x0000002d
+backverphyaddr: 0x00000000
+backverheaderaddr: 0x00000000
+backverSerialNumber: 0x00000000
+IsCurrentVersion: 0x00000000
+backverIsBad: 0x00000000
+maxversionum: 0x00000003
+=====================================================================
+---END4
+

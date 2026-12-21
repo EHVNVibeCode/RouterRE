@@ -1,0 +1,33 @@
+===CMD chmod 755 /tmp/wpage; /tmp/wpage; echo "WRET=$?"===
+chmod 755 /tmp/wpage; /tmp/wpage; echo "WRET=$?"; echo __M''K__
+WRET=251
+__MK__
+/ # 
+===CMD hexdump -C -s 0x103c800 -n 256 /dev/mtd8===
+hexdump -C -s 0x103c800 -n 256 /dev/mtd8; echo __M''K__
+0103c800  2d 69 35 93 b6 54 0e 60  8a c4 b9 96 ae 42 b0 1f  |-i5..T.`.....B..|
+0103c810  d7 6d 84 db 3e 38 68 ae  02 a5 9d 83 b7 e4 da 53  |.m..>8h........S|
+0103c820  49 b3 b5 48 82 10 79 99  ac f9 af b4 13 ef cd ca  |I..H..y.........|
+0103c830  62 a6 6c f9 e7 c9 fa fd  93 41 a4 d2 61 a7 56 cb  |b.l......A..a.V.|
+0103c840  9a a3 dd 3a ac 44 bc 97  91 4b b3 8d 4f 4f 19 ca  |...:.D...K..OO..|
+0103c850  01 63 76 a1 13 d8 82 47  06 68 f9 67 0d b4 74 f9  |.cv....G.h.g..t.|
+0103c860  c0 e6 da 55 5b b8 a0 dc  fe a2 a9 20 26 3e 8d 17  |...U[...... &>..|
+0103c870  9f 1f c9 0c e2 cd 35 2a  15 05 3d ce bf b7 a9 7d  |......5*..=....}|
+0103c880  1d 57 33 59 15 f2 51 96  2f 64 83 e5 10 23 4d c6  |.W3Y..Q./d...#M.|
+0103c890  57 73 18 90 5f 0f 22 1f  e1 24 48 a9 1b 97 ab c6  |Ws.._."..$H.....|
+0103c8a0  c7 a9 3e 41 0f 03 62 f2  c1 ff 2e 63 ad 79 72 ac  |..>A..b....c.yr.|
+0103c8b0  b3 0a 19 cc 08 76 51 1e  7e 38 b6 ac e2 73 a9 7a  |.....vQ.~8...s.z|
+0103c8c0  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+0103c900
+__MK__
+/ # 
+===CMD hexdump -C -s 0x103c8a0 -n 64 /dev/mtd8===
+hexdump -C -s 0x103c8a0 -n 64 /dev/mtd8; echo __M''K__
+0103c8a0  c7 a9 3e 41 0f 03 62 f2  c1 ff 2e 63 ad 79 72 ac  |..>A..b....c.yr.|
+0103c8b0  b3 0a 19 cc 08 76 51 1e  7e 38 b6 ac e2 73 a9 7a  |.....vQ.~8...s.z|
+0103c8c0  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+0103c8e0
+__MK__
+/ # 

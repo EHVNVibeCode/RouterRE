@@ -1,0 +1,3 @@
+etc\init.norm: mount -t jffs2 /dev/mtdblock10 /CuInform/conf
+etc\init.norm: mount -t jffs2 /dev/mtdblock9 /CuInform/bin
+etc\init.norm: mount -t tmpfs -o size=5120k tmpfs /CuInform/tmp

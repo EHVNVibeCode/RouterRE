@@ -1,0 +1,29 @@
+### HƯỚNG DẪN MIỄN PHÍ : NẠP FIRMWARE BRAZIL CHO H196A C13,14,15,16,18 VIETTEL ###
+
+- Bước 1 : Tắt tường lửa Firewall trên window ( Tham khảo google hoặc chat gpt …)
+
+- Bước 2 : Mở telnet cho H196A, tham khảo bài này : https://t.me/unlockroutervoz/289382
+
+ Up file " config_H196A_open_telnet.bin " vào config xem hình hướng dẫn
+ Sau khi up config đợi cục khởi động lại, nếu cắm lan thì làm tiếp bước 3, nếu không có dây lan thì bắt wifi Home, pass: 88888888 và tiếp tục bước 3
+
+- Bước 3 : Mở tool “ upgrade_p5_mul_h196a.exe ” 
+
+Kết nối telnet và Upgrade FW, sau khi tool hoàn tất chọn reboot
+
+- Bước 4 : Tiến hành reset factory ( Nút reset sau cục…. )
+
+Lúc này cục có ip là 192.168.1.1, user/pass : multipro / multipro , Chúc mừng bạn đã cập nhật fw BRAZIL thành công ! 
+
+
+- Hình hướng dẫn + hình trong link tool !!!
+
+- Link tải : 
+
+https://drive.google.com/drive/folders/1ZTJI3a6caeGKAv6RpyUhyhEr7SgK1kj-?usp=sharing
+
+_ Video Hướng dẫn :
+
+https://drive.google.com/file/d/1QxDATC4etUlrAXzY27ptT4D7m22-5LsB/view?usp=drive_link
+
+- Info : Made in @PhuongThaoComputer Dương Viết Phương . Tool free 100% 🙂. Cảm ơn !

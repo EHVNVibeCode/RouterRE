@@ -1,0 +1,24 @@
+== 1. doc /dev/mtd6 offset 0 ==
+   mtd6 : 33 33 33 33 cc cc cc cc 88 88 88 88 dd dd dd dd ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 77 b5 94 1e 54 57 3d 0e b2 2d 65 ec c0 03 14 3e 24 e3 e6 f8 49 0a 0f 2c 8b 05 e1 d2 35 8a 40 f9
+   plain: fd 1d b0 12 6d 7b de ee d0 70 a9 a4 24 52 22 5c e1 05 af ca 36 0a c6 f5 cd 35 5e c7 58 37 3d 42 27 05 19 56 fe 0b 3b 09 66 c4 52 21 00 34 d8 ae 40 00 80 00 40 00 80 00 e2 b0 0e 2f 05 02 02 00
+   raw  : 33 33 33 33 cc cc cc cc 88 88 88 88 dd dd dd dd ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 77 b5 94 1e 54 57 3d 0e b2 2d 65 ec c0 03 14 3e 24 e3 e6 f8 49 0a 0f 2c 8b 05 e1 d2 35 8a 40 f9
+   => mtd6 tra RAW/CIPHER
+== 2. doc /dev/mtd0 @0x700000 ==
+   mtd0 : 33 33 33 33 cc cc cc cc 88 88 88 88 dd dd dd dd ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 77 b5 94 1e 54 57 3d 0e b2 2d 65 ec c0 03 14 3e 24 e3 e6 f8 49 0a 0f 2c 8b 05 e1 d2 35 8a 40 f9
+   dump : 33 33 33 33 cc cc cc cc 88 88 88 88 dd dd dd dd ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 77 b5 94 1e 54 57 3d 0e b2 2d 65 ec c0 03 14 3e 24 e3 e6 f8 49 0a 0f 2c 8b 05 e1 d2 35 8a 40 f9
+   => khop dump: True
+== 3. version header hien tai (mtd0 @0x1AA0000) ==
+   len=512 khop dump=False selfcrc=True
+== 4. TEST GHI: erase block 0x35E000 cua mtd6 ==
+    chmod 755 /tmp/m6erase; /tmp/m6erase; echo ERET=$?; echo __M''K__
+ ERET=234
+== 5. TEST GHI: 64 byte 0xA5 tai mtd6 offset 0x35E100 ==
+    chmod 755 /tmp/m6write; /tmp/m6write; echo WRET=$?; echo __M''K__
+ WRET=251
+   mtd6 readback: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+   mtd0 readback: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+   AES(0xA5*64) : 99 7b 0a 11 5a 69 26 41 33 e9 d6 4f a1 ec ed e1 99 7b 0a 11 5a 69 26 41 33 e9 d6 4f a1 ec ed e1 99 7b 0a 11 5a 69 26 41 33 e9 d6 4f a1 ec ed e1 99 7b 0a 11 5a 69 26 41 33 e9 d6 4f a1 ec ed e1
+   => KHONG XAC DINH (readback la)
+   => RAW flash KHONG khop gia thuyet
+
+== KET LUAN: CO VAN DE ==

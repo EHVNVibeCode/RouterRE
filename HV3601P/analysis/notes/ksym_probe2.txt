@@ -1,0 +1,316 @@
+=== CMD: cat /proc/kallsyms | grep -i -E 'cspver|verinfo|versionstates|backver|curver|syn_version' | sed -n '1,200p'; echo ---E1
+cat /proc/kallsyms | grep -i -E 'cspver|verinfo|versionstates|backver|curver
+|syn_version' | sed -n '1,200p'; echo ---E1; echo __M''K__
+c000c4ec T pdt_verinfo_init
+c0404ccc t csp_releaseverinfo_read
+c0404fe8 t csp_versionstates_read
+c0405a60 T CspSetVerInfo
+c0405a94 T CspGetVerInfo
+c0455c70 t pdt_verinfo_init.part.3
+c06925ec d versionstates_fops
+c06926cc d cspversion_fops
+c069273c d cspversionheader_fops
+c069685c B pdt_verinfo
+c08364d4 b ptVerInfo
+c0836554 B tVersionStates
+---E1
+
+=== CMD: cat /proc/kallsyms | grep -i -E ' (csp|zte)' | sed -n '1,200p'; echo ---E2
+cat /proc/kallsyms | grep -i -E ' (csp|zte)' | sed -n '1,200p'; echo ---E2; 
+echo __M''K__
+c0018a34 T zte_get_slic_info
+c0018ad0 T zte_get_slic_rstpin
+c0018b24 T zte_get_vid
+c0018c54 T zte_get_pon_mode
+c0018c9c T zte_get_wan_port
+c0018ce4 T zte_gpio_init
+c00192b0 T zte_board_init
+c01b069c T zte_gpio_set_value_with_no_lock
+c01b06f4 T zte_gpio_get_value
+c01b076c T zte_gpio_set_value
+c01b07ec T zte_gpio_direction_input
+c01b0850 T zte_gpio_direction_output
+c0245cb4 T zte_get_flash_info
+c0245cc8 T zte_set_flash_info
+c02483ec t zte_spifc_dt_remove
+c024840c t zte_spifc_dt_probe
+c02b3110 T csp_br_fdb_traffic_stats_l2
+c02b31d0 T csp_br_fdb_traffic_stats_l3
+c02b4220 t cspkernel_wlan_radio_down
+c0402060 T CspSetLogHook
+c0404bd4 t csp_versionopenorclose_read
+c0404ccc t csp_releaseverinfo_read
+c0404e04 t csp_FwDescription_read
+c0404ea0 t csp_versionheader_read
+c0404fe8 t csp_versionstates_read
+c04053ac t csp_Verdate_read
+c04054ac t csp_otherbootVersion_read
+c04055cc t csp_bootVersion_read
+c0405698 t csp_othersoftVersion_read
+c0405798 t csp_softReversion_read
+c04058a0 t csp_hardVersion_read
+c040593c t csp_softVersion_read
+c0405a60 T CspSetVerInfo
+c0405a94 T CspGetVerInfo
+c0405ac4 T CspGetVerDate
+c0407300 T CspSetLedInfo
+c0407350 T CspSetKeyInfo
+c04073a4 T CspSetLedHook
+c0409980 T CspGetPortInfo
+c04099a8 T CspGetBoardDesInfo
+c04099d0 T CspGetSwInfo
+c04099f8 T CspGetSlicInfo
+c0409ef8 T CspSetBoardInfo
+c040e980 T CSP_is_tpid_protocol
+c042dbc4 t CSPKernel_QC_MatchDev
+c042dc28 t CSPKernel_QC_MatchVlanID
+c042dc6c t CSPKernel_QC_MatchVlanPrio
+c042dca8 t CSPKernel_QC_MatchL2Protocol
+c042dd14 t CSPKernel_QC_MatchIPLength
+c042ddbc t CSPKernel_QC_Match8bit
+c042ded8 t CSPKernel_QC_Match32bit
+c042df48 t CSPKernel_QC_MatchL3Protocol
+c042dffc t CSPKernel_QC_MatchPort
+c042e06c T CSPKernel_skb_SelectQueue
+c042e12c T CSPKernel_QoS_QueueRun
+c042e27c t CSPKernel_Skb_Get_MaxLevel3
+c042e47c t CSPKernel_QC_KFree
+c042e57c t CSPKernel_QC_MatchIPv6
+c042e6ac t CSPKernel_QC_MatchMAC
+c042e7c4 t CSPKernel_QC_MatchIP
+c042e824 T CSPKernel_QC_AppSet
+c042e900 t CSPKernel_QC_MatchTcpAck
+c042e934 T CSPKernel_SKBQC_AppSet
+c042ea00 T CSPKernel_InMcast_SKBQC_AppSet
+c042eab4 t CSPKernel_skb_DSCPRemark.part.4
+c042eeb0 t CSPKernel_QC_Show.constprop.5
+c042f4c0 t CSPKernel_QC_Write
+c042f77c T CSPKernel_QC_Refresh_Maxlevel
+c042f87c t CSPKernel_QC_DelByPrio
+c042fadc T CSPKernel_QC_ioctl
+c0430ccc T CSPKernel_Skb_Classify
+c043134c T CSPKernel_skb_DSCPRemark
+c043135c T CSPKernel_skb_8021PRemark
+c0431684 T CSPKernelQoSRateLimitIoctl
+c0432374 T CSPKernelQoSPolicerIoctl
+c043292c T CSPKernel_QoS_PolicerRun
+c0432a70 T CSPKernelQoSSkbPolice
+c044bdc8 T csp_dad_report
+c044be54 T csp_slaac_failure
+c044beb8 T csp_ipv6_init
+c044bed8 T csp_get_raheader
+c044bfac T csp_get_routeinfo
+c044c198 T csp_get_prefixinfo
+c044c3ac T csp_get_useropt
+c044c518 T csp_ra_notify
+c044c7d4 T csp_clean_tohost
+c044c848 T csp_add_pktinfo
+c044c8d8 T csp_add_pktinfo6
+c044f418 T CspMemShow
+c044f434 T CSP_dump_tasks
+c044f5f0 T CSP_dump_slabs
+c045abf4 t CSPKernel_QC_Show_Dev
+c04626e4 r zte_pcie_match
+c04a7e8c r zte_spifc_dt_ids
+c04b05c8 r zte_drv_data
+c062a760 t zte_spifc_dt_driver_init
+c063ac3c t csp_board_ability_init
+c063b9dc t CSPKernel_QoS_Init
+c063d3dc t CSP_PPP_Init
+c063dde0 t zte_spifc_dt_driver_exit
+c063f40c t csp_board_ability_exit
+c063f7c4 t CSPKernel_QoS_Exit
+c065accc d zte_boardparam
+c067fba0 d zte_reg
+c0684bac d zte_spifc_dt_driver
+c06926cc d cspversion_fops
+c069273c d cspversionheader_fops
+c06966a0 B zte_token
+c06a6c3c B zteflashinfo
+bf36df98 t zte_del_hstdb_by_llc_pkt     [mtlk]
+bf377954 t ZTE_TxLimitMac       [mtlk]
+bf331824 t zte_update_hstdb_ageing_time [mtlk]
+bf37e5d8 t zte_mtlk_hstdb_update        [mtlk]
+bf45b7b4 b zte_record_df        [mtlk]
+bf37e4d4 t zte_del_hstdb_by_bridge_notifier     [mtlk]
+bf1b8d1c t cspplatspeed_to_sw_ztespeed  [switch]
+bf1b8d70 t cspplatduplex_to_sw_zteduplex        [switch]
+bf0a876c T zte_api_sw_port_get_port_loopback    [tm]
+bf0ab70c T zte_api_sw_mac_clear_macaddress      [tm]
+bf0aae54 T zte_api_sw_set_port_stpcfg   [tm]
+bf0ab594 T zte_api_sw_port_set_port_flowcontrol [tm]
+bf0a9984 T zte_api_sw_port_get_port_ratelimit   [tm]
+bf0a9e20 T zte_api_sw_set_mac_ratelimit [tm]
+bf132974 b zte_dslite_tc        [tm]
+bf0abfd0 T zte_api_sw_global_init       [tm]
+bf0aa008 T zte_api_sw_set_smac_ratelimit        [tm]
+bf0ab8ec T zte_api_sw_mac_set_onu_stpaction     [tm]
+bf0a8684 T zte_api_sw_vlan_set_port_inframemode [tm]
+bf0a915c T zte_api_sw_port_get_port_statistics1 [tm]
+bf0aba24 T zte_api_set_g988_rule        [tm]
+bf0a7294 T zte_api_sw_port_get_port_mirror      [tm]
+bf0ab65c T zte_api_sw_mac_set_onu_agingtime     [tm]
+bf0aa7d8 T zte_api_sw_set_smac_ratelimit_en     [tm]
+bf0aaf88 T zte_api_sw_vlan_set_port_vlancfg     [tm]
+bf0ab9e4 T zte_api_set_port_rule        [tm]
+bf0aaa9c T zte_zx_api_pp_set_trap_queue [tm]
+bf0b2be8 T zte_api_fast_l3_session_del  [tm]
+bf0b2dd0 t zte_api_sw_port_set_port_ratelimit_clr       [tm]
+bf0aa698 T zte_api_sw_qos_get_availbktid        [tm]
+bf0ab288 T zte_api_sw_port_get_port_linkstate   [tm]
+bf132970 b zte_dslite_fl        [tm]
+bf0aa60c T zte_api_sw_set_qnum_map_mode [tm]
+bf0ab79c T zte_api_sw_mac_set_port_macfiltermode        [tm]
+bf0aad30 T zte_api_sw_vlan_get_port_inframemode [tm]
+bf0aa63c T zte_api_set_g988_inport_equal_outport_staen  [tm]
+bf13298c b zte_onu_dipv6        [tm]
+bf0ab62c T zte_api_sw_port_set_port_isolatemask [tm]
+bf132968 b zte_session_id       [tm]
+bf0b0954 T zte_api_sw_qos_add_port_streamselect [tm]
+bf0aa614 T zte_api_sw_set_sbrg_pri_qtab_pon     [tm]
+bf0aa4c8 T zte_api_set_6rd_sip  [tm]
+bf0aab34 T zte_api_pp_global_init       [tm]
+bf0ab6b4 T zte_api_sw_mac_set_port_learnlimit   [tm]
+bf0aa4d0 T zte_api_pp_set_cpu_queue_rate        [tm]
+bf0a83a4 T zte_zx_api_pp_global_init    [tm]
+bf0ab0e0 T zte_api_sw_port_get_port_enable      [tm]
+bf0a88d4 T zte_api_sw_port_clear_port_count     [tm]
+bf0a967c T zte_api_sw_port_get_port_statistics4 [tm]
+bf0a94c0 T zte_api_sw_port_get_port_statistics3 [tm]
+bf0aa610 T zte_api_sw_get_qnum_map_mode [tm]
+bf0aa994 T zte_api_pp_set_pro_en        [tm]
+bf132978 b zte_dslite_hl        [tm]
+bf0a912c T zte_api_sw_port_rx_pause_count_open  [tm]
+bf0abda0 T zte_api_sw_port_set_port_ipg [tm]
+bf0ab6e0 T zte_api_sw_mac_get_port_learnlimit   [tm]
+bf0aa8bc T ztePonCfgCntnusprbs  [tm]
+bf0a7878 T zte_api_sw_set_fast_max_entry        [tm]
+bf0ab73c T zte_api_sw_mac_clear_port_mactable   [tm]
+bf0a8538 T zte_api_sw_port_init [tm]
+bf0a71e8 T zte_api_sw_qos_get_port_streamselect [tm]
+bf0ab190 T zte_api_sw_port_get_port_linkmode    [tm]
+bf0a9dfc T zte_api_sw_qos_get_port_schedule     [tm]
+bf0ab38c T zte_api_sw_port_set_port_enable      [tm]
+bf0ab85c T zte_api_sw_mac_del_port_macfilterentry       [tm]
+bf0abd60 T zte_api_get_zte_statistics   [tm]
+bf0a8f28 T zte_api_sw_mac_set_onu_proaction     [tm]
+bf0ab00c T zte_api_sw_vlan_get_port_vlancfg     [tm]
+bf0a8d6c T zte_api_sw_mac_add_port_macfilterentry       [tm]
+bf0a722c T zte_api_sw_get_fast_max_entry        [tm]
+bf0aa61c T zte_api_set_g988_cpu_not_drop_staen  [tm]
+bf0b0eb8 T zte_api_sw_qos_del_port_streamselect [tm]
+bf0a8890 T zte_api_sw_port_set_port_floodcontrolmask    [tm]
+bf0aabf8 T zte_api_sw_set_port_brdcast  [tm]
+bf0a725c T zte_api_sw_get_pon_port      [tm]
+bf13296c b zte_onu_sip  [tm]
+bf0aac64 T zte_api_sw_set_port_unicast  [tm]
+bf0a7248 T zte_api_set_debuglevel       [tm]
+bf0a9dbc T zte_api_sw_qos_set_port_schedule     [tm]
+bf0a8b0c T zte_api_sw_mac_del_port_macaddress   [tm]
+bf0a71fc T zte_api_sw_fast_entry_policy [tm]
+bf0a87b8 T zte_api_sw_phy_read  [tm]
+bf0aa654 T zte_api_sw_get_red_statistic [tm]
+bf0a84ac T zte_api_sw_set_port_muticast [tm]
+bf0a9350 T zte_api_sw_port_get_port_statistics2 [tm]
+bf0aaec4 T zte_api_sw_set_port_stpstatus        [tm]
+bf0a726c T zte_zx_api_sw_get_wlan_port  [tm]
+bf0aa760 T zte_api_sw_set_dmac_ratelimit_en     [tm]
+bf0aa91c T ztePonCfgPrbsRxBist  [tm]
+bf0ab5fc T zte_api_sw_port_get_port_flowcontrol [tm]
+bf0aa5cc T zte_api_sw_set_cla_other_l3pkt_action        [tm]
+---E2
+
+=== CMD: cat /proc/kallsyms | grep -i 'version' | sed -n '1,200p'; echo ---E3
+cat /proc/kallsyms | grep -i 'version' | sed -n '1,200p'; echo ---E3; echo _
+_M''K__
+c0032a7c T __modver_version_show
+c006aecc t modinfo_version_exists
+c006aedc t modinfo_srcversion_exists
+c006b3ec t free_modinfo_srcversion
+c006b408 t free_modinfo_version
+c006b83c t setup_modinfo_srcversion
+c006b858 t setup_modinfo_version
+c006b874 t show_modinfo_srcversion
+c006b890 t show_modinfo_version
+c0106858 t version_proc_open
+c010686c t version_proc_show
+c014757c T ovl_dentry_version_inc
+c01475bc T ovl_dentry_version_get
+c014d778 T ipc_parse_version
+c020de48 T ata_print_version
+c02510a4 t ubi_version_show
+c0279290 t input_dev_show_id_version
+c0404bd4 t csp_versionopenorclose_read
+c0404ea0 t csp_versionheader_read
+c0404fe8 t csp_versionstates_read
+c04054ac t csp_otherbootVersion_read
+c04055cc t csp_bootVersion_read
+c0405698 t csp_othersoftVersion_read
+c0405798 t csp_softReversion_read
+c04058a0 t csp_hardVersion_read
+c040593c t csp_softVersion_read
+c046ce58 r version_proc_fops
+c04bf440 R vlan_version
+c05c9b78 R __ksymtab_ata_print_version
+c05c9bb8 R __ksymtab_back_versioninfo
+c05cb858 R __ksymtab_gs_versioninfo
+c05d4d8f r __kstrtab_back_versioninfo
+c05d4e84 r __kstrtab_gs_versioninfo
+c05e4a6a r __kstrtab_ata_print_version
+c0618630 t parse_tag_versioninfo
+c061895c t __kuser_helper_version
+c0625358 t proc_version_init
+c063fd5c t __tagtable_parse_tag_versioninfo
+c0644bac t nfversion
+c0644bb4 t version
+c0647b40 t __initcall_proc_version_init5
+c067b304 d modinfo_srcversion
+c067b320 d modinfo_version
+c067f5a4 d sysrq_reset_seq_version
+c0687104 d ubi_version
+c0687bac d dev_attr_version
+c06922dc d hardVersion_fops
+c069234c d softVersion_fops
+c06923bc d softReversion_fops
+c069242c d othersoftVersion_fops
+c069249c d bootVersion_fops
+c069250c d otherbootVersion_fops
+c06925ec d versionstates_fops
+c06926cc d cspversion_fops
+c069273c d cspversionheader_fops
+c06927ac d versionopenorclose_fops
+c0696748 B back_versioninfo
+c0697330 B gs_versioninfo
+c08364f8 B sOtherSoftVersion
+c0836518 B sSoftReversion
+c0836530 B sSoftVersion
+c0836554 B tVersionStates
+bf4147fc r MAC_VERSION_SIGNATURE.76912  [mtlk]
+bf3538f0 t _mtlk_dfg_version_dump       [mtlk]
+bf3719fc t _mtlk_df_version_dump        [mtlk]
+bf3e2f34 t _mtlk_pcieg6_get_progmodel_version   [mtlk]
+bf3e3108 t _mtlk_pcieg6_ccr_read_uram_version   [mtlk]
+bf3e52dc t _mtlk_pcieg6_get_progmodel_version   [mtlk]
+bf3e54b0 t _mtlk_pcieg6_ccr_read_uram_version   [mtlk]
+bf3e75e0 t _mtlk_pcieg6_get_progmodel_version   [mtlk]
+bf3e7980 t _mtlk_pcieg6_ccr_read_uram_version   [mtlk]
+bf34c478 t hw_get_hw_version    [mtlk]
+bf34c364 t hw_get_fw_version    [mtlk]
+bf334df8 t mtlk_eeprom_get_version      [mtlk]
+bf3490d4 t mtlk_hw_mmb_global_version_printout  [mtlk]
+bf312222 r __kstrtab_mtlk_log_check_version     [mtlkroot]
+bf2e1d28 T mtlk_log_check_version       [mtlkroot]
+bf30d738 r __ksymtab_mtlk_log_check_version     [mtlkroot]
+bf1fe4e0 r __param_str_backports_version        [compat]
+bf1fe4f4 r __param_str_backported_kernel_version        [compat]
+bf1ff600 d backports_version    [compat]
+bf1ff604 d backported_kernel_version    [compat]
+bf1ff214 r __param_backports_version    [compat]
+bf1ff224 r __param_backported_kernel_version    [compat]
+---E3
+
+=== CMD: cat /proc/kallsyms | wc -l; echo ---E4
+cat /proc/kallsyms | wc -l; echo ---E4; echo __M''K__
+74187
+---E4
+

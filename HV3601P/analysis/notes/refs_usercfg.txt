@@ -1,0 +1,16 @@
+bin\cspd: /usercfg/SecLog
+bin\cspd: /usercfg/bitfile2
+bin\cspd: /usercfg/bitfile5
+bin\cspd: /usercfg/bootversion_file
+bin\cspd: /usercfg/calmode
+bin\cspd: /usercfg/db_backup_cfg.xml
+bin\cspd: /usercfg/db_user_cfg.xml
+bin\cspd: /usercfg/log
+bin\cspd: /usercfg/logconf
+bin\ftest: /usercfg/ftest_result
+bin\fw_flashing: /usercfg/env_parm.bin
+bin\wlandiagcli: /usercfg/calmode
+etc\init.norm: mount -t jffs2 /dev/mtdblock4 /usercfg/
+lib\libcfapi.so: /usercfg/diagnose_info.bin
+lib\libenv.so: /usercfg/env_parm.bin
+lib\liboss.so: /usercfg/dump.log

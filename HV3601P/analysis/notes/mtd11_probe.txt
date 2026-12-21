@@ -1,0 +1,96 @@
+=== cat /proc/mtd
+cat /proc/mtd; echo __M''K__
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "Whole flash"
+mtd1: 00100000 00020000 "Bootloader"
+mtd2: 00100000 00020000 "tag"
+mtd3: 00100000 00020000 "wifi"
+mtd4: 00200000 00020000 "usercfg"
+mtd5: 00200000 00020000 "defcfg"
+mtd6: 00360000 00020000 "kernel1"
+mtd7: 00360000 00020000 "kernel2"
+mtd8: 01040000 00020000 "rootfs"
+mtd9: 00500000 00020000 "cuInformbin"
+mtd10: 00100000 00020000 "cuInformconf"
+mtd11: 00200000 00020000 "other"
+
+
+=== for i in 9 10 11; do echo "--- mtd$i"; for f in name size erasesize writesize oobsize subpagesize type flags bad_blocks ecc_strength ecc_step_size; do v=$(cat /sys/class/mtd/mtd$i/$f 2>/dev/null); echo "  $f=$v"; done; done
+for i in 9 10 11; do echo "--- mtd$i"; for f in name size erasesize writesiz
+e oobsize subpagesize type flags bad_blocks ecc_strength ecc_step_size; do v=$(c
+at /sys/class/mtd/mtd$i/$f 2>/dev/null); echo "  $f=$v"; done; done; echo __M''K
+__
+--- mtd9
+  name=cuInformbin
+  size=5242880
+  erasesize=131072
+  writesize=2048
+  oobsize=64
+  subpagesize=2048
+  type=nand
+  flags=0x400
+  bad_blocks=0
+  ecc_strength=1
+  ecc_step_size=512
+--- mtd10
+  name=cuInformconf
+  size=1048576
+  erasesize=131072
+  writesize=2048
+  oobsize=64
+  subpagesize=2048
+  type=nand
+  flags=0x400
+  bad_blocks=0
+  ecc_strength=1
+  ecc_step_size=512
+--- mtd11
+  name=other
+  size=2097152
+  erasesize=131072
+  writesize=2048
+  oobsize=64
+  subpagesize=2048
+  type=nand
+  flags=0x400
+  bad_blocks=0
+  ecc_strength=1
+  ecc_step_size=512
+
+
+=== dmesg | tail -25
+dmesg | tail -25; echo __M''K__
+/bin/sh: tail: not found
+/bin/sh: dmesg: not found
+
+
+=== echo '### mount rw'; mount -t jffs2 /dev/mtdblock11 /mnt 2>&1; echo M=$?; dmesg | tail -15; mount | grep ' /mnt '
+echo '### mount rw'; mount -t jffs2 /dev/mtdblock11 /mnt 2>&1; echo M=$?; dm
+esg | tail -15; mount | grep ' /mnt '; echo __M''K__
+### mount rw
+mount: mounting /dev/mtdblock11 on /mnt failed: Input/output error
+M=255
+/bin/sh: tail: not found
+/bin/sh: dmesg: not found
+
+
+=== echo '### mount ro'; mount -t jffs2 -o ro /dev/mtdblock11 /mnt 2>&1; echo MRO=$?; dmesg | tail -15; mount | grep ' /mnt '; umount /mnt 2>&1
+echo '### mount ro'; mount -t jffs2 -o ro /dev/mtdblock11 /mnt 2>&1; echo MR
+O=$?; dmesg | tail -15; mount | grep ' /mnt '; umount /mnt 2>&1; echo __M''K__
+### mount ro
+mount: mounting /dev/mtdblock11 on /mnt failed: Input/output error
+MRO=255
+/bin/sh: tail: not found
+/bin/sh: dmesg: not found
+umount: can't umount /mnt: Invalid argument
+
+
+=== echo '### hexdump mtd11 head'; hexdump -C -n 64 /dev/mtd11 2>&1
+echo '### hexdump mtd11 head'; hexdump -C -n 64 /dev/mtd11 2>&1; echo __M''K
+__
+### hexdump mtd11 head
+00000000  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+00000040
+
+

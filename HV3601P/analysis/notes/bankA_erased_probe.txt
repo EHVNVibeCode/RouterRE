@@ -1,0 +1,24 @@
+== bank A: cac moc tren /dev/mtd0 ==
+  @0x00700000 nonFF=16  33 33 33 33 cc cc cc cc 88 88 88 88 dd dd dd dd ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  @0x00700040 nonFF=31  6d de 9c 1e 43 75 96 cb 2b 76 48 28 b8 08 29 06 50 95 c9 f2 d6 54 96 18 ff c6 30 9b 85 4d 0c 12
+  @0x00800000 nonFF=32  5c 23 7f 78 30 37 dc 10 58 8a a4 c1 82 b6 a9 b5 25 7d e5 0d ea 4e 0f 67 a6 59 f5 a7 b7 6c b4 8f
+  @0x00a5fff0 nonFF=32  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ce 9b 01 0c 40 1f 1d 3f cd c6 b9 fa 65 15 26 b5
+  @0x00a60000 nonFF=32  ce 9b 01 0c 40 1f 1d 3f cd c6 b9 fa 65 15 26 b5 d6 f8 70 98 40 fc 20 dc 6f 24 d8 e2 01 ba 54 75
+  @0x00a60040 nonFF=32  fe 7d 8f 54 6f 3b a6 24 11 6b 97 f3 30 96 f2 ac 03 d0 b3 d6 d1 e6 81 77 c7 c9 43 77 69 87 95 42
+  @0x00a80000 nonFF=31  42 cd a3 63 73 4a 0d 6c f4 bc ff dd 84 75 9b 3f df 8f d0 36 88 68 a8 c6 18 6e 42 ec 8f 79 cf a6
+  @0x00b00000 nonFF=32  32 c0 c5 26 3a 68 3e a7 d2 f8 62 45 9e 72 06 f2 8a b3 54 6c 82 d0 71 e7 35 b8 81 37 94 87 2a b8
+  @0x00c00000 nonFF=31  ff a2 2f 06 d2 5f a1 8b 5b 8c 4f 53 fe ae 4c d6 a1 24 b2 1a fc 27 05 2c f0 5e b2 dc ba b6 45 d9
+  @0x00e00000 nonFF=32  23 94 ec f0 9c 08 b8 69 a3 3a 59 7d 17 47 84 9a b8 93 02 9b f8 b4 ae c3 c7 76 3a 28 ec 10 cd d5
+  @0x01000000 nonFF=31  a4 79 ef 03 21 7a 77 38 16 92 ff 2f 33 47 8b a3 6a fe ef 2e c3 c6 b9 93 3b 4c 39 bf 59 02 24 88
+  @0x01200000 nonFF=31  c7 4c 58 d2 21 5c 90 1f 86 41 4a e4 8b 9f 29 44 24 b5 8e cf ab 29 53 ff 74 43 40 05 db c6 b4 8d
+  @0x01500000 nonFF=32  50 b5 8f eb 84 92 8f cb 38 c4 7e 7c 99 68 ed f9 df 67 6a 83 5c 0c 47 0c dd ae 6f 7b a7 36 6b 08
+  @0x01800000 nonFF=32  8f c0 cf e4 c1 3f fd d5 d2 d2 dd fe 8e a8 08 82 09 4e fb 1f 4c 7f e5 ce 2e f6 a7 0f 4a a5 0d 6a
+  @0x01a00000 nonFF=32  76 36 b7 7f e4 af 7c 05 e9 85 ba 57 22 84 55 99 b0 e9 7b 24 ba b1 79 00 0f be f4 3f ee dd b1 fa
+  @0x01a80000 nonFF=31  a0 a3 bb 11 0e 85 ef ea 3e d7 04 dc da 2e f8 f0 11 0b dc 7d af 16 1e aa 43 6c 22 ff 19 66 6c 2c
+  @0x01a9fff0 nonFF=31  82 ee fc f2 28 51 3c db ff 59 e4 e8 c4 a2 a7 5a 00 00 00 00 00 00 00 00 39 02 00 00 2d 00 00 00
+  @0x01aa0000 nonFF=32  00 00 00 00 00 00 00 00 39 02 00 00 2d 00 00 00 56 39 2e 32 2e 30 50 34 5f 56 4e 31 00 00 00 00
+  @0x01c00000 nonFF= 0  ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  @0x02000000 nonFF= 0  ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  @0x02400000 nonFF= 0  ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  @0x02500000 nonFF=16  33 33 33 33 cc cc cc cc 88 88 88 88 dd dd dd dd ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  @0x02860000 nonFF=32  ce 9b 01 0c 40 1f 1d 3f cd c6 b9 fa 65 15 26 b5 d6 f8 70 98 40 fc 20 dc 6f 24 d8 e2 01 ba 54 75

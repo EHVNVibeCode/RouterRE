@@ -1,0 +1,642 @@
+
+===== shellproc.ko =====
+my_dump_vma
+build_elf_addr_symbol
+fd %d : %s
+[stack:child]
+[heap]
+rb_node is NULL,%s
+vma is NULL
+vma : %.8lx-%.8lx %c%c%c%c 
+[stack:parent %d]
+[stack:%d]
+filp_open [%s] failed.
+unkown
+Unable to seek to 0x%lx for %s
+Out of memory allocating 0x%lx bytes for %s
+Unable to read in 0x%lx bytes of %s
+Invalid entsize of section, %d, should be %d
+symtab shndx
+Invalid size of section header %d, should be %d
+section headers
+string table
+func %s : %.8x-%.8x
+<corrupt>
+It is not 32 bit elf file
+node is NULL!,%s
+rel section
+open file %s
+task %d , name %s stack %.8x 
+pgd %.8x
+affinity %x, nr_cpus_allowed %d
+cap_inheritable: %.8x
+cap_permitted: %.8x
+cap_effective: %.8x
+cap_bset: %.8x
+it is current task
+thread at %.8x,kernel context:
+e1 : %08x  e0 : %08x  pc : %08x  sp : %08x
+fp : %08x  sl : %08x  r9 : %08x  r8 : %08x
+r7 : %08x  r6 : %08x  r5 : %08x  r4 : %08x
+kernel backtrace:
+user context:
+pc : [<%08lx>]    lr : [<%08lx>]    psr: %08lx
+sp : %08lx  ip : %08lx  fp : %08lx
+r10: %08lx  r9 : %08lx  r8 : %08lx
+r7 : %08lx  r6 : %08lx  r5 : %08lx  r4 : %08lx
+r3 : %08lx  r2 : %08lx  r1 : %08lx  r0 : %08lx
+start_code %08lx
+end_code %08lx
+start_data %08lx
+end_data %08lx
+start_brk %08lx
+brk %08lx
+start_stack %08lx
+arg_start %08lx
+arg_end %08lx
+env_start %08lx
+env_end %08lx
+invalid stack
+%.8x %s+%.8x
+open file:
+sym %s is %d(0x%.2x)
+sym %s is %d(0x%.4x)
+sym %s is %d(0x%.8x)
+%08x:
+ %0*x
+    %s
+invalid data %s
+unknown symbol "%s"
+pgd 0x%x ,0x%x:pgd_val = 0x%x,index 0x%x
+vaddr = %x, paddr = %x
+pud_val = 0x%x
+pmd (bad)
+pmd_val = 0x%x
+0x%x:pte_val = 0x%x *ppte=%08x
+not mapped in pte
+sym %s set to %d(0x%.2x)
+sym %s set to %d(0x%.4x)
+sym %s set to %d(0x%.8x)
+symbol %s is not a function
+call func %s,with p %x,%x,%x,%x,%x
+call func %s,with p %x,%x,%x,%x
+call func %s,with p %x,%x,%x
+call func %s,with p %x,%x
+call func %s,with p %x
+call func %s
+address info: %s
+sym %s address at 0x%.8x
+Usage: echo [OPTIONS] > /proc/tm/shell 
+example -f sym p1,p2,p3 
+        sym=1, set sym to 1 
+        sym, get sym value 
+Options:
+  -b,         data is byte
+  -w,         data is word , 2 bytes
+  -l,         data is dword , 4 bytes
+  -f,         data is function with check
+  -F,         data is function ,no check
+  -c,         data counts
+  -a,         get sym address
+  -s,         translate address to sym name
+  -d,         data base is dec, default is hex
+  -p,         pid, dec mode
+  -P,         pid's full path
+  -t,         vaddr to paddr
+  -h,         help
+operation forbid
+p:c:tFsadbwlfh?
+error: no symbol,%d/%d
+va %.8lx no pa
+pid 0x%x unknown symbol "%s"
+sym %s va 0x%.8x pa 0x%.8x
+shell
+%x:%x:%x:%x:%x:%x
+%d.%d.%d.%d
+unknown option -- %c
+option requires an argument -- %c
+proc_mkdir tm failed
+get_ksyms_address
+license=GPL
+author=ZTEr
+description=shell proc Module
+depends=
+vermagic=4.1.25 SMP mod_unload ARMv7 
+shellproc
+GCC: (Buildroot 2015.08.1-svn1486) 4.9.3
+GCC: (Buildroot 2015.08.1-svn1486) 4.9.3
+GCC: (Buildroot 2015.08.1-svn1486) 4.9.3
+GCC: (Buildroot 2015.08.1-svn1486) 4.9.3
+aeabi
+.symtab
+.strtab
+.shstrtab
+.rel.text
+.rel.text.unlikely
+.rel.init.text
+.note.gnu.build-id
+.rel__ksymtab
+.rodata
+.ARM.extab.text.unlikely
+.rel.ARM.exidx.text.unlikely
+.rodata.str1.4
+__ksymtab_strings
+.ARM.extab.init.text
+.rel.ARM.exidx.init.text
+.modinfo
+.ARM.extab
+.rel.data
+.rel.gnu.linkonce.this_module
+.rel.ARM.exidx
+.comment
+.note.GNU-stack
+.ARM.attributes
+myfile_read
+dump_task_fd
+my_dump_vma
+.LANCHOR0
+get_task_full_path.constprop.9
+.LANCHOR1
+myfile_open.constprop.10
+.LC10
+myfile_lseek.constprop.14
+get_elf_header.constprop.5
+get_data
+.LC11
+.LC13
+.LC12
+.LC14
+get_32bit_elf_symbols
+.LC16
+.LC15
+get_32bit_section_headers.constprop.7
+.LC18
+.LC17
+get_string_table.part.0.constprop.13
+.LC19
+.LC20
+.LC24
+.LC21
+.LC23
+.LC22
+.LC25
+get_usyms_lib
+.LC26
+.LC27
+.LC29
+.LC30
+.LC31
+.LC32
+.LC33
+.LC35
+.LC36
+.LC37
+.LC38
+.LC39
+.LC59
+.LC28
+.LC40
+.LC41
+.LC42
+.LC43
+.LC44
+.LC45
+.LC46
+.LC47
+.LC48
+.LC49
+.LC50
+.LC51
+.LC52
+.LC53
+.LC54
+.LC55
+.LC34
+.LC57
+.LC58
+.LC56
+__func__.22025
+__func__.22247
+section_headers
+string_table
+string_table_length
+cur_task
+isint
+set_syms_to_cache
+shellReadProc
+proc_shell_read
+check_shell_permit
+shell_dump_sym_data
+.LANCHOR2
+shell_sym
+shellWriteProc
+__kstrtab_get_ksyms_address
+data_cnt
+sym_type
+data_base
+sym_pid
+proc_shell_operations
+syms_cache
+func_no_check
+func_param
+cmd_line
+pid_path
+zte_shell_proc
+__UNIQUE_ID_license2
+__UNIQUE_ID_author1
+__UNIQUE_ID_description0
+place.17157
+__module_depends
+__UNIQUE_ID_vermagic0
+filp_open
+outer_cache
+rb_last
+kallsyms_lookup
+func_search
+__this_module
+is_32bit_elf
+__ksymtab_get_ksyms_address
+__aeabi_unwind_cpp_pr0
+proc_parse_ip
+rb_next
+last_task_path
+usyms_lookup_name
+create_shell_proc
+memcpy
+func_print
+is_big_endian
+kfree
+seq_lseek
+proc_create_data
+Ehdr32
+optarg
+free_pages
+tm_proc_root
+rb_insert_color
+full_name_hash
+init_module
+proc_argc
+__get_free_pages
+proc_parse_mac
+check_user_addr
+proc_argv
+find_vma
+__aeabi_idiv
+kallsyms_lookup_name
+optind
+proc_get_cmd
+strncmp
+strncpy
+usyms_lookup_addr
+dump_task_info
+sscanf
+printk
+kmalloc_order
+build_func_usyms
+_ctype
+__print_symbol
+proc_mkdir
+func_insert
+getopt
+__memzero
+task_path
+__aeabi_uidiv
+rb_first
+strcmp
+seq_read
+sprintf
+tm_proc_init
+optreset
+user_va2pa
+filp_close
+optopt
+seq_printf
+simple_strtoul
+mytree
+single_release
+sym_node
+sym_info
+init_mm
+strlen
+__aeabi_unwind_cpp_pr1
+single_open
+get_ksyms_address
+strchr
+__copy_from_user
+show_stack
+__kmalloc
+d_path
+find_task_by_vpid
+===== patch.ko =====
+license=GPL
+author=baoxiaoyun
+description=ZTE patch Module Drivers
+depends=
+vermagic=4.1.25 SMP mod_unload ARMv7 
+bug!!!,patch module ,exit
+l2x0_lock
+__l2c210_op_pa_range
+patch module%d failed %d
+patch
+GCC: (Buildroot 2015.08.1) 4.9.3
+GCC: (Buildroot 2015.08.1) 4.9.3
+GCC: (Buildroot 2015.08.1) 4.9.3
+aeabi
+.symtab
+.strtab
+.shstrtab
+.rel.text
+.rel.init.text
+.rel.exit.text
+.ARM.extab.init.text
+.rel.ARM.exidx.init.text
+.ARM.extab.exit.text
+.rel.ARM.exidx.exit.text
+.modinfo
+.rodata.str1.4
+.ARM.extab
+.data
+.rel.gnu.linkonce.this_module
+.rel.ARM.exidx
+.note.gnu.build-id
+.comment
+.note.GNU-stack
+.ARM.attributes
+patch_init
+patch_exit
+__UNIQUE_ID_license2
+__UNIQUE_ID_author1
+__UNIQUE_ID_description0
+.LANCHOR0
+.LANCHOR1
+__module_depends
+__UNIQUE_ID_vermagic0
+invalid_icache_all
+__this_module
+__aeabi_unwind_cpp_pr0
+cleanup_module
+patch_op_pa_range
+l2x0_patch
+_raw_spin_lock_irqsave
+pci_read_coming
+init_module
+patch_function
+fixed_pci_read_u32
+printk
+_raw_spin_unlock_irqrestore
+hack_function0
+patch_pci_read_u32
+l2_lock_size
+clean_l1_dcache
+invalid_l1_inst
+patch_function_name
+l2_lock
+__aeabi_unwind_cpp_pr1
+get_ksyms_address
+===== bspdriver.ko =====
+i2c_readb
+ups_i2c_writeb
+bob_i2c_writebytes
+ups_i2c_readb
+license=GPL
+author=ZTE.wys
+description=BSP Generic Driver Module
+depends=
+vermagic=4.1.25 SMP mod_unload ARMv7 
+i2c_probe(0x%02x) failed.
+%s found.
+<%s>(%d) generic_addr_to_client failed !!
+<%s>(%d) i2c_bus_num=%d failed !!
+can't get i2c adapter 0
+<%s>(%d):write length out of range!
+generic_i2c_init
+hw_power_optx_get_fordg:txdisable=%x
+ups_i2c_writeb
+ups_i2c_readb
+bosa_i2c_writeb
+bosa_i2c_readb
+bob_i2c_writebytes
+bob_i2c_readbytes
+bsp_bob_i2c_probe
+bob_i2c_writeb
+bob_i2c_readb
+plat_i2c_write_byte
+plat_i2c_read_byte
+plat_i2c_probe
+i2c_setup
+i2c_clkset
+bsp_i2c_probe
+i2c_writeb
+i2c_readb
+i2cbus_mutex
+hw_power_optx_get_fordg
+get_protectClk_interval
+set_protectClk_interval
+optical_signal_protect_on
+optical_signal_txfault_get
+optical_signal_rxsd_get
+bspdriver
+GCC: (Buildroot 2015.08.1-svn1486) 4.9.3
+GCC: (Buildroot 2015.08.1-svn1486) 4.9.3
+GCC: (Buildroot 2015.08.1-svn1486) 4.9.3
+aeabi
+.symtab
+.strtab
+.shstrtab
+.rel.text
+.rel.init.text
+.note.gnu.build-id
+.rel__ksymtab
+.rodata
+.ARM.extab.init.text
+.rel.ARM.exidx.init.text
+.ARM.extab.exit.text
+.rel.ARM.exidx.exit.text
+.modinfo
+.rodata.str1.4
+__ksymtab_strings
+.ARM.extab
+.rel.data
+.rel.gnu.linkonce.this_module
+.rel.ARM.exidx
+.comment
+.note.GNU-stack
+.ARM.attributes
+generic_addr_to_client
+.LANCHOR0
+generic_i2c_match
+.LANCHOR1
+.LANCHOR2
+generic_i2c_init
+generic_i2c_exit
+__FUNCTION__.19252
+__FUNCTION__.19389
+__FUNCTION__.19348
+__FUNCTION__.19370
+__kstrtab_bsp_i2c_probe
+__kstrtab_bob_i2c_readbytes
+i2c_list
+i2c_devices
+__kstrtab_ups_i2c_readb
+__kstrtab_bsp_bob_i2c_probe
+__kstrtab_i2c_readb
+__kstrtab_bob_i2c_readb
+__UNIQUE_ID_license2
+__UNIQUE_ID_author1
+__UNIQUE_ID_description0
+__kstrtab_bosa_i2c_readb
+__kstrtab_i2c_clkset
+pI2cDevs
+__kstrtab_bosa_i2c_writeb
+__kstrtab_ups_i2c_writeb
+__kstrtab_i2c_setup
+__kstrtab_bob_i2c_writeb
+__kstrtab_plat_i2c_write_byte
+__kstrtab_i2c_writeb
+__kstrtab_i2cbus_mutex
+__kstrtab_bob_i2c_writebytes
+__kstrtab_plat_i2c_read_byte
+__kstrtab_plat_i2c_probe
+__kstrtab_hw_power_optx_get_fordg
+__kstrtab_get_protectClk_interval
+__kstrtab_set_protectClk_interval
+__kstrtab_optical_signal_protect_on
+__kstrtab_optical_signal_txfault_get
+__kstrtab_optical_signal_rxsd_get
+g_protectClk_interval
+txdisable
+__module_depends
+__UNIQUE_ID_vermagic0
+__ksymtab_bsp_bob_i2c_probe
+optical_signal_rxsd_get
+__ksymtab_i2c_writeb
+__ksymtab_optical_signal_txfault_get
+i2c_get_adapter
+__ksymtab_bob_i2c_writeb
+__this_module
+__aeabi_unwind_cpp_pr0
+__ksymtab_bosa_i2c_readb
+plat_i2c_probe
+cleanup_module
+optical_signal_protect_on
+__ksymtab_set_protectClk_interval
+memcpy
+kfree
+__ksymtab_plat_i2c_read_byte
+hw_power_optx_get_fordg
+init_module
+i2cbus_mutex
+i2c_writeb
+__ksymtab_plat_i2c_probe
+__ksymtab_i2c_readb
+__ksymtab_bob_i2c_readb
+bus_find_device
+ups_i2c_writeb
+mutex_lock
+i2c_verify_client
+printk
+i2c_bus_type
+i2c_readb
+__ksymtab_bsp_i2c_probe
+__ksymtab_bosa_i2c_writeb
+bob_i2c_readbytes
+optical_signal_txfault_get
+bosa_i2c_writeb
+memset
+bosa_i2c_readb
+set_protectClk_interval
+__memzero
+__ksymtab_ups_i2c_writeb
+bob_i2c_writeb
+get_protectClk_interval
+__ksymtab_i2cbus_mutex
+__ksymtab_plat_i2c_write_byte
+__ksymtab_ups_i2c_readb
+i2c_put_adapter
+__ksymtab_bob_i2c_readbytes
+mutex_unlock
+__ksymtab_i2c_setup
+ups_i2c_readb
+__ksymtab_bob_i2c_writebytes
+bob_i2c_writebytes
+bsp_bob_i2c_probe
+i2c_transfer
+bob_i2c_readb
+__ksymtab_i2c_clkset
+__ksymtab_hw_power_optx_get_fordg
+__ksymtab_optical_signal_rxsd_get
+plat_i2c_write_byte
+__ksymtab_get_protectClk_interval
+i2c_clkset
+__aeabi_unwind_cpp_pr1
+__ksymtab_optical_signal_protect_on
+i2c_setup
+i2c_master_send
+bsp_i2c_probe
+plat_i2c_read_byte
+===== zx_ponreg.ko =====
+fpga_write_reg
+fpga_read_reg
+alias=platform:plat-ylzb
+description=PON Driver
+license=GPL
+author=ZTE
+depends=
+vermagic=4.1.25 SMP mod_unload ARMv7 
+copy_from_user failed!
+fpga read: reg=0x%08x, value=0x%08x
+fpga write: reg=0x%08x, data=0x%08x
+register fpga driver failed!
+register fpga driver success, major=%d
+zx_ponreg
+GCC: (Buildroot 2015.08.1-svn1486) 4.9.3
+GCC: (Buildroot 2015.08.1-svn1486) 4.9.3
+aeabi
+.symtab
+.strtab
+.shstrtab
+.rel.text
+.note.gnu.build-id
+.rel__ksymtab
+.ARM.extab
+.rel.ARM.exidx
+__ksymtab_strings
+.modinfo
+.rodata.str1.4
+.rel.data
+.rel.gnu.linkonce.this_module
+.comment
+.note.GNU-stack
+.ARM.attributes
+.LANCHOR0
+fpga_open
+fpga_release
+fpga_ioctl
+.LANCHOR1
+__kstrtab_fpga_write_reg
+__kstrtab_fpga_read_reg
+__UNIQUE_ID_alias3
+__UNIQUE_ID_description2
+__UNIQUE_ID_license1
+__UNIQUE_ID_author0
+fpga_ops
+__module_depends
+__UNIQUE_ID_vermagic0
+__this_module
+__aeabi_unwind_cpp_pr0
+fpga_write_reg_one
+cleanup_module
+fpga_module_exit
+init_module
+__arm_iounmap
+printk
+__ksymtab_fpga_read_reg
+fpga_write_reg
+__memzero
+fpga_read_reg_one
+__ksymtab_fpga_write_reg
+__register_chrdev
+fpga_module_init
+fpga_read_reg
+__copy_from_user
+__unregister_chrdev

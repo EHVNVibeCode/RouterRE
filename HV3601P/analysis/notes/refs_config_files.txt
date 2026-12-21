@@ -1,0 +1,5 @@
+bin\cspd: cp -f /config_files/hostapd.conf %s
+bin\cspd: hostapd_2.4g -m /config_files/hostapd-phy0-calibration.conf &
+bin\cspd: hostapd_5g -M /config_files/hostapd-phy1-calibration.conf &
+config_files\calibration: /sbin/hostapd_2.4g -m /config_files/hostapd-phy0-calibration.conf &
+config_files\calibration: /sbin/hostapd_5g -M /config_files/hostapd-phy1-calibration.conf &

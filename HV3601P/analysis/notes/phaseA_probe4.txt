@@ -1,0 +1,579 @@
+===CMD ls -la /proc/device-tree 2>&1; ls -la /sys/firmware/devicetree/base 2>&1===
+ls -la /proc/device-tree 2>&1; ls -la /sys/firmware/devicetree/base 2>&1; ec
+ho __M''K__
+lrwxrwxrwx    1 root     root            29 Jan  1 00:08 /proc/device-tree -> /sys/firmware/devicetree/base
+-r--r--r--    1 root     root             4 Jan  1 00:08 #address-cells
+-r--r--r--    1 root     root             4 Jan  1 00:08 #size-cells
+drwxr-xr-x    8 root     root             0 Jan  1 00:08 .
+drwxr-xr-x    3 root     root             0 Jan  1 00:08 ..
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 aliases
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 chosen
+-r--r--r--    1 root     root            17 Jan  1 00:08 compatible
+drwxr-xr-x    4 root     root             0 Jan  1 00:08 cpus
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 memory
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 memory@40000000
+-r--r--r--    1 root     root            14 Jan  1 00:08 model
+-r--r--r--    1 root     root             1 Jan  1 00:08 name
+drwxr-xr-x   31 root     root             0 Jan  1 00:08 soc
+__MK__
+/ # 
+===CMD find /proc/device-tree -maxdepth 3 2>/dev/null | sed -n '1,200p'===
+find /proc/device-tree -maxdepth 3 2>/dev/null | sed -n '1,200p'; echo __M''
+K__
+/proc/device-tree
+__MK__
+/ # 
+===CMD find /sys/firmware/devicetree/base -maxdepth 3 2>/dev/null | sed -n '1,200p'===
+find /sys/firmware/devicetree/base -maxdepth 3 2>/dev/null | sed -n '1,200p'
+; echo __M''K__
+/sys/firmware/devicetree/base
+/sys/firmware/devicetree/base/soc
+/sys/firmware/devicetree/base/soc/name
+/sys/firmware/devicetree/base/soc/topcrm@94000000
+/sys/firmware/devicetree/base/soc/topcrm@94000000/reg
+/sys/firmware/devicetree/base/soc/topcrm@94000000/name
+/sys/firmware/devicetree/base/soc/topcrm@94000000/#clock-cells
+/sys/firmware/devicetree/base/soc/topcrm@94000000/compatible
+/sys/firmware/devicetree/base/soc/topcrm@94000000/phandle
+/sys/firmware/devicetree/base/soc/topcrm@94000000/linux,phandle
+/sys/firmware/devicetree/base/soc/i2c@9a102000
+/sys/firmware/devicetree/base/soc/i2c@9a102000/reg
+/sys/firmware/devicetree/base/soc/i2c@9a102000/name
+/sys/firmware/devicetree/base/soc/i2c@9a102000/interrupts
+/sys/firmware/devicetree/base/soc/i2c@9a102000/compatible
+/sys/firmware/devicetree/base/soc/i2c@9a102000/clocks
+/sys/firmware/devicetree/base/soc/i2c@9a102000/status
+/sys/firmware/devicetree/base/soc/i2c@9a103000
+/sys/firmware/devicetree/base/soc/i2c@9a103000/reg
+/sys/firmware/devicetree/base/soc/i2c@9a103000/name
+/sys/firmware/devicetree/base/soc/i2c@9a103000/interrupts
+/sys/firmware/devicetree/base/soc/i2c@9a103000/compatible
+/sys/firmware/devicetree/base/soc/i2c@9a103000/clocks
+/sys/firmware/devicetree/base/soc/i2c@9a103000/status
+/sys/firmware/devicetree/base/soc/gephy@9b000000
+/sys/firmware/devicetree/base/soc/gephy@9b000000/reg
+/sys/firmware/devicetree/base/soc/gephy@9b000000/name
+/sys/firmware/devicetree/base/soc/gephy@9b000000/interrupts
+/sys/firmware/devicetree/base/soc/gephy@9b000000/compatible
+/sys/firmware/devicetree/base/soc/gephy@9b000000/status
+/sys/firmware/devicetree/base/soc/pp@92380000
+/sys/firmware/devicetree/base/soc/pp@92380000/reg
+/sys/firmware/devicetree/base/soc/pp@92380000/name
+/sys/firmware/devicetree/base/soc/pp@92380000/interrupts
+/sys/firmware/devicetree/base/soc/pp@92380000/compatible
+/sys/firmware/devicetree/base/soc/pp@92380000/status
+/sys/firmware/devicetree/base/soc/mdio@9a101000
+/sys/firmware/devicetree/base/soc/mdio@9a101000/reg
+/sys/firmware/devicetree/base/soc/mdio@9a101000/name
+/sys/firmware/devicetree/base/soc/mdio@9a101000/compatible
+/sys/firmware/devicetree/base/soc/mdio@9a101000/clocks
+/sys/firmware/devicetree/base/soc/mdio@9a101000/status
+/sys/firmware/devicetree/base/soc/nand@00d80000
+/sys/firmware/devicetree/base/soc/nand@00d80000/reg
+/sys/firmware/devicetree/base/soc/nand@00d80000/name
+/sys/firmware/devicetree/base/soc/nand@00d80000/interrupts
+/sys/firmware/devicetree/base/soc/nand@00d80000/reg-names
+/sys/firmware/devicetree/base/soc/nand@00d80000/compatible
+/sys/firmware/devicetree/base/soc/nand@00d80000/clocks
+/sys/firmware/devicetree/base/soc/nand@00d80000/dma-mask
+/sys/firmware/devicetree/base/soc/nand@00d80000/status
+/sys/firmware/devicetree/base/soc/nand@00d80000/#address-cells
+/sys/firmware/devicetree/base/soc/nand@00d80000/#size-cells
+/sys/firmware/devicetree/base/soc/compatible
+/sys/firmware/devicetree/base/soc/idm@921c8000
+/sys/firmware/devicetree/base/soc/idm@921c8000/reg
+/sys/firmware/devicetree/base/soc/idm@921c8000/name
+/sys/firmware/devicetree/base/soc/idm@921c8000/interrupts
+/sys/firmware/devicetree/base/soc/idm@921c8000/compatible
+/sys/firmware/devicetree/base/soc/idm@921c8000/status
+/sys/firmware/devicetree/base/soc/mg-crm@00804000
+/sys/firmware/devicetree/base/soc/mg-crm@00804000/reg
+/sys/firmware/devicetree/base/soc/mg-crm@00804000/name
+/sys/firmware/devicetree/base/soc/mg-crm@00804000/compatible
+/sys/firmware/devicetree/base/soc/timer@00800200
+/sys/firmware/devicetree/base/soc/timer@00800200/reg
+/sys/firmware/devicetree/base/soc/timer@00800200/name
+/sys/firmware/devicetree/base/soc/timer@00800200/interrupts
+/sys/firmware/devicetree/base/soc/timer@00800200/compatible
+/sys/firmware/devicetree/base/soc/timer@00800200/clocks
+/sys/firmware/devicetree/base/soc/timer@00800200/interrupt-parent
+/sys/firmware/devicetree/base/soc/pcie@10000000
+/sys/firmware/devicetree/base/soc/pcie@10000000/name
+/sys/firmware/devicetree/base/soc/pcie@10000000/interrupts
+/sys/firmware/devicetree/base/soc/pcie@10000000/compatible
+/sys/firmware/devicetree/base/soc/pcie@10000000/status
+/sys/firmware/devicetree/base/soc/tm@92340000
+/sys/firmware/devicetree/base/soc/tm@92340000/reg
+/sys/firmware/devicetree/base/soc/tm@92340000/name
+/sys/firmware/devicetree/base/soc/tm@92340000/interrupts
+/sys/firmware/devicetree/base/soc/tm@92340000/compatible
+/sys/firmware/devicetree/base/soc/tm@92340000/status
+/sys/firmware/devicetree/base/soc/npp@921c0000
+/sys/firmware/devicetree/base/soc/npp@921c0000/reg
+/sys/firmware/devicetree/base/soc/npp@921c0000/name
+/sys/firmware/devicetree/base/soc/npp@921c0000/interrupts
+/sys/firmware/devicetree/base/soc/npp@921c0000/compatible
+/sys/firmware/devicetree/base/soc/npp@921c0000/status
+/sys/firmware/devicetree/base/soc/ssp@9a105000
+/sys/firmware/devicetree/base/soc/ssp@9a105000/reg
+/sys/firmware/devicetree/base/soc/ssp@9a105000/name
+/sys/firmware/devicetree/base/soc/ssp@9a105000/interrupts
+/sys/firmware/devicetree/base/soc/ssp@9a105000/compatible
+/sys/firmware/devicetree/base/soc/ssp@9a105000/clocks
+/sys/firmware/devicetree/base/soc/ssp@9a105000/silicon@0
+/sys/firmware/devicetree/base/soc/ssp@9a105000/status
+/sys/firmware/devicetree/base/soc/ssp@9a105000/spi-num-chipselects
+/sys/firmware/devicetree/base/soc/lsp0crpm@94400000
+/sys/firmware/devicetree/base/soc/lsp0crpm@94400000/reg
+/sys/firmware/devicetree/base/soc/lsp0crpm@94400000/name
+/sys/firmware/devicetree/base/soc/lsp0crpm@94400000/#clock-cells
+/sys/firmware/devicetree/base/soc/lsp0crpm@94400000/compatible
+/sys/firmware/devicetree/base/soc/lsp0crpm@94400000/phandle
+/sys/firmware/devicetree/base/soc/lsp0crpm@94400000/linux,phandle
+/sys/firmware/devicetree/base/soc/spifc@94406000
+/sys/firmware/devicetree/base/soc/spifc@94406000/reg
+/sys/firmware/devicetree/base/soc/spifc@94406000/name
+/sys/firmware/devicetree/base/soc/spifc@94406000/interrupts
+/sys/firmware/devicetree/base/soc/spifc@94406000/reg-names
+/sys/firmware/devicetree/base/soc/spifc@94406000/compatible
+/sys/firmware/devicetree/base/soc/spifc@94406000/clocks
+/sys/firmware/devicetree/base/soc/spifc@94406000/status
+/sys/firmware/devicetree/base/soc/spifc@94406000/#address-cells
+/sys/firmware/devicetree/base/soc/spifc@94406000/#size-cells
+/sys/firmware/devicetree/base/soc/temp@94100034
+/sys/firmware/devicetree/base/soc/temp@94100034/reg
+/sys/firmware/devicetree/base/soc/temp@94100034/name
+/sys/firmware/devicetree/base/soc/temp@94100034/interrupts
+/sys/firmware/devicetree/base/soc/temp@94100034/compatible
+/sys/firmware/devicetree/base/soc/temp@94100034/status
+/sys/firmware/devicetree/base/soc/ranges
+/sys/firmware/devicetree/base/soc/interrupt-controller@00801000
+/sys/firmware/devicetree/base/soc/interrupt-controller@00801000/reg
+/sys/firmware/devicetree/base/soc/interrupt-controller@00801000/name
+/sys/firmware/devicetree/base/soc/interrupt-controller@00801000/compatible
+/sys/firmware/devicetree/base/soc/interrupt-controller@00801000/#interrupt-cells
+/sys/firmware/devicetree/base/soc/interrupt-controller@00801000/#address-cells
+/sys/firmware/devicetree/base/soc/interrupt-controller@00801000/phandle
+/sys/firmware/devicetree/base/soc/interrupt-controller@00801000/interrupt-controller
+/sys/firmware/devicetree/base/soc/interrupt-controller@00801000/#size-cells
+/sys/firmware/devicetree/base/soc/interrupt-controller@00801000/linux,phandle
+/sys/firmware/devicetree/base/soc/tdm@9a106000
+/sys/firmware/devicetree/base/soc/tdm@9a106000/reg
+/sys/firmware/devicetree/base/soc/tdm@9a106000/name
+/sys/firmware/devicetree/base/soc/tdm@9a106000/interrupts
+/sys/firmware/devicetree/base/soc/tdm@9a106000/compatible
+/sys/firmware/devicetree/base/soc/tdm@9a106000/clocks
+/sys/firmware/devicetree/base/soc/tdm@9a106000/status
+/sys/firmware/devicetree/base/soc/lsp1crpm@9a100000
+/sys/firmware/devicetree/base/soc/lsp1crpm@9a100000/reg
+/sys/firmware/devicetree/base/soc/lsp1crpm@9a100000/name
+/sys/firmware/devicetree/base/soc/lsp1crpm@9a100000/#clock-cells
+/sys/firmware/devicetree/base/soc/lsp1crpm@9a100000/compatible
+/sys/firmware/devicetree/base/soc/lsp1crpm@9a100000/phandle
+/sys/firmware/devicetree/base/soc/lsp1crpm@9a100000/linux,phandle
+/sys/firmware/devicetree/base/soc/serial@0x94404000
+/sys/firmware/devicetree/base/soc/serial@0x94404000/reg
+/sys/firmware/devicetree/base/soc/serial@0x94404000/name
+/sys/firmware/devicetree/base/soc/serial@0x94404000/interrupts
+/sys/firmware/devicetree/base/soc/serial@0x94404000/compatible
+/sys/firmware/devicetree/base/soc/serial@0x94404000/clock-names
+/sys/firmware/devicetree/base/soc/serial@0x94404000/clocks
+/sys/firmware/devicetree/base/soc/serial@0x94404000/status
+/sys/firmware/devicetree/base/soc/serial@0x94405000
+/sys/firmware/devicetree/base/soc/serial@0x94405000/reg
+/sys/firmware/devicetree/base/soc/serial@0x94405000/name
+/sys/firmware/devicetree/base/soc/serial@0x94405000/interrupts
+/sys/firmware/devicetree/base/soc/serial@0x94405000/compatible
+/sys/firmware/devicetree/base/soc/serial@0x94405000/clock-names
+/sys/firmware/devicetree/base/soc/serial@0x94405000/clocks
+/sys/firmware/devicetree/base/soc/serial@0x94405000/status
+/sys/firmware/devicetree/base/soc/#address-cells
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/reg
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/name
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/arm,tag-latency
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/compatible
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/arm,double-linefill
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/arm,data-latency
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/arm,double-linefill-incr
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/cache-level
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/phandle
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/cache-unified
+/sys/firmware/devicetree/base/soc/l2-cache-controller@0x00c00000/linux,phandle
+/sys/firmware/devicetree/base/soc/pon@92000000
+/sys/firmware/devicetree/base/soc/pon@92000000/reg
+/sys/firmware/devicetree/base/soc/pon@92000000/name
+/sys/firmware/devicetree/base/soc/pon@92000000/interrupts
+/sys/firmware/devicetree/base/soc/pon@92000000/compatible
+/sys/firmware/devicetree/base/soc/pon@92000000/status
+/sys/firmware/devicetree/base/soc/usb@09000000
+/sys/firmware/devicetree/base/soc/usb@09000000/reg
+/sys/firmware/devicetree/base/soc/usb@09000000/name
+/sys/firmware/devicetree/base/soc/usb@09000000/interrupts
+/sys/firmware/devicetree/base/soc/usb@09000000/compatible
+/sys/firmware/devicetree/base/soc/usb@09000000/dr_mode
+/sys/firmware/devicetree/base/soc/usb@09000000/status
+/sys/firmware/devicetree/base/soc/usb@09100000
+/sys/firmware/devicetree/base/soc/usb@09100000/reg
+/sys/firmware/devicetree/base/soc/usb@09100000/name
+/sys/firmware/devicetree/base/soc/usb@09100000/dwc3@0x09100000
+/sys/firmware/devicetree/base/soc/usb@09100000/compatible
+/sys/firmware/devicetree/base/soc/usb@09100000/clock-names
+/sys/firmware/devicetree/base/soc/usb@09100000/clocks
+/sys/firmware/devicetree/base/soc/usb@09100000/ranges
+/sys/firmware/devicetree/base/soc/usb@09100000/status
+/sys/firmware/devicetree/base/soc/usb@09100000/#address-cells
+/sys/firmware/devicetree/base/soc/usb@09100000/#size-cells
+/sys/firmware/devicetree/base/soc/#size-cells
+/sys/firmware/devicetree/base/soc/iram@200000
+__MK__
+/ # 
+===CMD ls /sys/bus/platform/devices 2>&1; echo ---; ls /sys/bus/platform/drivers 2>&1===
+ls /sys/bus/platform/devices 2>&1; echo ---; ls /sys/bus/platform/drivers 2>
+&1; echo __M''K__
+800200.timer                 94406000.spifc
+800620.watchdog              9a100000.lsp1crpm
+801000.interrupt-controller  9a101000.mdio
+804000.mg-crm                9a102000.i2c
+9000000.usb                  9a105000.ssp
+9100000.usb                  9a106000.tdm
+92000000.pon                 9b000000.gephy
+921c0000.npp                 alarmtimer
+92340000.tm                  c00000.l2-cache-controller
+92380000.pp                  d80000.nand
+94000000.topcrm              regulatory.0
+94100034.temp                soc
+94400000.lsp0crpm            soc:pcie@10000000
+94404000.serial              tm
+94405000.serial
+---
+ZX279121-spifc     leds-gpio          smsc911x           zx_spi
+alarmtimer         mtd-ram            syscon             zx_temp
+denali-nand-dt     of-flash           syscon-reboot      zx_wdt
+dw_mmc             physmap-flash      zte,zx279127-pcie
+i2c                pinctrl-single     zx-uart
+__MK__
+/ # 
+===CMD find /sys/firmware/devicetree/base -iname '*crypto*' -o -iname '*spi*' -o -iname '*nand*' -o -iname '*sec*' 2>/dev/null | sed -n '1,120p'===
+find /sys/firmware/devicetree/base -iname '*crypto*' -o -iname '*spi*' -o -i
+name '*nand*' -o -iname '*sec*' 2>/dev/null | sed -n '1,120p'; echo __M''K__
+/sys/firmware/devicetree/base/soc/nand@00d80000
+/sys/firmware/devicetree/base/soc/ssp@9a105000/silicon@0/spi-max-frequency
+/sys/firmware/devicetree/base/soc/ssp@9a105000/spi-num-chipselects
+/sys/firmware/devicetree/base/soc/spifc@94406000
+__MK__
+/ # 
+===CMD hexdump -C -s 0x94406000 -n 512 /dev/mem===
+hexdump -C -s 0x94406000 -n 512 /dev/mem; echo __M''K__
+hexdump: number 0x94406000 is not in 0..2147483647 range
+__MK__
+/ # 
+===CMD hexdump -C -s 0x94400000 -n 256 /dev/mem===
+hexdump -C -s 0x94400000 -n 256 /dev/mem; echo __M''K__
+hexdump: number 0x94400000 is not in 0..2147483647 range
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE 'zx_|zte_|spifc|cipher|crypto|skcipher|secure|sec_|otp|efuse|key' | grep -viE '\[(mtlk|mac80211|ieee80211|cfg80211|compat|mtlkroot)' | sed -n '1,200p'===
+cat /proc/kallsyms | grep -iE 'zx_|zte_|spifc|cipher|crypto|skcipher|secure|
+sec_|otp|efuse|key' | grep -viE '\[(mtlk|mac80211|ieee80211|cfg80211|compat|mtlk
+root)' | sed -n '1,200p'; echo __M''K__
+c000c500 T pdt_bootparam_init
+c000f41c T platform_can_cpu_hotplug
+c0018a34 T zte_get_slic_info
+c0018ad0 T zte_get_slic_rstpin
+c0018b24 T zte_get_vid
+c0018c54 T zte_get_pon_mode
+c0018c9c T zte_get_wan_port
+c0018ce4 T zte_gpio_init
+c00192b0 T zte_board_init
+c00194f8 T zx_secondary_startup
+c0019500 t zx_boot_secondary
+c001959c t zx_secondary_init
+c00195b0 T zx_mdio_read
+c0019704 T zx_mdio_write
+c0030710 T __alloc_workqueue_key
+c0033520 W compat_sys_keyctl
+c0033520 W sys_add_key
+c0033520 W sys_keyctl
+c0033520 W sys_request_key
+c0046eec T __wake_up_locked_key
+c00473e8 T __wake_up_sync_key
+c0047cb4 t cpudl_change_key
+c005926c T nsec_to_clock_t
+c0059778 T init_timer_key
+c00669f8 t get_futex_key_refs
+c0066a50 t get_futex_key
+c00673c8 t drop_futex_key_refs
+c0069b74 t hotplug_cfd
+c00adb44 T memblock_mark_hotplug
+c00adbcc T memblock_clear_hotplug
+c0155940 T cap_bprm_secureexec
+c0155ff0 T crypto_find_alg
+c0156050 T crypto_mod_get
+c015608c T crypto_mod_put
+c01560dc T crypto_larval_alloc
+c0156168 T crypto_shoot_alg
+c0156198 t __crypto_alg_lookup
+c0156288 T crypto_alg_lookup
+c01562cc t crypto_larval_wait
+c0156344 T crypto_larval_lookup
+c0156480 t crypto_larval_destroy
+c01564b4 T crypto_larval_kill
+c015653c T crypto_probing_notify
+c0156588 T crypto_alg_mod_lookup
+c015660c T crypto_has_alg
+c0156630 t crypto_exit_ops
+c0156674 T __crypto_alloc_tfm
+c01567ac T crypto_alloc_base
+c0156840 T crypto_create_tfm
+c01568ec T crypto_alloc_tfm
+c01569c4 T crypto_destroy_tfm
+c0156a1c t cipher_crypt_unaligned
+c0156a8c t cipher_decrypt_unaligned
+c0156ad0 t cipher_encrypt_unaligned
+c0156b14 t setkey
+c0156bf0 T crypto_init_cipher_ops
+c0156c38 T crypto_exit_cipher_ops
+c0156c3c t crypto_compress
+c0156c48 t crypto_decompress
+c0156c54 T crypto_init_compress_ops
+c0156c70 T crypto_exit_compress_ops
+c0156c74 T __crypto_memneq
+c0156d40 T crypto_remove_final
+c0156dd4 T crypto_get_attr_type
+c0156e14 T crypto_attr_u32
+c0156e58 T crypto_init_queue
+c0156e74 T crypto_tfm_in_queue
+c0156eac T crypto_xor
+c0156f20 T crypto_check_attr_type
+c0156f7c T crypto_enqueue_request
+c0156fd8 T __crypto_dequeue_request
+c0157030 T crypto_dequeue_request
+c0157038 t crypto_destroy_instance
+c0157054 T crypto_register_template
+c01570e0 T crypto_init_spawn
+c0157138 T crypto_init_spawn2
+c015716c T crypto_drop_spawn
+c01571b8 t crypto_check_alg
+c015725c t __crypto_register_alg
+c01573c4 t __crypto_lookup_template
+c0157438 t crypto_spawn_alg
+c01574a0 T crypto_spawn_tfm
+c0157500 T crypto_spawn_tfm2
+c0157544 T crypto_register_notifier
+c0157554 T crypto_unregister_notifier
+c0157564 T crypto_alloc_instance2
+c0157608 T crypto_alloc_instance
+c0157654 T crypto_inc
+c01576dc T crypto_attr_alg_name
+c0157720 T crypto_attr_alg2
+c0157750 t crypto_remove_instance
+c0157808 T crypto_remove_spawns
+c0157a70 t crypto_remove_alg
+c0157ae0 T crypto_unregister_template
+c0157be0 T crypto_alg_tested
+c0157da4 t crypto_wait_for_test
+c0157e1c T crypto_unregister_instance
+c0157e78 T crypto_register_instance
+c0157f5c T crypto_unregister_alg
+c0157fe4 T crypto_unregister_algs
+c0158044 T crypto_register_alg
+c01580a0 T crypto_register_algs
+c0158120 T crypto_lookup_template
+c015847c t crypto_info_open
+c015869c T crypto_aead_setauthsize
+c01586f4 t crypto_aead_ctxsize
+c0158704 t crypto_init_aead_ops
+c01587d8 t crypto_init_nivaead_ops
+c015885c t crypto_aead_report
+c01588dc t crypto_nivaead_report
+c015894c t crypto_aead_show
+c01589f4 t crypto_nivaead_show
+c0158a8c t setkey
+c0158e40 T crypto_lookup_aead
+c015902c T crypto_grab_aead
+c0159090 T crypto_alloc_aead
+c0159128 t crypto_ablkcipher_ctxsize
+c0159130 T skcipher_null_givencrypt
+c0159144 T skcipher_null_givdecrypt
+c0159158 t crypto_init_ablkcipher_ops
+c01591d0 t crypto_init_givcipher_ops
+c0159248 T __ablkcipher_walk_complete
+c01592ac t ablkcipher_walk_next
+c01594e4 T ablkcipher_walk_done
+c01596d8 T ablkcipher_walk_phys
+c0159850 t crypto_ablkcipher_report
+c01598d8 t crypto_givcipher_report
+c0159960 t crypto_ablkcipher_show
+c0159a1c t crypto_givcipher_show
+c0159ad8 t setkey
+c0159ba8 T crypto_lookup_skcipher
+c0159e00 T crypto_grab_skcipher
+c0159e64 T crypto_alloc_ablkcipher
+c0159f08 T crypto_default_geniv
+c0159fc4 t crypto_blkcipher_ctxsize
+c0159ff4 t crypto_init_blkcipher_ops
+c015a0d0 t blkcipher_walk_next
+c015a424 T blkcipher_walk_done
+c015a64c t blkcipher_walk_first
+c015a7c4 T blkcipher_walk_virt
+c015a808 T blkcipher_walk_phys
+c015a84c T blkcipher_walk_virt_block
+c015a898 T blkcipher_aead_walk_virt_block
+c015a8d4 t crypto_blkcipher_report
+c015a95c t crypto_blkcipher_show
+c015a9ec t setkey
+c015aabc t async_setkey
+c015aac0 T skcipher_geniv_free
+c015aadc T skcipher_geniv_alloc
+c015ae20 T skcipher_geniv_init
+c015ae60 T skcipher_geniv_exit
+c015bff8 t ahash_nosetkey
+c015c010 t crypto_ahash_extsize
+c015c02c T crypto_hash_walk_done
+c015c3ec t crypto_ahash_report
+c015c444 t crypto_ahash_show
+c015c4b4 t crypto_ahash_init_tfm
+c015c574 T crypto_alloc_ahash
+c015c58c T crypto_register_ahash
+c015c5d8 T crypto_unregister_ahash
+c015c648 T crypto_init_ahash_spawn
+c015c680 T crypto_hash_walk_first
+c015c6d0 T crypto_ahash_walk_first
+c015c724 T crypto_ahash_setkey
+c015c7ac t crypto_ahash_op
+c015c82c T crypto_ahash_final
+c015c838 T crypto_ahash_finup
+c015c844 T crypto_ahash_digest
+c015c850 T crypto_hash_walk_first_compat
+c015c8a4 t shash_no_setkey
+c015c930 t crypto_shash_ctxsize
+c015c944 t crypto_shash_init_tfm
+c015c95c t crypto_shash_extsize
+c015ca6c T crypto_shash_setkey
+c015caf8 t shash_async_setkey
+c015cb00 t shash_compat_setkey
+c015cb0c T crypto_shash_update
+c015cc04 T crypto_shash_final
+c015cccc T crypto_shash_finup
+c015cd40 T crypto_shash_digest
+c015cddc t crypto_exit_shash_ops_async
+c015cde8 t crypto_exit_shash_ops_compat
+c015ce08 t crypto_shash_report
+c015ce60 t crypto_shash_show
+c015d010 t crypto_init_shash_ops
+c015d100 T crypto_alloc_shash
+c015d118 T crypto_register_shash
+c015d138 T crypto_unregister_shash
+c015d140 T crypto_register_shashes
+c015d1c8 T crypto_unregister_shashes
+c015d26c T crypto_init_shash_spawn
+c015d450 T crypto_init_shash_ops_async
+c015d54c t crypto_pcomp_init
+c015d554 t crypto_pcomp_extsize
+c015d55c t crypto_pcomp_init_tfm
+c015d564 T crypto_alloc_pcomp
+c015d57c t crypto_pcomp_report
+c015d5c0 t crypto_pcomp_show
+c015d5cc T crypto_register_pcomp
+c015d5f0 T crypto_unregister_pcomp
+__MK__
+/ # 
+===CMD ls -la /sys/class/ 2>&1; echo ---; ls /sys/kernel/debug 2>&1===
+ls -la /sys/class/ 2>&1; echo ---; ls /sys/kernel/debug 2>&1; echo __M''K__
+drwxr-xr-x   30 root     root             0 Jan  1 00:00 .
+dr-xr-xr-x   12 root     root             0 Jan  1 00:00 ..
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 ata_device
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 ata_link
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 ata_port
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 bdi
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 block
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 gpio
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 graphics
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 i2c-adapter
+drwxr-xr-x    2 root     root             0 Jan  1 00:00 ieee80211
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 input
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 leds
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 mdio_bus
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 mem
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 misc
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 mmc_host
+drwxr-xr-x    2 root     root             0 Jan  1 00:04 mtd
+drwxr-xr-x    2 root     root             0 Jan  1 00:00 net
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 pci_bus
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 power_supply
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 ppp
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 scsi_changer
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 scsi_device
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 scsi_generic
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 scsi_host
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 spi_master
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 spidev
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 tty
+drwxr-xr-x    2 root     root             0 Jan  1 00:08 ubi
+---
+bdi                 gpio                pinctrl             sleep_time
+clk                 hid                 pm_qos              ubi
+extfrag             ieee80211           ras
+fault_around_bytes  memblock            regmap
+__MK__
+/ # 
+===CMD cat /proc/devices; echo ---; cat /proc/misc===
+cat /proc/devices; echo ---; cat /proc/misc; echo __M''K__
+Character devices:
+  1 mem
+  2 pty
+  3 ttyp
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+ 10 misc
+ 13 input
+ 21 sg
+ 29 fb
+ 86 ch
+ 90 mtd
+ 99 logger_main
+101 logger_sys
+104 switch_dev
+108 ppp
+128 ptm
+133 ioctl_dev
+134 boardcfg
+136 pts
+153 spi
+198 tm_sample_dev
+204 ttyAMA
+222 fpga
+253 mtlk_irb
+254 mtlk_log
+
+Block devices:
+259 blkext
+ 31 mtdblock
+179 mmc
+254 ubiblock
+---
+ 57 ubi_ctrl
+ 59 memory_bandwidth
+ 60 network_throughput
+ 61 network_latency
+ 62 cpu_dma_latency
+183 hw_random
+ 63 vga_arbiter
+__MK__
+/ # 
+===CMD which devmem2; devmem2 0x94406000 w 2>&1===
+which devmem2; devmem2 0x94406000 w 2>&1; echo __M''K__
+/bin/devmem2
+Memory mapped at address 0xb6f97000.
+Value at address 0x94406000 (0xb6f97000): 0x1040000
+__MK__
+/ # 
+===CMD cat /proc/device-tree/model 2>&1; echo; cat /proc/device-tree/compatible 2>&1; echo===
+cat /proc/device-tree/model 2>&1; echo; cat /proc/device-tree/compatible 2>&
+1; echo; echo __M''K__
+ZTE ZX279128S 
+zte,zx279128-smp 
+__MK__
+/ # 

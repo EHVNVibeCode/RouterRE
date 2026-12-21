@@ -1,0 +1,421 @@
+===CMD cat /proc/kallsyms | awk '$1<="c06966a0"{l=$0} END{print l}'===
+cat /proc/kallsyms | awk '$1<="c06966a0"{l=$0} END{print l}'; echo __M''K__
+bf000678 T plat_i2c_read_byte   [bspdriver]
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | awk '$1>"c06966a0"{print; exit}'===
+cat /proc/kallsyms | awk '$1>"c06966a0"{print; exit}'; echo __M''K__
+c06966c0 b stacks
+cat: write error: Broken pipe
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | awk '$1>="c069600" && $1<="c069700"'===
+cat /proc/kallsyms | awk '$1>="c069600" && $1<="c069700"'; echo __M''K__
+c0696000 d __warned.20296
+c0696001 d __warned.25236
+c0696002 d __warned.10673
+c0696003 d __warned.25305
+c0696004 d __warned.12176
+c0696005 d __warned.12176
+c0696006 d __warned.12176
+c0696007 d __warned.50350
+c0696008 d __warned.50462
+c0696009 d __warned.41808
+c069600a d __warned.52171
+c069600b d __warned.54919
+c069600c d __warned.36878
+c069600d d __warned.55633
+c069600e d __warned.55769
+c069600f d __warned.41072
+c0696010 d __warned.43602
+c0696011 d __warned.43885
+c0696012 d __warned.42430
+c0696013 d __warned.42455
+c0696014 d __warned.41837
+c0696015 d __warned.47166
+c0696016 d __warned.47376
+c0696017 d __warned.49338
+c0696018 d __warned.48059
+c0696019 d __warned.41808
+c069601a d __warned.41808
+c069601b d __warned.41808
+c069601c d __warned.48779
+c069601d d __warned.49413
+c069601e d __warned.50014
+c069601f d __warned.47828
+c0696020 d __warned.47428
+c0696021 d __warned.41832
+c0696022 d __warned.41102
+c0696023 d __warned.41102
+c0696024 d __warned.44485
+c0696025 d __warned.42174
+c0696026 d __warned.41102
+c0696027 d __warned.47988
+c0696028 d __warned.48385
+c0696029 d __warned.48297
+c069602a d __warned.6900
+c0696040 B reset_devices
+c0696040 D _edata
+c0696040 D _edata_loc
+c0696040 B __bss_start
+c0696040 D __start___jump_table
+c0696040 D __start___verbose
+c0696040 D __stop___jump_table
+c0696040 D __stop___verbose
+c0696044 b ramdisk_execute_command
+c0696048 b panic_later
+c069604c b panic_param
+c0696050 B saved_command_line
+c0696054 b initcall_command_line
+c0696058 b static_command_line
+c069605c B initcall_debug
+c0696060 b execute_command
+c0696064 b root_wait
+c0696068 b once.56097
+c069606c b is_tmpfs
+c0696070 B ROOT_DEV
+c0696074 B preset_lpj
+c0696078 b printed.8168
+c069607c B lpj_fine
+c0696080 B irq_err_count
+c0696084 B arm_pm_idle
+c0696088 B thread_notify_head
+c0696090 b signal_page
+c0696098 b soft_restart_stack
+c0696118 B pm_power_off
+c069611c B arm_pm_restart
+c0696120 b cpu_name
+c0696124 B elf_platform
+c069612c b machine_name
+c0696130 B system_rev
+c0696134 B system_serial_high
+c0696138 B system_serial_low
+c069613c b bootPara
+c0696690 B ptPartition_info
+c0696694 B pt_info
+c069669c B isOpenFW
+c06966a0 B zte_token
+c06966c0 b stacks
+c0696740 B pdt_mem_size
+c0696744 B zxic_mem_size
+c0696748 B back_versioninfo
+c0696848 B mpidr_hash
+c069685c B pdt_verinfo
+c0696da0 B processor_id
+c0696dc0 b signal_return_offset
+c0696dc4 B user_debug
+c0696dc8 b die_lock
+c0696dcc b die_nest_count
+c0696dd0 b die_counter.25028
+c0696dd4 b undef_lock
+c0696dd8 B vectors_page
+c0696ddc B gs_ztebootinfo
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE ' [dDbBrR] .*(aes|crypt|rootfs|scramble|pdt|bootparam|partition)' | grep -viE '\[(mtlk|mac80211|ieee80211|cfg80211|compat|mtlkroot)' | sed -n '1,120p'===
+cat /proc/kallsyms | grep -iE ' [dDbBrR] .*(aes|crypt|rootfs|scramble|pdt|bo
+otparam|partition)' | grep -viE '\[(mtlk|mac80211|ieee80211|cfg80211|compat|mtlk
+root)' | sed -n '1,120p'; echo __M''K__
+c0462358 r partition_info
+c0491634 r crypto_seq_ops
+c0491644 r proc_crypto_ops
+c04916b4 R crypto_aead_type
+c04916e0 R crypto_nivaead_type
+c049170c R crypto_givcipher_type
+c0491738 R crypto_ablkcipher_type
+c0491764 R crypto_blkcipher_type
+c0491790 R crypto_ahash_type
+c04917bc r crypto_shash_type
+c04917e8 r crypto_pcomp_type
+c049183c R crypto_fl_tab
+c049283c R crypto_ft_tab
+c049383c R crypto_it_tab
+c049483c R crypto_il_tab
+c0495a3c R crypto_rng_type
+c0495b8c r partitions_op
+c0495c1c r proc_partitions_operations
+c04b8494 r _Progress_UUIE_cryptoTokens
+c04b84a0 r _CryptoH323Token
+c04b8500 r _CryptoToken
+c04b8530 r _CryptoToken_cryptoPwdEncr
+c04b8554 r _CryptoToken_cryptoHashedToken
+c04b8578 r _CryptoToken_cryptoHashedToken_token
+c04b859c r _CryptoToken_cryptoSignedToken
+c04b85b4 r _CryptoToken_cryptoSignedToken_token
+c04b85e4 r _CryptoToken_cryptoEncryptedToken
+c04b85fc r _CryptoToken_cryptoEncryptedToken_token
+c04b8620 r _CryptoH323Token_cryptoFastStart
+c04b8650 r _CryptoH323Token_cryptoGKCert
+c04b8680 r _CryptoH323Token_cryptoEPCert
+c04b86b0 r _CryptoH323Token_cryptoGKPwdEncr
+c04b86d4 r _CryptoH323Token_cryptoEPPwdEncr
+c04b86f8 r _CryptoH323Token_cryptoGKPwdHash
+c04b871c r _CryptoH323Token_cryptoGKPwdHash_token
+c04b8740 r _CryptoH323Token_cryptoEPPwdHash
+c04b8764 r _CryptoH323Token_cryptoEPPwdHash_token
+c04b9700 r _EncryptionMode
+c05c9090 R __ksymtab___crypto_memneq
+c05ca608 R __ksymtab_crypto_sha256_finup
+c05ca610 R __ksymtab_crypto_sha256_update
+c05cbf30 R __ksymtab_invalidate_partition
+c05cc5f8 R __ksymtab_led_key_pdt_init
+c05cdab8 R __ksymtab_pdt_mem_size
+c05d0310 R __ksymtab___crypto_alloc_tfm
+c05d0318 R __ksymtab___crypto_dequeue_request
+c05d0620 R __ksymtab_add_mtd_partitions
+c05d1230 R __ksymtab_crypto_ablkcipher_type
+c05d1238 R __ksymtab_crypto_aead_setauthsize
+c05d1240 R __ksymtab_crypto_aead_type
+c05d1248 R __ksymtab_crypto_aes_expand_key
+c05d1250 R __ksymtab_crypto_aes_set_key
+c05d1258 R __ksymtab_crypto_ahash_digest
+c05d1260 R __ksymtab_crypto_ahash_final
+c05d1268 R __ksymtab_crypto_ahash_finup
+c05d1270 R __ksymtab_crypto_ahash_setkey
+c05d1278 R __ksymtab_crypto_ahash_type
+c05d1280 R __ksymtab_crypto_ahash_walk_first
+c05d1288 R __ksymtab_crypto_alg_list
+c05d1290 R __ksymtab_crypto_alg_lookup
+c05d1298 R __ksymtab_crypto_alg_mod_lookup
+c05d12a0 R __ksymtab_crypto_alg_sem
+c05d12a8 R __ksymtab_crypto_alg_tested
+c05d12b0 R __ksymtab_crypto_alloc_ablkcipher
+c05d12b8 R __ksymtab_crypto_alloc_aead
+c05d12c0 R __ksymtab_crypto_alloc_ahash
+c05d12c8 R __ksymtab_crypto_alloc_base
+c05d12d0 R __ksymtab_crypto_alloc_instance
+c05d12d8 R __ksymtab_crypto_alloc_instance2
+c05d12e0 R __ksymtab_crypto_alloc_pcomp
+c05d12e8 R __ksymtab_crypto_alloc_shash
+c05d12f0 R __ksymtab_crypto_alloc_tfm
+c05d12f8 R __ksymtab_crypto_attr_alg2
+c05d1300 R __ksymtab_crypto_attr_alg_name
+c05d1308 R __ksymtab_crypto_attr_u32
+c05d1310 R __ksymtab_crypto_blkcipher_type
+c05d1318 R __ksymtab_crypto_chain
+c05d1320 R __ksymtab_crypto_check_attr_type
+c05d1328 R __ksymtab_crypto_create_tfm
+c05d1330 R __ksymtab_crypto_default_rng
+c05d1338 R __ksymtab_crypto_dequeue_request
+c05d1340 R __ksymtab_crypto_destroy_tfm
+c05d1348 R __ksymtab_crypto_drop_spawn
+c05d1350 R __ksymtab_crypto_enqueue_request
+c05d1358 R __ksymtab_crypto_find_alg
+c05d1360 R __ksymtab_crypto_fl_tab
+c05d1368 R __ksymtab_crypto_ft_tab
+c05d1370 R __ksymtab_crypto_get_attr_type
+c05d1378 R __ksymtab_crypto_get_default_rng
+c05d1380 R __ksymtab_crypto_givcipher_type
+c05d1388 R __ksymtab_crypto_grab_aead
+c05d1390 R __ksymtab_crypto_grab_skcipher
+c05d1398 R __ksymtab_crypto_has_alg
+c05d13a0 R __ksymtab_crypto_hash_walk_done
+c05d13a8 R __ksymtab_crypto_hash_walk_first
+c05d13b0 R __ksymtab_crypto_il_tab
+c05d13b8 R __ksymtab_crypto_inc
+c05d13c0 R __ksymtab_crypto_init_ahash_spawn
+c05d13c8 R __ksymtab_crypto_init_queue
+c05d13d0 R __ksymtab_crypto_init_shash_spawn
+c05d13d8 R __ksymtab_crypto_init_spawn
+c05d13e0 R __ksymtab_crypto_init_spawn2
+c05d13e8 R __ksymtab_crypto_it_tab
+c05d13f0 R __ksymtab_crypto_larval_alloc
+c05d13f8 R __ksymtab_crypto_larval_kill
+c05d1400 R __ksymtab_crypto_larval_lookup
+c05d1408 R __ksymtab_crypto_lookup_aead
+c05d1410 R __ksymtab_crypto_lookup_skcipher
+c05d1418 R __ksymtab_crypto_lookup_template
+c05d1420 R __ksymtab_crypto_mod_get
+c05d1428 R __ksymtab_crypto_mod_put
+c05d1430 R __ksymtab_crypto_nivaead_type
+c05d1438 R __ksymtab_crypto_probing_notify
+c05d1440 R __ksymtab_crypto_put_default_rng
+c05d1448 R __ksymtab_crypto_register_ahash
+c05d1450 R __ksymtab_crypto_register_alg
+c05d1458 R __ksymtab_crypto_register_algs
+c05d1460 R __ksymtab_crypto_register_instance
+c05d1468 R __ksymtab_crypto_register_notifier
+c05d1470 R __ksymtab_crypto_register_pcomp
+__MK__
+/ # 
+===CMD cat /proc/net/route; echo ---; ifconfig 2>&1 | sed -n '1,60p'===
+cat /proc/net/route; echo ---; ifconfig 2>&1 | sed -n '1,60p'; echo __M''K__
+Iface   Destination     Gateway         Flags   RefCnt  Use     Metric  Mask            MTU     Window  IRTT                                                       
+br0     0016A8C0        00000000        0001    0       0       0       00FFFFFF        0       0       0                                                                                
+---
+br0       Link encap:Ethernet  HWaddr C8:98:28:40:58:95  
+          inet addr:192.168.22.253  Bcast:192.168.22.255  Mask:255.255.255.0
+          inet6 addr: fe80::ca98:28ff:fe40:5895/128 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:10632 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:5833 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:915327 (893.8 KiB)  TX bytes:5355335 (5.1 MiB)
+
+eth0      Link encap:Ethernet  HWaddr C8:98:28:40:58:95  
+          UP BROADCAST PROMISC MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+eth1      Link encap:Ethernet  HWaddr C8:98:28:40:58:95  
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+eth2      Link encap:Ethernet  HWaddr C8:98:28:40:58:95  
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:10635 errors:0 dropped:3 overruns:0 frame:0
+          TX packets:5925 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:1064376 (1.0 MiB)  TX bytes:5360207 (5.1 MiB)
+
+eth3      Link encap:Ethernet  HWaddr C8:98:28:40:58:95  
+          UP BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+idm0      Link encap:Ethernet  HWaddr 00:D0:D0:61:62:00  
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+idm1      Link encap:Ethernet  HWaddr 00:D0:D0:61:62:01  
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+__MK__
+/ # 
+===CMD cat /proc/net/tcp | sed -n '1,25p'===
+cat /proc/net/tcp | sed -n '1,25p'; echo __M''K__
+  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode pid task                                            
+   0: 00000000:0050 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 2816 1 cc7e85c0 100 0 0 10 0 956 httpd                    
+   1: 00000000:0035 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 2926 1 cc7e9140 100 0 0 10 0 1128 dnsmasq                 
+   2: 00000000:0017 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 2605 1 cc7e8000 100 0 0 10 0 957 telnetd                  
+   3: 00000000:01BB 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 2820 1 cc7e8b80 100 0 0 10 0 956 httpd                    
+   4: FD16A8C0:0017 0116A8C0:E366 01 00000033:00000000 01:00000018 00000000     0        0 6945 4 cc7edc00 24 4 31 10 20 957 telnetd                 
+__MK__
+/ # 
+===CMD hexdump -C -s 0x100000 -n 32 /dev/mtd11; echo ---; hexdump -C -s 0x4400000 -n 32 /dev/mtd0===
+hexdump -C -s 0x100000 -n 32 /dev/mtd11; echo ---; hexdump -C -s 0x4400000 -
+n 32 /dev/mtd0; echo __M''K__
+00100000  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+00100020
+---
+04400000  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+04400020
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE 'mtd_part|mtd_device|part_write|part_read|mtdblock|mtdchar|mtd_write|mtd_read' | sed -n '1,120p'===
+cat /proc/kallsyms | grep -iE 'mtd_part|mtd_device|part_write|part_read|mtdb
+lock|mtdchar|mtd_write|mtd_read' | sed -n '1,120p'; echo __M''K__
+c022205c T mtd_write
+c02221d0 T mtd_read_fact_prot_reg
+c0222248 T mtd_read_user_prot_reg
+c022228c T mtd_write_user_prot_reg
+c0222578 T mtd_writev
+c0222690 T mtd_read_oob
+c022293c t mtd_writesize_show
+c0222a9c T __get_mtd_device
+c0222afc T get_mtd_device
+c0222c14 T get_mtd_device_nm
+c0222e78 T mtd_read
+c0222f24 T __put_mtd_device
+c0222f60 T put_mtd_device
+c0223010 T add_mtd_device
+c0223244 T mtd_device_parse_register
+c0223348 T del_mtd_device
+c0223444 T mtd_device_unregister
+c0224f34 t part_read_user_prot_reg
+c0224f58 t part_read_fact_prot_reg
+c0224f7c t part_write
+c0224fcc t part_write_oob
+c0225038 t part_write_user_prot_reg
+c022505c t part_writev
+c02252a8 t part_read_oob
+c0225c70 T add_mtd_partitions
+c0225dc0 t mtd_partition_offset_show
+c02260ec t part_read
+c0226458 T del_mtd_partitions
+c0226510 T parse_mtd_partitions
+c02265c4 t mtdchar_mmap
+c02265cc t mtdchar_close
+c022661c t mtdchar_open
+c0226700 t mtdchar_erase_callback
+c0226714 t mtdchar_writeoob
+c02268b0 t mtdchar_readoob
+c0226b00 t mtdchar_ioctl
+c0227b84 t mtdchar_unlocked_ioctl
+c0227bc8 t mtdchar_write
+c0227e34 t mtdchar_read
+c0228038 t mtdchar_lseek
+c022ab58 t mtdblock_remove_dev
+c022ab5c t mtdblock_add_mtd
+c022ad6c t mtdblock_flush
+c022adc0 t mtdblock_release
+c022ae24 t mtdblock_open
+c022ae94 t mtdblock_readsect
+c022af98 t mtdblock_writesect
+c04a4c9c r default_mtd_part_types
+c05d0340 R __ksymtab___get_mtd_device
+c05d0510 R __ksymtab___put_mtd_device
+c05d0620 R __ksymtab_add_mtd_partitions
+c05d1cf8 R __ksymtab_get_mtd_device
+c05d1d00 R __ksymtab_get_mtd_device_nm
+c05d2948 R __ksymtab_mtd_device_parse_register
+c05d2950 R __ksymtab_mtd_device_unregister
+c05d29c0 R __ksymtab_mtd_read
+c05d29c8 R __ksymtab_mtd_read_fact_prot_reg
+c05d29d0 R __ksymtab_mtd_read_oob
+c05d29d8 R __ksymtab_mtd_read_user_prot_reg
+c05d29f8 R __ksymtab_mtd_write
+c05d2a00 R __ksymtab_mtd_write_user_prot_reg
+c05d2a08 R __ksymtab_mtd_writev
+c05d3a70 R __ksymtab_put_mtd_device
+c05e517a r __kstrtab_mtd_writev
+c05e51f5 r __kstrtab_mtd_write_user_prot_reg
+c05e520d r __kstrtab_mtd_read_user_prot_reg
+c05e523b r __kstrtab_mtd_read_fact_prot_reg
+c05e5269 r __kstrtab_mtd_read_oob
+c05e5286 r __kstrtab_mtd_write
+c05e5290 r __kstrtab_mtd_read
+c05e52cf r __kstrtab___put_mtd_device
+c05e52e0 r __kstrtab_put_mtd_device
+c05e52ef r __kstrtab_get_mtd_device_nm
+c05e5301 r __kstrtab___get_mtd_device
+c05e5312 r __kstrtab_get_mtd_device
+c05e5347 r __kstrtab_mtd_device_unregister
+c05e535d r __kstrtab_mtd_device_parse_register
+c05e5426 r __kstrtab_add_mtd_partitions
+c062a610 T init_mtdchar
+c062a6c4 t init_mtdblock
+c063dd1c T cleanup_mtdchar
+c063dd7c t cleanup_mtdblock
+c0647cd8 t __initcall_init_mtdblock6
+c068153c d mtd_partitions_mutex
+c0681554 d mtd_partitions
+c068155c d mtd_partition_attrs
+c0681600 d mtdblock_tr
+__MK__
+/ # 

@@ -1,0 +1,73 @@
+== versionstates (sau syn_version) ==
+cat /proc/zte/verinfo/versionstates; echo __M''K__
+=========================Version Information=========================
+curverBootStartPhyAddr: 0x02500000
+currentverphyaddr: 0x02500000
+curverheaderaddr: 0x038a0000
+curverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000001
+curverIsBad: 0x00000000
+curverheader_lowstart: 0x00700000
+curverheader_lowendstart: 0x02500000
+curverheader_highstart: 0x02500000
+curverheader_highendStart: 0x04300000
+curversignsize: 0x00000000
+curFirmwareForm: 0x00000001
+curFirmwareType: 0x00000000
+curUpgradeKey1: 0x00000239
+curUpgradeKey2: 0x0000002d
+backverphyaddr: 0x00700000
+backverheaderaddr: 0x01aa0000
+backverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000000
+backverIsBad: 0x00000001
+maxversionum: 0x00000003
+=====================================================================
+
+== bootVersion/softVersion/othersoftVersion ==
+for f in bootVersion softVersion othersoftVersion otherbootVersion loadtype 
+versionstates; do echo "$f=$(cat /proc/zte/verinfo/$f)"; done; echo __M''K__
+bootVersion=V1.0.0
+softVersion=V9.2.0P4_VN1
+othersoftVersion=V9.2.0P4_VN1
+otherbootVersion=N/A
+loadtype=3
+versionstates==========================Version Information=========================
+curverBootStartPhyAddr: 0x02500000
+currentverphyaddr: 0x02500000
+curverheaderaddr: 0x038a0000
+curverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000001
+curverIsBad: 0x00000000
+curverheader_lowstart: 0x00700000
+curverheader_lowendstart: 0x02500000
+curverheader_highstart: 0x02500000
+curverheader_highendStart: 0x04300000
+curversignsize: 0x00000000
+curFirmwareForm: 0x00000001
+curFirmwareType: 0x00000000
+curUpgradeKey1: 0x00000239
+curUpgradeKey2: 0x0000002d
+backverphyaddr: 0x00700000
+backverheaderaddr: 0x01aa0000
+backverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000000
+backverIsBad: 0x00000001
+maxversionum: 0x00000003
+=====================================================================
+
+== header raw 1024B /proc/zte/verinfo/cspversionheader ==
+  read=0
+== header A @0x1AA0000 / B @0x38A0000 ==
+  A==B: False
+  diff count=6 first=['0x1f2', '0x1f3', '0x1fc', '0x1fd', '0x1fe', '0x1ff']
+== bank A block129 @0x1A80000 (sau sync, ky vong FF) ==
+  a0 a3 bb 11 0e 85 ef ea 3e d7 04 dc da 2e f8 f0 11 0b dc 7d af 16 1e aa 43 6c 22 ff 19 66 6c 2c 8e 33 82 00 3d 8e 78 88 d5 7f 49 a9 dc 8d 40 10 ec b9 06 f3 c6 5a 28 4a b2 37 92 39 ed 64 30 3f
+  all FF: False
+== so sanh kernel A/B va rootfs A/B dau vung ==
+  kernel A: 33 33 33 33 cc cc cc cc 88 88 88 88 dd dd dd dd ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  kernel B: 33 33 33 33 cc cc cc cc 88 88 88 88 dd dd dd dd ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  A==B kernel: True
+  rootfs A: ce 9b 01 0c 40 1f 1d 3f cd c6 b9 fa 65 15 26 b5 d6 f8 70 98 40 fc 20 dc 6f 24 d8 e2 01 ba 54 75
+  rootfs B: ce 9b 01 0c 40 1f 1d 3f cd c6 b9 fa 65 15 26 b5 d6 f8 70 98 40 fc 20 dc 6f 24 d8 e2 01 ba 54 75
+  A==B rootfs: True

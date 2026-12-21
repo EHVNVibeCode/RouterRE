@@ -1,0 +1,101 @@
+# =============================================================
+# Router research workspace - chi giu code / docs tren GitHub.
+# Dump NAND, firmware, rootfs giai nen, config thuc va cache
+# deu bi loai (qua lon / co du lieu nhay cam).
+# Xem README.md de biet cac repo con duoc them bang submodule.
+# =============================================================
+
+# --- Python /tool caches ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+*.pyz
+
+# --- Binary, firmware, dump, archive ---
+*.bin
+*.BIN
+*.bin2
+*.7z
+*.zip
+*.gz
+*.tar
+*.tar.*
+*.tgz
+*.img
+*.ko
+*.so
+*.so.*
+*.o
+*.a
+*.obj
+*.exe
+*.dll
+*.pyd
+*.dat
+*.enc
+*.lp
+*.tlp
+
+# --- Media / generated images (khong can trong repo source) ---
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ico
+*.mp4
+*.pdf
+
+# --- Cay rootfs / firmware da giai nen va output build ---
+**/*.extracted/
+**/*_extracted/
+**/extracted/
+**/squashfs-root/
+**/jffs2-root/
+**/rootfs/
+**/_verify_*/
+**/PYZ.pyz_extracted/
+**/out/
+**/dist/
+**/build/*
+!**/build/*.sh
+**/partitions/
+**/firmware/
+**/dumps_programmer/
+**/backups/
+**/configs/
+**/logs/
+**/upgrade_tools/*.exe
+
+# --- Config/dump file co the chua thong tin rieng ---
+config*.xml
+config*.bin
+default_config.bin
+*config*.xml
+*config*.bin
+# Snapshot he thong router (shadow, hostapd PSK, MAC/serial that)
+**/router_live/files/
+
+# --- Recons / output text dump lon ---
+**/strings_bin_*.txt
+**/listing_*.txt
+**/recon*.txt
+**/flashmap.txt
+
+# --- Editor / OS ---
+.vs/
+.idea/
+*.swp
+*~
+Thumbs.db
+desktop.ini
+
+# --- Bi mat / file ca nhan ---
+*.local
+*.private
+secrets.*
+
+vG-421WD/features/40_datanro/*

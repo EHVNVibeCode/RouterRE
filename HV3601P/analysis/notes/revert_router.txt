@@ -1,0 +1,21 @@
+===CMD umount /mnt/rootrw; echo "UMNT=$?"; rmdir /mnt/rootrw 2>/dev/null; cat /proc/mounts | grep rootrw; echo done===
+umount /mnt/rootrw; echo "UMNT=$?"; rmdir /mnt/rootrw 2>/dev/null; cat /proc
+/mounts | grep rootrw; echo done; echo __M''K__
+UMNT=0
+done
+__MK__
+/ # 
+===CMD chmod 755 /tmp/erase11; /tmp/erase11; echo "ERASE=$?"===
+chmod 755 /tmp/erase11; /tmp/erase11; echo "ERASE=$?"; echo __M''K__
+ERASE=0
+__MK__
+/ # 
+===CMD hexdump -C -v -s 0x0 -n 64 /dev/mtd11===
+hexdump -C -v -s 0x0 -n 64 /dev/mtd11; echo __M''K__
+00000000  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+00000010  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+00000020  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+00000030  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+00000040
+__MK__
+/ # 

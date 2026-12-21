@@ -1,0 +1,77 @@
+===CMD ls -l /dev/root /dev/mtd8 /dev/mtdblock8 2>&1===
+ls -l /dev/root /dev/mtd8 /dev/mtdblock8 2>&1; echo __M''K__
+ls: /dev/root: No such file or directory
+crw-r--r--    1 root     root       90,  16 Aug 20  2024 /dev/mtd8
+brw-r--r--    1 root     root       31,   8 Aug 20  2024 /dev/mtdblock8
+__MK__
+/ # 
+===CMD cat /proc/tm/shell 2>&1 | head -c 200; echo===
+cat /proc/tm/shell 2>&1 | head -c 200; echo; echo __M''K__
+/bin/sh: head: not found
+
+__MK__
+/ # 
+===CMD ls -l /proc/tm 2>&1===
+ls -l /proc/tm 2>&1; echo __M''K__
+-r--r--rwx    1 root     root             0 Jan  1 01:16 shell
+__MK__
+/ # 
+===CMD cat /proc/sys/kernel/kptr_restrict 2>&1===
+cat /proc/sys/kernel/kptr_restrict 2>&1; echo __M''K__
+0
+__MK__
+/ # 
+===CMD grep -c ' SyS_mount\| sys_mount\| call_usermodehelper' /proc/kallsyms 2>&1===
+grep -c ' SyS_mount\| sys_mount\| call_usermodehelper' /proc/kallsyms 2>&1; 
+echo __M''K__
+6
+__MK__
+/ # 
+===CMD busybox --list 2>&1 | tr '\n' ' '===
+busybox --list 2>&1 | tr '\n' ' '; echo __M''K__
+arping ash awk basename brctl bunzip2 bzcat bzip2 cat chmod chown chroot chrt cmp cp cpio cut date df diagput dnsdomainname echo egrep expr fdformat fdisk fgrep find free fuser getopt getty grep gunzip gzip halt hexdump hostname id ifconfig init insmod kill killall killall5 linuxrc ln login ls lsmod lzcat lzma lzop lzopcat mkdir mkdosfs mkfs.vfat mknod mount mv nice passwd pgrep ping ping6 pivot_root poweroff ps pwd readlink reboot rm rmdir rmmod route rpm rpm2cpio sed setsid sh sleep swapoff swapon sync tar tftp timeout top touch tr traceroute umount uname unlzma unlzop unxz unzip wc wget which xargs xz xzcat zcat __MK__
+/ # 
+===CMD busybox printf 'A\101\000B\n' | hexdump -C 2>&1===
+busybox printf 'A\101\000B\n' | hexdump -C 2>&1; echo __M''K__
+printf: applet not found
+__MK__
+/ # 
+===CMD printf 'A\101\000B\n' | hexdump -C 2>&1===
+printf 'A\101\000B\n' | hexdump -C 2>&1; echo __M''K__
+00000000  41 41 00 42 0a                                    |AA.B.|
+00000005
+__MK__
+/ # 
+===CMD echo -e 'A\101\000B' | hexdump -C 2>&1===
+echo -e 'A\101\000B' | hexdump -C 2>&1; echo __M''K__
+00000000  41 41 00 42 0a                                    |AA.B.|
+00000005
+__MK__
+/ # 
+===CMD which printf xxd od base64 uudecode hexdump 2>&1===
+which printf xxd od base64 uudecode hexdump 2>&1; echo __M''K__
+/usr/bin/hexdump
+__MK__
+/ # 
+===CMD df 2>&1===
+df 2>&1; echo __M''K__
+Filesystem           1024-blocks    Used Available Use% Mounted on
+/dev/root                16640     16640         0 100% /
+tmpfs                    35840       148     35692   0% /var
+tmpfs                    20480       104     20376   1% /tmp
+tmpfs                     2048         0      2048   0% /tracelog
+tmpfs                       16         0        16   0% /mnt
+/dev/mtdblock3            1024       392       632  38% /wlan
+/dev/mtdblock4            2048       420      1628  21% /usercfg
+/dev/mtdblock5            2048       404      1644  20% /defcfg
+/dev/mtdblock9            5120       384      4736   8% /CuInform/bin
+/dev/mtdblock10           1024       384       640  38% /CuInform/conf
+tmpfs                     5120         0      5120   0% /CuInform/tmp
+__MK__
+/ # 
+===CMD cat /proc/kallsyms 2>&1 | grep -w 'SyS_mount\|ksys_mount\|mount_root' | head -20===
+cat /proc/kallsyms 2>&1 | grep -w 'SyS_mount\|ksys_mount\|mount_root' | head
+ -20; echo __M''K__
+/bin/sh: head: not found
+__MK__
+/ # 

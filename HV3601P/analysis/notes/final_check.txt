@@ -1,0 +1,53 @@
+=== final state check ===
+block129 readback len=131072 sha=bd09a8677eaccdbe8b19504b7a60139f658a862be19e0adaeef04c9a742622f7
+block129 == crcneutral : False
+headerA   readback len=512 sha=ace32c2cf2c8ea313d7d91c58b6cc263c3a0c220e46a82e0bebae38242ba29fa
+headerA   == original  : True
+headerA @0x48=0x5b3f945d @0x1fc=0x36faff44
+
+=== cat /proc/cmdline ===
+cat /proc/cmdline; echo __M''K__
+console=ttyAMA0,115200n8 root=/dev/mtdblock8 ro rootfstype=jffs2 mem=256M; U-Boot V1.0.0 20240402171333 0x700000 0x0 0xaf 0xa3
+
+
+=== cat /proc/uptime ===
+cat /proc/uptime; echo __M''K__
+157.80 288.57
+
+
+=== cat /etc/inittab ===
+cat /etc/inittab; echo __M''K__
+::sysinit:/etc/rc
+::respawn:/sbin/getty ttyAMA0 115200
+::ctrlaltdel:/bin/umount -a -r
+
+::once:/bin/sh /usercfg/boot.sh
+
+
+=== cat /usercfg/boot.log ===
+cat /usercfg/boot.log; echo __M''K__
+=== boot hook Thu Jan  1 00:00:11 UTC 1970 ===
+uptime: 11.65 13.18
+id: uid=0(root) gid=0(root)
+--- mount ---
+/dev/root on / type jffs2 (ro,relatime)
+proc on /proc type proc (rw,relatime)
+tmpfs on /var type tmpfs (rw,relatime,size=35840k)
+tmpfs on /tmp type tmpfs (rw,relatime,size=20480k)
+tmpfs on /tracelog type tmpfs (rw,relatime,size=2048k)
+sysfs on /sys type sysfs (rw,relatime)
+debugfs on /sys/kernel/debug type debugfs (rw,relatime)
+tmpfs on /mnt type tmpfs (rw,relatime,size=16k)
+/dev/mtdblock3 on /wlan type jffs2 (rw,relatime)
+/dev/mtdblock4 on /usercfg type jffs2 (rw,relatime)
+/dev/mtdblock5 on /defcfg type jffs2 (rw,relatime)
+/dev/mtdblock9 on /CuInform/bin type jffs2 (rw,relatime)
+/dev/mtdblock10 on /CuInform/conf type jffs2 (rw,relatime)
+tmpfs on /CuInform/tmp type tmpfs (rw,relatime,size=5120k)
+
+
+=== ls -l /usercfg/boot.sh /usercfg/boot.log ===
+ls -l /usercfg/boot.sh /usercfg/boot.log; echo __M''K__
+-rw-r--r--    1 root     root           814 Jan  1 00:00 /usercfg/boot.log
+-rw-r--r--    1 root     root           915 Jan  1  1970 /usercfg/boot.sh
+

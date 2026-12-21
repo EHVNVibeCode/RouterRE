@@ -1,0 +1,70 @@
+=== cat /proc/kallsyms | grep -i 'pdt' | sed -n '1,200p'; echo ---A
+cat /proc/kallsyms | grep -i 'pdt' | sed -n '1,200p'; echo ---A; echo __M''K
+__
+c000c4ec T pdt_verinfo_init
+c000c500 T pdt_bootparam_init
+c0405b20 T led_key_pdt_init
+c0450064 T pdtLogctlInit
+c0455c70 t pdt_verinfo_init.part.3
+c0455d40 t pdt_bootparam_init.part.4
+c05cc5f8 R __ksymtab_led_key_pdt_init
+c05cdab8 R __ksymtab_pdt_mem_size
+c05d4d78 r __kstrtab_pdt_mem_size
+c05ef951 r __kstrtab_led_key_pdt_init
+c063d588 t pdt_init_normal
+c063d590 t pdt_init_earlier
+c063d5f4 t pdt_init_later
+c06479e4 t __initcall_pdt_init_earlier1
+c06480f8 t __initcall_pdt_init_normal6
+c064814c t __initcall_pdt_init_later7
+c0694cf0 D pdt_key_name
+c0694d5c D pdt_key_event
+c0694dac D pdt_key_config
+c0694e54 D pdt_led_action
+c06955d4 D pdt_led_config
+c0696740 B pdt_mem_size
+c069685c B pdt_verinfo
+c06b64bc b pdt_init_func
+c083655c b pdt_init
+c088afe4 B pdt_led_hook
+bf3ce85c t _wave_ieee80211_vendor_set_PdThresh  [mtlk]
+bf3d2700 t _wave_ieee80211_vendor_get_PdThresh  [mtlk]
+bf1b14b0 t pdt_ethdriver_init   [switch]
+bf1b1e98 t pdt_ethdrv_send      [switch]
+bf1b18cc t pdt_ethdrv_recv      [switch]
+bf1b1730 t pdt_ethdrv_rate_limit_1s     [switch]
+---A
+
+=== cat /proc/kallsyms | grep -i -E 'ver_info|verinfo|version_info|versioninfo|bootpara|boot_para|search_info|WhichImg|whichimg' | sed -n '1,200p'; echo ---B
+cat /proc/kallsyms | grep -i -E 'ver_info|verinfo|version_info|versioninfo|b
+ootpara|boot_para|search_info|WhichImg|whichimg' | sed -n '1,200p'; echo ---B; e
+cho __M''K__
+c000c4ec T pdt_verinfo_init
+c000c500 T pdt_bootparam_init
+c0404ccc t csp_releaseverinfo_read
+c0405a60 T CspSetVerInfo
+c0405a94 T CspGetVerInfo
+c0455c70 t pdt_verinfo_init.part.3
+c0455d40 t pdt_bootparam_init.part.4
+c05c9bb8 R __ksymtab_back_versioninfo
+c05cb858 R __ksymtab_gs_versioninfo
+c05d4d8f r __kstrtab_back_versioninfo
+c05d4e84 r __kstrtab_gs_versioninfo
+c0618630 t parse_tag_versioninfo
+c063aa1c t ver_info_init
+c063f334 t ver_info_cleanup
+c063fd5c t __tagtable_parse_tag_versioninfo
+c0647fc8 t __initcall_ver_info_init6
+c069613c b bootPara
+c0696748 B back_versioninfo
+c069685c B pdt_verinfo
+c0697330 B gs_versioninfo
+c06a79a4 B initial_boot_params
+c08364d4 b ptVerInfo
+---B
+
+=== cat /proc/kallsyms | grep -i -E '^c04[0-9a-f]{4} . (ver|version|pdt|boot|bank|img|nand|flash)' | sed -n '1,300p'; echo ---C
+cat /proc/kallsyms | grep -i -E '^c04[0-9a-f]{4} . (ver|version|pdt|boot|ban
+k|img|nand|flash)' | sed -n '1,300p'; echo ---C; echo __M''K__
+---C
+

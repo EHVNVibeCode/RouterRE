@@ -1,0 +1,32 @@
+ELF size=131372  cipher sha256=964a7303aa6e54f18b349f7eca93099eadbd672f8acd7ec88e52739f64d347db
+target ABS=0x1a80000  erase=0x20000  dev=/dev/mtd0  remote=/tmp/p129
+
+== pre-state mtd8 @0x1020000 first 64 ==
+  85 19 02 e0 3a 03 00 00 eb 92 51 11 cb 05 00 00 ef 00 00 00 ed 81 00 00 00 00 00 00 ea f3 12 00 6a 56 c4 66 6a 56 c4 66 6a 56 c4 66 d5 a9 0e 00 f6 02 00 00 2b 06 00 00 06 00 00 00 67 d7 40 83
+  == plain[:64]: True
+
+== push ELF (131372 bytes) ==
+  pushed 329 chunks in 54.3s
+ls -l /tmp/p129; echo __M''K__
+-rw-r--r--    1 root     root        131372 Jan  1 00:28 /tmp/p129
+
+
+== pull back ELF and verify ==
+  back=131372  match=True  sha256=c18e9dabe2228ee976d4ba2164f5f50c22b1a5007b8e4cf92dc1fe1e93f1cdff
+
+== FLASH: erase + write block129 ==
+chmod 755 /tmp/p129; sync; /tmp/p129; echo WRET=$?; sync; echo __M''K__
+WRET=0
+
+
+== verify ciphertext via /dev/mtd0 ==
+  len=131072 match=True sha256=964a7303aa6e54f18b349f7eca93099eadbd672f8acd7ec88e52739f64d347db
+
+== verify plaintext via /dev/mtd8 (decrypt path) ==
+  len=131072 match=True sha256=7ec682b64f03c53572f4ee930f2dd3bff0591672312a9f8abd10a87e308cd1a1
+
+== inittab node @0x103c308 via /dev/mtd8 ==
+  85 19 02 e0 bb 00 00 00 ec fd f2 46 eb 01 00 00 02 00 00 00 ed 81 00 00 00 00 00 00 77 00 00 00 3d 50 c4 66 3d 50 c4 66 3d 50 c4 66 00 00 00 00
+  match patched: True
+
+RESULT: FLASH OK - block129 da duoc ghi dung

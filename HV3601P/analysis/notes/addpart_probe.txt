@@ -1,0 +1,83 @@
+== PROBE ADDPART ==
+start=0x4B00000 length=0x3500000 name=data
+--- truoc ---
+cat /proc/mtd; echo ---; cat /proc/cmdline; echo __M''K__
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "Whole flash"
+mtd1: 00100000 00020000 "Bootloader"
+mtd2: 00100000 00020000 "tag"
+mtd3: 00100000 00020000 "wifi"
+mtd4: 00200000 00020000 "usercfg"
+mtd5: 00200000 00020000 "defcfg"
+mtd6: 00360000 00020000 "kernel1"
+mtd7: 00360000 00020000 "kernel2"
+mtd8: 01040000 00020000 "rootfs"
+mtd9: 00500000 00020000 "cuInformbin"
+mtd10: 00100000 00020000 "cuInformconf"
+mtd11: 00200000 00020000 "other"
+---
+console=ttyAMA0,115200n8 root=/dev/mtdblock8 ro rootfstype=jffs2 mem=256M; U-Boot V1.0.0 20240402171333 0x700000 0x0 0xaf 0xa3
+
+elf=392 bytes
+    push batch 1/1
+pullback match=True
+chmod 755 /tmp/addpart; sync; /tmp/addpart; echo RET=$?; sync; echo __M''K__
+RET=234
+
+--- sau ---
+cat /proc/mtd; echo __M''K__
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "Whole flash"
+mtd1: 00100000 00020000 "Bootloader"
+mtd2: 00100000 00020000 "tag"
+mtd3: 00100000 00020000 "wifi"
+mtd4: 00200000 00020000 "usercfg"
+mtd5: 00200000 00020000 "defcfg"
+mtd6: 00360000 00020000 "kernel1"
+mtd7: 00360000 00020000 "kernel2"
+mtd8: 01040000 00020000 "rootfs"
+mtd9: 00500000 00020000 "cuInformbin"
+mtd10: 00100000 00020000 "cuInformconf"
+mtd11: 00200000 00020000 "other"
+
+ls /sys/class/mtd/ | tr "\n" " "; echo; echo __M''K__
+mtd0 mtd0ro mtd1 mtd10 mtd10ro mtd11 mtd11ro mtd1ro mtd2 mtd2ro mtd3 mtd3ro mtd4 mtd4ro mtd5 mtd5ro mtd6 mtd6ro mtd7 mtd7ro mtd8 mtd8ro mtd9 mtd9ro 
+
+for i in 12 13; do echo "-- mtd$i"; for f in name size erasesize oobsize typ
+e flags bad_blocks; do echo "  $f=$(cat /sys/class/mtd/mtd$i/$f 2>&1)"; done; do
+ne; echo __M''K__
+-- mtd12
+  name=cat: can't open '/sys/class/mtd/mtd12/name': No such file or directory
+  size=cat: can't open '/sys/class/mtd/mtd12/size': No such file or directory
+  erasesize=cat: can't open '/sys/class/mtd/mtd12/erasesize': No such file or directory
+  oobsize=cat: can't open '/sys/class/mtd/mtd12/oobsize': No such file or directory
+  type=cat: can't open '/sys/class/mtd/mtd12/type': No such file or directory
+  flags=cat: can't open '/sys/class/mtd/mtd12/flags': No such file or directory
+  bad_blocks=cat: can't open '/sys/class/mtd/mtd12/bad_blocks': No such file or directory
+-- mtd13
+  name=cat: can't open '/sys/class/mtd/mtd13/name': No such file or directory
+  size=cat: can't open '/sys/class/mtd/mtd13/size': No such file or directory
+  erasesize=cat: can't open '/sys/class/mtd/mtd13/erasesize': No such file or directory
+  oobsize=cat: can't open '/sys/class/mtd/mtd13/oobsize': No such file or directory
+  type=cat: can't open '/sys/class/mtd/mtd13/type': No such file or directory
+  flags=cat: can't open '/sys/class/mtd/mtd13/flags': No such file or directory
+  bad_blocks=cat: can't open '/sys/class/mtd/mtd13/bad_blocks': No such file or directory
+
+ls -l /dev/mtd12 /dev/mtdblock12 2>&1; cat /proc/partitions; echo __M''K__
+ls: /dev/mtd12: No such file or directory
+ls: /dev/mtdblock12: No such file or directory
+major minor  #blocks  name
+
+  31        0     131072 mtdblock0
+  31        1       1024 mtdblock1
+  31        2       1024 mtdblock2
+  31        3       1024 mtdblock3
+  31        4       2048 mtdblock4
+  31        5       2048 mtdblock5
+  31        6       3456 mtdblock6
+  31        7       3456 mtdblock7
+  31        8      16640 mtdblock8
+  31        9       5120 mtdblock9
+  31       10       1024 mtdblock10
+  31       11       2048 mtdblock11
+

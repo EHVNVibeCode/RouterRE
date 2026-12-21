@@ -1,0 +1,2 @@
+etc\autokernelconf: @ CONFIG_HOTPLUG_CPU is not set
+etc\autokernelconf: CONFIG_UEVENT_HELPER_PATH="/sbin/hotplug"

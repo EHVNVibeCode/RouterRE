@@ -1,0 +1,217 @@
+
+=== cat /proc/modules ===
+cat /proc/modules; echo __M''K__
+
+mtlk 1578556 0 - Live 0xbf32d000 (O)
+
+mtlkroot 273888 1 mtlk, Live 0xbf2df000 (O)
+
+mac80211 394739 1 mtlk, Live 0xbf269000 (O)
+
+cfg80211 307685 2 mtlk,mac80211, Live 0xbf20b000 (O)
+
+compat 38415 4 mtlk,mtlkroot,mac80211,cfg80211, Live 0xbf1fa000 (O)
+
+idmfdb 54075 0 - Live 0xbf1e7000 (O)
+
+switch 161439 1 idmfdb, Live 0xbf1b1000 (O)
+
+tm 1176859 2 mtlk,switch, Live 0xbf055000 (O)
+
+plat_zxylzb_9128S 169269 7 mtlk,mtlkroot,mac80211,cfg80211,idmfdb,switch,tm, Live 0xbf01f000 (O)
+
+zx_ponreg 2256 2 switch,tm, Live 0xbf01b000 (O)
+
+patch 2057 0 - Live 0xbf017000 (O)
+
+shellproc 47904 1 patch,[permanent], Live 0xbf007000 (O)
+
+bspdriver 8607 0 - Live 0xbf000000 (O)
+
+
+
+=== ls -l /lib/modules 2>&1 ===
+ls -l /lib/modules 2>&1; echo __M''K__
+
+drwxr-xr-x    3 root     root             0 Aug 20  2024 4.1.25
+
+-rw-r--r--    1 root     root         15232 Aug 20  2024 lan_test.ko
+
+-rw-r--r--    1 root     root         62601 Aug 20  2024 wlan_debug_module.ko
+
+
+
+=== find /lib/modules / -maxdepth 4 -name "*.ko" 2>/dev/null ===
+find /lib/modules / -maxdepth 4 -name "*.ko" 2>/dev/null; echo __M''K__
+
+/lib/modules/lan_test.ko
+
+/lib/modules/wlan_debug_module.ko
+
+/lib/modules/lan_test.ko
+
+/lib/modules/wlan_debug_module.ko
+
+/kmodule/zx_ponreg.ko
+
+/kmodule/bspdriver.ko
+
+/kmodule/mtlkroot.ko
+
+/kmodule/idmfdb.ko
+
+/kmodule/compat.ko
+
+/kmodule/patch.ko
+
+/kmodule/mac80211.ko
+
+/kmodule/cfg80211.ko
+
+/kmodule/switch.ko
+
+/kmodule/tm.ko
+
+/kmodule/mtlk.ko
+
+/kmodule/plat-zxylzb_9128S.ko
+
+/kmodule/shellproc.ko
+
+/kmodule/wlan_debug_module.ko
+
+
+
+=== grep -r "insmod\|modprobe" /etc /usercfg /defcfg 2>/dev/null | head -40 ===
+grep -r "insmod\|modprobe" /etc /usercfg /defcfg 2>/dev/null | head -40; ech
+
+
+o __M''K__
+
+/bin/sh: head: not found
+
+
+
+=== ls -l /etc/init.d 2>&1 ===
+ls -l /etc/init.d 2>&1; echo __M''K__
+
+
+
+=== cat /proc/devices ===
+cat /proc/devices; echo __M''K__
+
+Character devices:
+
+  1 mem
+
+  2 pty
+
+  3 ttyp
+
+  5 /dev/tty
+
+  5 /dev/console
+
+  5 /dev/ptmx
+
+ 10 misc
+
+ 13 input
+
+ 21 sg
+
+ 29 fb
+
+ 86 ch
+
+ 90 mtd
+
+ 99 logger_main
+
+101 logger_sys
+
+104 switch_dev
+
+108 ppp
+
+128 ptm
+
+133 ioctl_dev
+
+134 boardcfg
+
+136 pts
+
+153 spi
+
+198 tm_sample_dev
+
+204 ttyAMA
+
+222 fpga
+
+253 mtlk_irb
+
+254 mtlk_log
+
+
+
+Block devices:
+
+259 blkext
+
+ 31 mtdblock
+
+179 mmc
+
+254 ubiblock
+
+
+
+=== ls /sys/class/mtd/mtd0/ 2>&1 ===
+ls /sys/class/mtd/mtd0/ 2>&1; echo __M''K__
+
+bad_blocks         ecc_step_size      numeraseregions    subsystem
+
+bbt_blocks         ecc_strength       offset             type
+
+bitflip_threshold  erasesize          oobsize            uevent
+
+corrected_bits     flags              power              writesize
+
+dev                mtdblock0          size
+
+ecc_failures       name               subpagesize
+
+
+
+=== cat /proc/mtd ===
+cat /proc/mtd; echo __M''K__
+
+dev:    size   erasesize  name
+
+mtd0: 08000000 00020000 "Whole flash"
+
+mtd1: 00100000 00020000 "Bootloader"
+
+mtd2: 00100000 00020000 "tag"
+
+mtd3: 00100000 00020000 "wifi"
+
+mtd4: 00200000 00020000 "usercfg"
+
+mtd5: 00200000 00020000 "defcfg"
+
+mtd6: 00360000 00020000 "kernel1"
+
+mtd7: 00360000 00020000 "kernel2"
+
+mtd8: 01040000 00020000 "rootfs"
+
+mtd9: 00500000 00020000 "cuInformbin"
+
+mtd10: 00100000 00020000 "cuInformconf"
+
+mtd11: 00200000 00020000 "other"
+
+

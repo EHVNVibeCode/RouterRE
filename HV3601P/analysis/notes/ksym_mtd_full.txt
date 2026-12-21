@@ -1,0 +1,1730 @@
+cat /proc/kallsyms | grep -Ei 'mtd|nand|spifc|part|flash' | grep -v '\[.*\]'
+
+
+; echo __M''K__
+
+c000c07c t cpu_architecture.part.1
+
+c000c4e0 T get_ft_nand_partitions
+
+c001a218 t copy_process.part.3
+
+c001bdf0 t do_oops_enter_exit.part.0
+
+c001f728 t next_resource.part.0
+
+c0020944 t proc_put_char.part.0
+
+c0020b0c t validate_coredump_safety.part.4
+
+c0020b30 t warn_sysctl_write.part.5
+
+c0022f7c t __ptrace_detach.part.2
+
+c0024608 t __sigqueue_free.part.1
+
+c0024e54 t task_participate_group_stop
+
+c002bae0 t proc_cap_handler.part.0
+
+c002f0a0 t init_pwq.part.5
+
+c002f0a4 t apply_wqattrs_cleanup.part.6
+
+c0032ee0 t insert_kthread_work.part.0
+
+c0035bac t __smpboot_create_thread.part.0
+
+c0036a9c t set_rq_online.part.0
+
+c0036ffc t update_rq_clock.part.4
+
+c00370d4 t can_nice.part.10
+
+c0038560 t __migrate_swap_task.part.7
+
+c003bfcc T partition_sched_domains
+
+c00431ec t balance_runtime.part.1
+
+c0044088 t push_rt_task.part.6
+
+c00458a4 t push_dl_task.part.2
+
+c0048f28 t try_to_take_rt_mutex.part.0
+
+c004b3e8 t print_time.part.1
+
+c004bcc8 t cont_flush.part.2
+
+c004f228 t irq_finalize_oneshot.part.0
+
+c004f39c t irq_thread_check_affinity.part.1
+
+c00511e0 t irq_may_run.part.0
+
+c0058d70 t ns_to_timespec.part.0
+
+c0062a38 t print_name_offset.part.0
+
+c00650a4 t clockevents_config.part.3
+
+c0075080 t rotate_ctx.part.1
+
+c00750b8 t exclusive_event_installable.part.2
+
+c0075120 t perf_exclude_event.part.3
+
+c00751cc t schedule_orphans_remove.part.5
+
+c0075ac4 t perf_swevent_start_hrtimer.part.10
+
+c0076280 t perf_swevent_cancel_hrtimer.part.14
+
+c007fa50 t __add_to_page_cache_locked.part.1
+
+c00840ac t has_unmovable_pages.part.6
+
+c0085794 t free_pages.part.5
+
+c008b018 t __page_cache_release.part.3
+
+c008d66c t shrink_slab.part.0.constprop.6
+
+c00920a4 t __shmem_file_setup.part.4
+
+c00978d8 t pcpu_schedule_balance_work.part.0
+
+c00a1158 t __munlock_isolate_lru_page.part.0
+
+c00a7260 t __page_set_anon_rmap.part.0
+
+c00a8d00 t vmap_block_vaddr.part.0
+
+c00aa984 T remap_vmalloc_range_partial
+
+c00af0c0 t count_partial
+
+c00af194 t slabs_cpu_partial_show
+
+c00af380 t cpu_partial_show
+
+c00af394 t min_partial_show
+
+c00af788 t min_partial_store
+
+c00af84c t cpu_partial_store
+
+c00af8dc t print_tracking.part.1
+
+c00afe48 t init_tracking.part.3
+
+c00b0594 t slab_pad_check.part.4
+
+c00b0e18 t unfreeze_partials
+
+c00b0f9c t put_cpu_partial
+
+c00b10b4 t get_partial_node
+
+c00b27ec t partial_show
+
+c00b27f4 t objects_partial_show
+
+c00b2f38 t free_partial
+
+c00b9920 t __put_super.part.0
+
+c00be648 t wait_for_partner
+
+c00c2f7c t vfs_path_lookup.part.11
+
+c00c2f80 t user_path_at_empty.part.12
+
+c00cc934 t __dentry_path.part.10
+
+c00cee20 t clear_nlink.part.0
+
+c00dae34 t wb_io_lists_populated.part.2
+
+c00db8c4 t wb_start_writeback.part.6
+
+c00ddccc t ipipe_prep.part.0
+
+c00ddd94 t opipe_prep.part.1
+
+c00dde90 t splice_shrink_spd.part.2
+
+c00e1d0c T block_is_partially_uptodate
+
+c00e6990 t lookup_bdev.part.2
+
+c00eccdc t __fsnotify_update_child_dentry_flags.part.0
+
+c00ecec4 t fsnotify_notify_queue_is_empty.part.0
+
+c00f7a88 t locks_remove_posix.part.5
+
+c00fe730 t m_cache_vma.part.0
+
+c010816c t unuse_table.part.1
+
+c011abd0 t zero_partial_compressed_page
+
+c013a280 t new_fragment.part.0
+
+c014374c T jffs2_flash_cleanup
+
+c0143a3c T jffs2_flash_direct_writev
+
+c0143a44 T jffs2_flash_direct_write
+
+c014432c t jffs2_dirty_trigger.part.1
+
+c0145190 T jffs2_flash_writev
+
+c01455e8 T jffs2_flash_write
+
+c0145660 T jffs2_flash_read
+
+c0145974 T jffs2_check_nand_cleanmarker
+
+c0145a6c T jffs2_write_nand_cleanmarker
+
+c0145b5c T jffs2_write_nand_badblock
+
+c0145bc4 T jffs2_nand_flash_setup
+
+c0145cd8 T jffs2_nand_flash_cleanup
+
+c0145cf4 T jffs2_dataflash_setup
+
+c0145e1c T jffs2_dataflash_cleanup
+
+c0145e24 T jffs2_nor_wbuf_flash_setup
+
+c0145ed0 T jffs2_nor_wbuf_flash_cleanup
+
+c014f6d0 t sem_wait_array.part.0
+
+c0158218 t scatterwalk_start.part.0
+
+c0167c34 t elv_rqhash_del.part.0
+
+c01687a8 t part_round_stats_single
+
+c0168adc T part_round_stats
+
+c01724a0 t blk_mq_hctx_next_cpu.part.0
+
+c0175a7c t blk_mq_unregister_hctx.part.0
+
+c0176f38 T disk_part_iter_init
+
+c0177058 T disk_get_part
+
+c01770a4 T disk_part_iter_exit
+
+c01770cc T disk_part_iter_next
+
+c0177adc t partitions_open
+
+c0177f60 T invalidate_partition
+
+c0177f98 t show_partition
+
+c0178080 t show_partition_start
+
+c01781e0 t blk_free_devt.part.4
+
+c017887c T disk_expand_part_tbl
+
+c0179d3c T part_size_show
+
+c0179d58 T part_inflight_show
+
+c0179d78 t part_discard_alignment_show
+
+c0179d90 t part_alignment_offset_show
+
+c0179dac t part_ro_show
+
+c0179dc8 t part_start_show
+
+c0179de4 t part_partition_show
+
+c0179dfc T part_stat_show
+
+c017a1e0 t part_release
+
+c017a20c t delete_partition_rcu_cb
+
+c017a410 T __delete_partition
+
+c017a420 T delete_partition
+
+c017a4a0 t drop_partitions
+
+c017a518 T add_partition
+
+c017a7f4 T rescan_partitions
+
+c017aa54 T invalidate_partitions
+
+c017b000 T free_partitions
+
+c017b01c T check_partition
+
+c017b4e4 T msdos_partition
+
+c017be0c T efi_partition
+
+c017e90c T csum_partial
+
+c017ea3c T csum_partial_copy_nocheck
+
+c017ee54 T csum_partial_copy_from_user
+
+c0188dbc t put_dec.part.0
+
+c018dab0 t __sg_page_iter_next.part.0
+
+c018e69c t __fa_get_part
+
+c018e8a4 T flex_array_free_parts
+
+c0192574 t setup_sgl_buf.part.2
+
+c01954d8 t hex_to_bin.part.0
+
+c0196a44 t crc_t10dif.part.0
+
+c019f2f0 t dict_repeat.part.0
+
+c01a4680 t cpu_rmap_add.part.0
+
+c01b025c t sysfs_set_active_low.part.0
+
+c01b19dc t pcie_capability_reg_implemented.part.2
+
+c01b1fbc t pci_bus_resource_n.part.0
+
+c01b2a74 t __pci_read_base.part.5
+
+c01b6c08 t pci_find_next_ext_capability.part.0
+
+c01b748c t pci_restore_state.part.9
+
+c01c3090 t asus_hides_smbus_lpc_ich6_resume_early.part.20
+
+c01c31b4 t asus_hides_smbus_lpc_ich6_resume.part.22
+
+c01c5ce0 t pcie_pme_from_pci_bridge.part.0
+
+c01c5d5c t pcie_pme_interrupt_enable.part.1
+
+c01c8428 t get_fb_info.part.1
+
+c01ce7a4 t tty_name.part.2
+
+c01ceddc t __start_tty.part.12
+
+c01d2cc0 t n_tty_packet_mode_flush.part.1
+
+c01d7424 t tty_ldisc_get.part.0
+
+c01dde80 t uart_startup.part.4
+
+c01e20ec t _random_read.part.6
+
+c01e4088 t vga_arbiter_notify_clients.part.1
+
+c01e49c8 t vga_arbiter_add_pci_device.part.3
+
+c01e54b4 t try_to_bring_up_master.part.0
+
+c01e603c t dev_driver_string.part.0
+
+c01e8b5c t subsys_register.part.0
+
+c01e951c t driver_deferred_probe_trigger.part.0
+
+c01ed75c t physical_line_partition_show
+
+c01efc34 t pm_runtime_autosuspend_expiration.part.0
+
+c01f7c20 t regmap_debugfs_get_dump_start.part.0
+
+c01faebc t scsi_set_medium_removal.part.0
+
+c01fb330 T scsi_partsize
+
+c01fc22c t scsi_normalize_sense.part.1
+
+c01fcb30 t scsi_eh_try_stu.part.2
+
+c01ffb50 t scsi_device_resume.part.1
+
+c020e26c t ata_host_start.part.3
+
+c0218fe0 t ata_eh_set_pending.part.0
+
+c0221ee0 t mtd_cls_suspend
+
+c0221f04 t mtd_cls_resume
+
+c0221f34 t mtd_reboot_notifier
+
+c0221f50 T mtd_point
+
+c0221ff8 T mtd_get_unmapped_area
+
+c022205c T mtd_write
+
+c02220f8 T mtd_panic_write
+
+c022219c T mtd_get_fact_prot_info
+
+c02221d0 T mtd_read_fact_prot_reg
+
+c0222214 T mtd_get_user_prot_info
+
+c0222248 T mtd_read_user_prot_reg
+
+c022228c T mtd_write_user_prot_reg
+
+c0222300 T mtd_lock_user_prot_reg
+
+c022232c T mtd_lock
+
+c02223a0 T mtd_unlock
+
+c0222414 T mtd_is_locked
+
+c0222488 T mtd_block_isreserved
+
+c02224d0 T mtd_block_isbad
+
+c0222518 T mtd_block_markbad
+
+c0222578 T mtd_writev
+
+c022266c T __mtd_next_device
+
+c0222690 T mtd_read_oob
+
+c02226fc T register_mtd_user
+
+c02227a0 t mtd_release
+
+c02227c0 t mtd_bitflip_threshold_store
+
+c02227f8 t mtd_bitflip_threshold_show
+
+c0222814 t mtd_bbtblocks_show
+
+c0222830 t mtd_badblocks_show
+
+c022284c t mtd_ecc_stats_errors_show
+
+c0222868 t mtd_ecc_stats_corrected_show
+
+c0222884 t mtd_ecc_step_size_show
+
+c02228a0 t mtd_ecc_strength_show
+
+c02228bc t mtd_name_show
+
+c02228d8 t mtd_numeraseregions_show
+
+c02228f4 t mtd_oobsize_show
+
+c0222910 t mtd_subpagesize_show
+
+c022293c t mtd_writesize_show
+
+c0222958 t mtd_erasesize_show
+
+c0222974 t mtd_size_show
+
+c02229a4 t mtd_flags_show
+
+c02229c0 t mtd_type_show
+
+c02229f4 T unregister_mtd_user
+
+c0222a9c T __get_mtd_device
+
+c0222afc T get_mtd_device
+
+c0222c14 T get_mtd_device_nm
+
+c0222cb8 T mtd_kmalloc_up_to
+
+c0222d38 t mtd_proc_open
+
+c0222d4c t mtd_proc_show
+
+c0222df8 T mtd_unpoint
+
+c0222e78 T mtd_read
+
+c0222f24 T __put_mtd_device
+
+c0222f60 T put_mtd_device
+
+c0222f8c T mtd_erase
+
+c0223010 T add_mtd_device
+
+c0223244 T mtd_device_parse_register
+
+c0223348 T del_mtd_device
+
+c0223444 T mtd_device_unregister
+
+c0223494 t get_sb_mtd_compare
+
+c02234a8 t get_sb_mtd_set
+
+c02234cc t mount_mtd_aux
+
+c0223594 T kill_mtd_super
+
+c02235b4 T mount_mtd
+
+c022398c T mtd_concat_destroy
+
+c0224424 T mtd_concat_create
+
+c0224ec8 t part_point
+
+c0224ef0 t part_unpoint
+
+c0224f14 t part_get_unmapped_area
+
+c0224f34 t part_read_user_prot_reg
+
+c0224f4c t part_get_user_prot_info
+
+c0224f58 t part_read_fact_prot_reg
+
+c0224f70 t part_get_fact_prot_info
+
+c0224f7c t part_write
+
+c0224fa4 t part_panic_write
+
+c0224fcc t part_write_oob
+
+c0225038 t part_write_user_prot_reg
+
+c0225050 t part_lock_user_prot_reg
+
+c022505c t part_writev
+
+c022508c T mtd_erase_callback
+
+c0225108 t part_lock
+
+c022512c t part_unlock
+
+c0225150 t part_is_locked
+
+c0225174 t part_sync
+
+c0225180 t part_suspend
+
+c022518c t part_resume
+
+c0225198 t part_block_isreserved
+
+c02251bc t part_block_isbad
+
+c02251e0 t part_block_markbad
+
+c0225218 T mtd_is_partition
+
+c0225280 T mtd_get_device_size
+
+c02252a8 t part_read_oob
+
+c02253fc t allocate_partition
+
+c0225b5c t mtd_add_partition_attrs
+
+c0225b94 T mtd_add_partition
+
+c0225c70 T add_mtd_partitions
+
+c0225dc0 t mtd_partition_offset_show
+
+c0225df4 T mtd_del_partition
+
+c0225ecc T register_mtd_parser
+
+c0225f0c T deregister_mtd_parser
+
+c0225f4c t get_partition_parser
+
+c0225fc4 t part_erase
+
+c02260ec t part_read
+
+c0226458 T del_mtd_partitions
+
+c0226510 T parse_mtd_partitions
+
+c02265c4 t mtdchar_mmap
+
+c02265cc t mtdchar_close
+
+c022661c t mtdchar_open
+
+c0226700 t mtdchar_erase_callback
+
+c0226714 t mtdchar_writeoob
+
+c02268b0 t mtdchar_readoob
+
+c0226b00 t mtdchar_ioctl
+
+c0227b84 t mtdchar_unlocked_ioctl
+
+c0227bc8 t mtdchar_write
+
+c0227e34 t mtdchar_read
+
+c0228038 t mtdchar_lseek
+
+c0229198 t parse_ofoldpart_partitions
+
+c022930c t parse_ofpart_partitions
+
+c02295f4 t newpart
+
+c022988c t parse_cmdline_partitions
+
+c0229bbc T mtd_blktrans_cease_background
+
+c0229cd0 T add_mtd_blktrans_dev
+
+c022a0e4 t mtd_blktrans_work
+
+c022a828 T del_mtd_blktrans_dev
+
+c022a904 T register_mtd_blktrans
+
+c022aa74 t mtd_blktrans_request
+
+c022aab8 T deregister_mtd_blktrans
+
+c022ab58 t mtdblock_remove_dev
+
+c022ab5c t mtdblock_add_mtd
+
+c022ad6c t mtdblock_flush
+
+c022adc0 t mtdblock_release
+
+c022ae24 t mtdblock_open
+
+c022ae94 t mtdblock_readsect
+
+c022af98 t mtdblock_writesect
+
+c022b160 T register_mtd_chip_driver
+
+c022b1a4 T unregister_mtd_chip_driver
+
+c022b1e8 t get_mtd_chip_driver
+
+c023eda0 T mtd_do_chip_probe
+
+c023f3b8 t physmap_flash_shutdown
+
+c023f430 t physmap_flash_remove
+
+c023f540 t physmap_flash_probe
+
+c023f828 t of_flash_remove
+
+c023f8cc t of_flash_probe
+
+c0240198 t nand_read_byte
+
+c02401b0 t nand_read_byte16
+
+c02401cc t nand_read_word
+
+c02401e4 t nand_write_byte
+
+c0240210 t nand_write_byte16
+
+c024023c t nand_check_wp
+
+c024028c t panic_nand_wait
+
+c0240308 t __nand_unlock
+
+c02403b4 t nand_read_page_raw_syndrome
+
+c02404a0 t nand_read_page_swecc
+
+c02405f0 t nand_read_subpage
+
+c02408ac t nand_read_page_hwecc
+
+c0240a20 t nand_read_page_hwecc_oob_first
+
+c0240b84 t nand_read_page_syndrome
+
+c0240cdc t nand_read_oob_std
+
+c0240d18 t nand_read_oob_syndrome
+
+c0240e14 t nand_write_oob_std
+
+c0240e84 t nand_write_oob_syndrome
+
+c024101c t nand_write_page_raw_syndrome
+
+c0241108 t nand_write_page_swecc
+
+c02411cc t nand_write_page_hwecc
+
+c02412a8 t nand_write_page_syndrome
+
+c02413fc t nand_setup_read_retry_micron
+
+c0241430 t nand_get_device
+
+c0241510 t nand_shutdown
+
+c0241518 t nand_suspend
+
+c0241520 t nand_release_device
+
+c0241564 T nand_unlock
+
+c02416b0 T nand_lock
+
+c0241814 t nand_sync
+
+c0241830 t nand_block_checkbad
+
+c0241860 t nand_block_isbad
+
+c0241880 t nand_set_defaults
+
+c0241a3c t nand_read_buf16
+
+c0241a4c t nand_read_buf
+
+c0241a58 t nand_write_buf16
+
+c0241a68 t nand_write_buf
+
+c0241a74 t nand_write_page
+
+c0241bc4 t nand_write_subpage_hwecc
+
+c0241d70 t nand_fill_oob
+
+c0241e8c t nand_do_write_oob
+
+c0242088 t nand_default_block_markbad
+
+c0242174 t nand_block_bad
+
+c0242338 t nand_wait
+
+c02424e4 T nand_scan_tail
+
+c0242d80 t nand_block_isreserved
+
+c0242d9c t nand_do_write_ops
+
+c0243194 t nand_write_oob
+
+c0243248 t panic_nand_write
+
+c02432cc t nand_write
+
+c0243348 T nand_release
+
+c0243394 t nand_read_page_raw
+
+c02433d8 t nand_write_page_raw
+
+c024341c t nand_onfi_set_features
+
+c0243498 t nand_resume
+
+c02434c0 t nand_onfi_get_features
+
+c024353c t nand_select_chip
+
+c0243560 t nand_transfer_oob
+
+c0243658 T nand_scan_ident
+
+c02448bc T nand_scan
+
+c0244930 t nand_wait_status_ready.constprop.11
+
+c024497c T nand_wait_ready
+
+c0244a68 t nand_command
+
+c0244c74 t nand_command_lp
+
+c0244f18 t nand_do_read_ops
+
+c0245494 t nand_read_oob
+
+c02457e4 t nand_read
+
+c0245860 T nand_erase_nand
+
+c0245b74 t nand_block_markbad
+
+c0245cac t nand_erase
+
+c0245cb4 T zte_get_flash_info
+
+c0245cc8 T zte_set_flash_info
+
+c0247048 t nand_update_bbt
+
+c02473cc T nand_scan_bbt
+
+c02479dc T nand_default_bbt
+
+c0247ac4 T nand_isreserved_bbt
+
+c0247b08 T nand_isbad_bbt
+
+c0247b58 T nand_markbad_bbt
+
+c0247bcc T __nand_calculate_ecc
+
+c0248068 T nand_calculate_ecc
+
+c0248084 T __nand_correct_data
+
+c02481cc T nand_correct_data
+
+c02483ec t zte_spifc_dt_remove
+
+c024840c t zte_spifc_dt_probe
+
+c0248630 t zx_nand_waitfunc
+
+c0248644 t zx_nand_read_byte
+
+c0248818 t zx_nand_cmdfunc
+
+c0248abc t NAND_LLD_Enable_Disable_Interrupts.part.0
+
+c0248aec t NAND_LLD_Enable_Disable_Interrupts
+
+c0249bc4 T nandoob_search
+
+c0249c00 T nandoob_insert
+
+c024a320 t zx_nand_init
+
+c024ae9c T board_nand_init
+
+c024aeac t spifcnand_nand_select_chip
+
+c024aeb0 T spifcnand_block_markbad
+
+c024af40 t spifcnand_nand_read_page_std
+
+c024af5c t spifcnand_nand_write_page_lowlevel
+
+c024af64 t spifcnand_nand_write_oob_std
+
+c024af7c t spifcnand_nand_read_oob_std
+
+c024b0d4 t spifcnand_nand_write_page_pre
+
+c024b204 T spifcnand_nand_remove
+
+c024b358 T spifc_clkpause_en
+
+c024b374 T spifc_enable
+
+c024b390 T spifc_start
+
+c024b3a4 T spifc_clear_fifo
+
+c024b3bc T spifc_clear_int
+
+c024b3ec T spifc_cmd_end
+
+c024b400 T spifc_read_fifo
+
+c024b504 t spifcnand_read_byte
+
+c024b590 T spifc_write_fifo
+
+c024b654 T spifc_config_cmd
+
+c024b7a4 t nand_set_feature
+
+c024b854 t nand_get_feature
+
+c024b904 t _flash_init_cfg
+
+c024bc0c t spi_read_nand.constprop.5
+
+c024bce0 T spifc_config_mode
+
+c024be10 T spifcnand_nand_wait
+
+c024c9d0 t spifcnand_nand_wait_common
+
+c024cb30 T spi_nand_write_enable
+
+c024cbe0 t nand_die_select
+
+c024ccac t flash_init_cfg
+
+c024cd44 T nand_page_load
+
+c024ce70 T nand_program_exec
+
+c024cf08 t spifcnand_nand_write_oob
+
+c024d0b4 t spifcnand_nand_cmdfunc
+
+c024d254 T spifcnand_nand_int
+
+c024d7d4 T spi_flash_cmd_read_fast
+
+c024d888 t spifcnand_nand_read_oob
+
+c024d914 t spifcnand_nand_read_page
+
+c024dc3c T spi_flash_cmd_write
+
+c024dcb0 t spifcnand_nand_write_page
+
+c024f360 t self_check_volumes.part.0
+
+c0251624 T ubi_attach_mtd_dev
+
+c025226c T ubi_detach_mtd_dev
+
+c02544c4 t ubi_open_volume.part.0
+
+c02572f8 t self_check_ec_hdr.part.0
+
+c0257388 t self_check_vid_hdr.part.1
+
+c02574e0 t self_check_not_bad.part.2
+
+c0257838 t self_check_peb_ec_hdr.part.3
+
+c025dd40 T ubi_dump_flash
+
+c02763e0 t mmio_resource_enabled.part.0
+
+c0279dec t input_pass_values.part.0
+
+c0283930 t mmc_vddrange_to_ocrmask.part.1
+
+c028429c t mmc_power_up.part.7
+
+c0284498 t mmc_power_off.part.8
+
+c0288db0 t _mmc_select_card.part.0
+
+c0288e34 t mmc_send_cxd_native.part.1
+
+c02900dc t mmc_blk_remove_parts
+
+c0294864 t dw_mci_push_part_bytes
+
+c0297f8c t led_classdev_register.part.0
+
+c02999a8 t gt_clockevent_set_mode.part.0
+
+c029ad84 t hid_register_report.part.0
+
+c02aa348 T of_get_nand_ecc_mode
+
+c02aa3b0 T of_get_nand_ecc_step_size
+
+c02aa3dc T of_get_nand_ecc_strength
+
+c02aa408 T of_get_nand_bus_width
+
+c02aa454 T of_get_nand_on_flash_bbt
+
+c02ac7a4 t __clk_set_parent_after.part.4
+
+c02b2034 t wfq_destroy_queue.part.1
+
+c02b3850 t _BRFowardPowerRead.part.2
+
+c02b5e1c t WLAN_STATS_PRINT_INC_STR.part.0
+
+c02bf908 T skb_orphan_partial
+
+c02c24cc t csum_partial_ext
+
+c02c5f4c T kfree_skb_partial
+
+c02c78e0 t __splice_segment.part.7
+
+c02c7d20 T skb_partial_csum_set
+
+c02c8114 t skb_may_tx_timestamp.part.12
+
+c02cbc54 t ops_free_list.part.1
+
+c02d4d08 t validate_xmit_skb.part.22
+
+c02d73c0 t ethtool_flash_device
+
+c02db0f4 t __hw_addr_del_entry.part.1
+
+c02ddcb8 t neigh_rand_reach_time.part.1
+
+c02e5e8c t rtmsg_ifinfo.part.4
+
+c02e7bd0 t __bpf_prog_release.part.2
+
+c02ea778 t flow_entry_valid.part.0
+
+c02ea7a8 t flow_cache_queue_garbage.part.1
+
+c0311f48 t tcp_kmemdup_sysctl_table.part.0
+
+c0319134 t get_h245_addr.part.0
+
+c031be28 t get_bitmap.part.0
+
+c0321d78 t enlarge_skb.part.0
+
+c0326ce8 t nf_tables_unregister_hooks.part.5
+
+c03300f0 t nft_hash_init.part.0
+
+c033acf4 t inet_getpeer.part.0
+
+c033f774 t ip_append_data.part.1
+
+c034f6a0 t tcp_try_undo_dsack.part.1
+
+c034f964 t tcp_any_retrans_done.part.4
+
+c0350f90 t tcp_try_coalesce.part.9
+
+c0351474 t tcp_enter_cwr.part.14
+
+c03514b8 t tcp_parse_aligned_timestamp.part.18
+
+c03569fc t tcp_rtx_synack.part.0
+
+c0359124 t tcp_tsq_handler.part.3
+
+c036744c t udp_encap_enable.part.0
+
+c036b740 t arp_send.part.0
+
+c036d710 t icmp_timestamp.part.2
+
+c036f44c t inet_abc_len.part.1
+
+c037e820 t inet_frag_schedule_worker.part.1
+
+c03828b0 t ip_encap_hlen.part.0
+
+c0383b94 t icmpmsg_put_line.part.1
+
+c0389908 t nf_ip_checksum_partial
+
+c03b9708 t fib6_find_prefix.part.1
+
+c03c951c t mld_send_initial_cr.part.6
+
+c03ce3dc t tcp_v6_mtu_reduced.part.1
+
+c03d97ac t nf_ip6_checksum_partial
+
+c03ec098 t register_prot_hook.part.2
+
+c03ed88c t packet_do_bind.part.4
+
+c03edb68 t packet_rcv_has_room.part.5
+
+c03ef774 t pdiag_put_ring.part.0
+
+c03f46f4 t br_transmit_config.part.0
+
+c03ff790 t call_commit_handler.part.1
+
+c0400860 t __unregister_ioctl_handler.part.1
+
+c040c488 t arp_stolen_proc_read.part.2
+
+c040c858 t br_port_get_index_by_name.part.0
+
+c040e72c t brDhcpEnableReadProc.part.1
+
+c04175a4 t dec_port_info.part.1
+
+c042abd4 t sipReadPower.part.1
+
+c042eab4 t CSPKernel_skb_DSCPRemark.part.4
+
+c0434200 t sp_deactive.part.0
+
+c0434660 t sp_destroy_queue.part.1
+
+c0435830 t wrr_destroy_queue.part.1
+
+c0444e24 t dev_mirror.part.0
+
+c044a9f8 t StrToIPv6.part.4
+
+c044b6f4 t traffic_stats_read_proc.part.1
+
+c044d7d4 t tcptest_power_read_proc.part.0
+
+c044d8c0 t read_ftp_data.part.1
+
+c044d9dc t ffe_tags_read_proc.part.2
+
+c0455c70 t pdt_verinfo_init.part.3
+
+c0455d40 t pdt_bootparam_init.part.4
+
+c0456124 t __do_kernel_fault.part.0
+
+c04584dc t watchdog_ctrl_write_proc.part.2
+
+c04584fc t arch_timer_detect_rate.part.4
+
+c0458564 t temp_ctrl_write_proc.part.1
+
+c0458584 t brport_nla_put_flag.part.0
+
+c0462358 r partition_info
+
+c0495b8c r partitions_op
+
+c0495c1c r proc_partitions_operations
+
+c0495d08 r check_part
+
+c04a4c1c r mtd_proc_ops
+
+c04a4c8c r mtd_group
+
+c04a4c9c r default_mtd_part_types
+
+c04a4ca8 r mtd_fops
+
+c04a7540 r __param_str_mtdparts
+
+c04a7558 r mtd_block_ops
+
+c04a7624 r part_probe_types
+
+c04a7654 r part_probe_types_def
+
+c04a7d04 r denali_nand_dt_ids
+
+c04a7e8c r zte_spifc_dt_ids
+
+c04a8610 r Flash_Cmd_Table
+
+c04ad1b0 r __param_str_mtd
+
+c04b4258 r nand_ecc_modes
+
+c05c9410 R __ksymtab___nand_calculate_ecc
+
+c05c9418 R __ksymtab___nand_correct_data
+
+c05ca250 R __ksymtab_block_is_partially_uptodate
+
+c05ca628 R __ksymtab_csum_partial
+
+c05ca630 R __ksymtab_csum_partial_copy_from_user
+
+c05ca638 R __ksymtab_csum_partial_copy_nocheck
+
+c05cb298 R __ksymtab_flex_array_free_parts
+
+c05cbf30 R __ksymtab_invalidate_partition
+
+c05cc3c0 R __ksymtab_kfree_skb_partial
+
+c05ccbf8 R __ksymtab_mtd_concat_create
+
+c05ccc00 R __ksymtab_mtd_concat_destroy
+
+c05ccc08 R __ksymtab_mtd_do_chip_probe
+
+c05ccc50 R __ksymtab_nand_calculate_ecc
+
+c05ccc58 R __ksymtab_nand_correct_data
+
+c05ccc60 R __ksymtab_nand_flash_ids
+
+c05ccc68 R __ksymtab_nand_flash_ids_spi
+
+c05ccc70 R __ksymtab_nand_lock
+
+c05ccc78 R __ksymtab_nand_manuf_ids
+
+c05ccc80 R __ksymtab_nand_scan
+
+c05ccc88 R __ksymtab_nand_scan_bbt
+
+c05ccc90 R __ksymtab_nand_scan_ident
+
+c05ccc98 R __ksymtab_nand_scan_tail
+
+c05ccca0 R __ksymtab_nand_unlock
+
+c05ce178 R __ksymtab_register_mtd_chip_driver
+
+c05ce228 R __ksymtab_remap_vmalloc_range_partial
+
+c05ce590 R __ksymtab_scsi_partsize
+
+c05cec18 R __ksymtab_skb_orphan_partial
+
+c05ceed8 R __ksymtab_spifcnand_nand_int
+
+c05ceee0 R __ksymtab_spifcnand_nand_remove
+
+c05cf948 R __ksymtab_unregister_mtd_chip_driver
+
+c05d0340 R __ksymtab___get_mtd_device
+
+c05d0458 R __ksymtab___mtd_next_device
+
+c05d0510 R __ksymtab___put_mtd_device
+
+c05d0618 R __ksymtab_add_mtd_blktrans_dev
+
+c05d0620 R __ksymtab_add_mtd_partitions
+
+c05d1668 R __ksymtab_del_mtd_blktrans_dev
+
+c05d1678 R __ksymtab_deregister_mtd_blktrans
+
+c05d1680 R __ksymtab_deregister_mtd_parser
+
+c05d19f8 R __ksymtab_disk_get_part
+
+c05d1a08 R __ksymtab_disk_part_iter_exit
+
+c05d1a10 R __ksymtab_disk_part_iter_init
+
+c05d1a18 R __ksymtab_disk_part_iter_next
+
+c05d1cf8 R __ksymtab_get_mtd_device
+
+c05d1d00 R __ksymtab_get_mtd_device_nm
+
+c05d25e8 R __ksymtab_kill_mtd_super
+
+c05d2910 R __ksymtab_mount_mtd
+
+c05d2918 R __ksymtab_mtd_add_partition
+
+c05d2920 R __ksymtab_mtd_blktrans_cease_background
+
+c05d2928 R __ksymtab_mtd_block_isbad
+
+c05d2930 R __ksymtab_mtd_block_isreserved
+
+c05d2938 R __ksymtab_mtd_block_markbad
+
+c05d2940 R __ksymtab_mtd_del_partition
+
+c05d2948 R __ksymtab_mtd_device_parse_register
+
+c05d2950 R __ksymtab_mtd_device_unregister
+
+c05d2958 R __ksymtab_mtd_erase
+
+c05d2960 R __ksymtab_mtd_erase_callback
+
+c05d2968 R __ksymtab_mtd_get_device_size
+
+c05d2970 R __ksymtab_mtd_get_fact_prot_info
+
+c05d2978 R __ksymtab_mtd_get_unmapped_area
+
+c05d2980 R __ksymtab_mtd_get_user_prot_info
+
+c05d2988 R __ksymtab_mtd_is_locked
+
+c05d2990 R __ksymtab_mtd_is_partition
+
+c05d2998 R __ksymtab_mtd_kmalloc_up_to
+
+c05d29a0 R __ksymtab_mtd_lock
+
+c05d29a8 R __ksymtab_mtd_lock_user_prot_reg
+
+c05d29b0 R __ksymtab_mtd_panic_write
+
+c05d29b8 R __ksymtab_mtd_point
+
+c05d29c0 R __ksymtab_mtd_read
+
+c05d29c8 R __ksymtab_mtd_read_fact_prot_reg
+
+c05d29d0 R __ksymtab_mtd_read_oob
+
+c05d29d8 R __ksymtab_mtd_read_user_prot_reg
+
+c05d29e0 R __ksymtab_mtd_table_mutex
+
+c05d29e8 R __ksymtab_mtd_unlock
+
+c05d29f0 R __ksymtab_mtd_unpoint
+
+c05d29f8 R __ksymtab_mtd_write
+
+c05d2a00 R __ksymtab_mtd_write_user_prot_reg
+
+c05d2a08 R __ksymtab_mtd_writev
+
+c05d2a20 R __ksymtab_nand_release
+
+c05d2a28 R __ksymtab_nand_wait_ready
+
+c05d31e0 R __ksymtab_of_get_nand_bus_width
+
+c05d31e8 R __ksymtab_of_get_nand_ecc_mode
+
+c05d31f0 R __ksymtab_of_get_nand_ecc_step_size
+
+c05d31f8 R __ksymtab_of_get_nand_ecc_strength
+
+c05d3200 R __ksymtab_of_get_nand_on_flash_bbt
+
+c05d3368 R __ksymtab_part_round_stats
+
+c05d3a70 R __ksymtab_put_mtd_device
+
+c05d3bf8 R __ksymtab_register_mtd_blktrans
+
+c05d3c00 R __ksymtab_register_mtd_parser
+
+c05d3c08 R __ksymtab_register_mtd_user
+
+c05d4278 R __ksymtab_skb_partial_csum_set
+
+c05d49f8 R __ksymtab_unregister_mtd_user
+
+c05d518c r __kstrtab_csum_partial_copy_nocheck
+
+c05d51a6 r __kstrtab_csum_partial_copy_from_user
+
+c05d51c2 r __kstrtab_csum_partial
+
+c05d97da r __kstrtab_remap_vmalloc_range_partial
+
+c05db2a7 r __kstrtab_block_is_partially_uptodate
+
+c05dd121 r __kstrtab_part_round_stats
+
+c05ddbb0 r __kstrtab_invalidate_partition
+
+c05ddcb7 r __kstrtab_disk_part_iter_exit
+
+c05ddccb r __kstrtab_disk_part_iter_next
+
+c05ddcdf r __kstrtab_disk_part_iter_init
+
+c05ddcf3 r __kstrtab_disk_get_part
+
+c05debaf r __kstrtab_flex_array_free_parts
+
+c05e3d2a r __kstrtab_scsi_partsize
+
+c05e5168 r __kstrtab_mtd_kmalloc_up_to
+
+c05e517a r __kstrtab_mtd_writev
+
+c05e5185 r __kstrtab_mtd_block_markbad
+
+c05e5197 r __kstrtab_mtd_block_isbad
+
+c05e51a7 r __kstrtab_mtd_block_isreserved
+
+c05e51bc r __kstrtab_mtd_is_locked
+
+c05e51ca r __kstrtab_mtd_unlock
+
+c05e51d5 r __kstrtab_mtd_lock
+
+c05e51de r __kstrtab_mtd_lock_user_prot_reg
+
+c05e51f5 r __kstrtab_mtd_write_user_prot_reg
+
+c05e520d r __kstrtab_mtd_read_user_prot_reg
+
+c05e5224 r __kstrtab_mtd_get_user_prot_info
+
+c05e523b r __kstrtab_mtd_read_fact_prot_reg
+
+c05e5252 r __kstrtab_mtd_get_fact_prot_info
+
+c05e5269 r __kstrtab_mtd_read_oob
+
+c05e5276 r __kstrtab_mtd_panic_write
+
+c05e5286 r __kstrtab_mtd_write
+
+c05e5290 r __kstrtab_mtd_read
+
+c05e5299 r __kstrtab_mtd_get_unmapped_area
+
+c05e52af r __kstrtab_mtd_unpoint
+
+c05e52bb r __kstrtab_mtd_point
+
+c05e52c5 r __kstrtab_mtd_erase
+
+c05e52cf r __kstrtab___put_mtd_device
+
+c05e52e0 r __kstrtab_put_mtd_device
+
+c05e52ef r __kstrtab_get_mtd_device_nm
+
+c05e5301 r __kstrtab___get_mtd_device
+
+c05e5312 r __kstrtab_get_mtd_device
+
+c05e5321 r __kstrtab_unregister_mtd_user
+
+c05e5335 r __kstrtab_register_mtd_user
+
+c05e5347 r __kstrtab_mtd_device_unregister
+
+c05e535d r __kstrtab_mtd_device_parse_register
+
+c05e5377 r __kstrtab___mtd_next_device
+
+c05e5389 r __kstrtab_mtd_table_mutex
+
+c05e5399 r __kstrtab_kill_mtd_super
+
+c05e53a8 r __kstrtab_mount_mtd
+
+c05e53b2 r __kstrtab_mtd_concat_destroy
+
+c05e53c5 r __kstrtab_mtd_concat_create
+
+c05e53d7 r __kstrtab_mtd_get_device_size
+
+c05e53eb r __kstrtab_mtd_is_partition
+
+c05e53fc r __kstrtab_deregister_mtd_parser
+
+c05e5412 r __kstrtab_register_mtd_parser
+
+c05e5426 r __kstrtab_add_mtd_partitions
+
+c05e5439 r __kstrtab_mtd_del_partition
+
+c05e544b r __kstrtab_mtd_add_partition
+
+c05e545d r __kstrtab_mtd_erase_callback
+
+c05e5470 r __kstrtab_del_mtd_blktrans_dev
+
+c05e5485 r __kstrtab_add_mtd_blktrans_dev
+
+c05e549a r __kstrtab_deregister_mtd_blktrans
+
+c05e54b2 r __kstrtab_register_mtd_blktrans
+
+c05e54c8 r __kstrtab_mtd_blktrans_cease_background
+
+c05e54ff r __kstrtab_unregister_mtd_chip_driver
+
+c05e551a r __kstrtab_register_mtd_chip_driver
+
+c05e55ec r __kstrtab_mtd_do_chip_probe
+
+c05e55fe r __kstrtab_nand_release
+
+c05e560b r __kstrtab_nand_scan
+
+c05e5615 r __kstrtab_nand_scan_tail
+
+c05e5624 r __kstrtab_nand_scan_ident
+
+c05e5634 r __kstrtab_nand_lock
+
+c05e563e r __kstrtab_nand_unlock
+
+c05e564a r __kstrtab_nand_wait_ready
+
+c05e565a r __kstrtab_nand_scan_bbt
+
+c05e568e r __kstrtab_nand_correct_data
+
+c05e56a0 r __kstrtab___nand_correct_data
+
+c05e56b4 r __kstrtab_nand_calculate_ecc
+
+c05e56c7 r __kstrtab___nand_calculate_ecc
+
+c05e56dc r __kstrtab_nand_flash_ids_spi
+
+c05e56ef r __kstrtab_nand_flash_ids
+
+c05e56fe r __kstrtab_nand_manuf_ids
+
+c05e5727 r __kstrtab_spifcnand_nand_remove
+
+c05e573d r __kstrtab_spifcnand_nand_int
+
+c05e8063 r __kstrtab_of_get_nand_on_flash_bbt
+
+c05e807c r __kstrtab_of_get_nand_bus_width
+
+c05e8092 r __kstrtab_of_get_nand_ecc_strength
+
+c05e80ab r __kstrtab_of_get_nand_ecc_step_size
+
+c05e80c5 r __kstrtab_of_get_nand_ecc_mode
+
+c05e90af r __kstrtab_skb_orphan_partial
+
+c05e92d2 r __kstrtab_kfree_skb_partial
+
+c05e9311 r __kstrtab_skb_partial_csum_set
+
+c05f0934 r __param_mtdparts
+
+c05f0954 r __param_mtd
+
+c06196e8 t hook_fault_code.part.1
+
+c061a5a4 t iotable_init.part.3
+
+c061bdc0 t __l2c_init.part.7
+
+c061eed0 t init_posix_cpu_timers.part.4
+
+c062652c T printk_all_partitions
+
+c062a530 t init_mtd
+
+c062a610 T init_mtdchar
+
+c062a660 t ofpart_parser_init
+
+c062a684 t mtdpart_setup
+
+c062a6c4 t init_mtdblock
+
+c062a710 t of_flash_driver_init
+
+c062a730 t nand_base_init
+
+c062a760 t zte_spifc_dt_driver_init
+
+c062a770 t ubi_mtd_param_parse
+
+c063c1fc t init_eth_packet_layer.part.0
+
+c063c2d4 t init_vlan_packet_layer.part.0
+
+c063c3ac t init_pppoe_packet_layer.part.0
+
+c063c46c t init_ppp_packet_layer.part.0
+
+c063c674 t init_udp_packet_layer.part.0
+
+c063c734 t init_tcp_packet_layer.part.1
+
+c063dcd4 t cleanup_mtd
+
+c063dd1c T cleanup_mtdchar
+
+c063dd34 t ofpart_parser_exit
+
+c063dd60 t mtd_blktrans_exit
+
+c063dd7c t cleanup_mtdblock
+
+c063ddac t of_flash_driver_exit
+
+c063ddc4 t nand_base_exit
+
+c063dde0 t zte_spifc_dt_driver_exit
+
+c064380c t mtd_devs
+
+c0643810 t mtd_dev_param
+
+c0645bcc t __setup_str_mtdpart_setup
+
+c06478e4 t __setup_mtdpart_setup
+
+c0647ccc t __initcall_init_mtd6
+
+c0647cd0 t __initcall_ofpart_parser_init6
+
+c0647cd8 t __initcall_init_mtdblock6
+
+c0647ce8 t __initcall_of_flash_driver_init6
+
+c0647cf0 t __initcall_nand_base_init6
+
+c0647cf8 t __initcall_zte_spifc_dt_driver_init6
+
+c067c0dc d slabs_cpu_partial_attr
+
+c067c0ec d objects_partial_attr
+
+c067c11c d partial_attr
+
+c067c14c d cpu_partial_attr
+
+c067c15c d min_partial_attr
+
+c067e364 D part_type
+
+c067e38c d part_attr_groups
+
+c067e394 d part_attr_group
+
+c067e3a4 d part_attrs
+
+c067e438 d dev_attr_partition
+
+c067e448 D warn_no_part
+
+c0680548 d dev_attr_physical_line_partition
+
+c068137c D mtd_table_mutex
+
+c0681394 d mtd_notifiers
+
+c068139c d mtd_class
+
+c06813d8 d mtd_devtype
+
+c06813f0 d mtd_groups
+
+c06813f8 d mtd_attrs
+
+c068153c d mtd_partitions_mutex
+
+c0681554 d mtd_partitions
+
+c068155c d mtd_partition_attrs
+
+c0681564 d part_parsers
+
+c068157c d mtd_mutex
+
+c0681594 d ofpart_parser
+
+c06815a8 d ofoldpart_parser
+
+c0681600 d mtdblock_tr
+
+c0681878 d physmap_flash_driver
+
+c06818d0 d of_flash_driver
+
+c0681928 d of_flash_match
+
+c0681e18 d nand_oob_8
+
+c0682920 d nand_oob_16
+
+c0683428 d nand_oob_64
+
+c0683f30 d nand_oob_128
+
+c0684bac d zte_spifc_dt_driver
+
+c0684c04 D nand_manuf_ids
+
+c0684cbc D nand_flash_ids_spi
+
+c06855f4 D nand_flash_ids
+
+c06863f4 d nand_hw_eccoob
+
+c0686efc d spifcnand_bbt_main_descr
+
+c0686f40 d spifcnand_bbt_mirror_descr
+
+c0686f84 d spifcnand_largepage_flashbased
+
+c0686fc8 d spifcnand_scan_ff_pattern
+
+c0686fcc d spifcnand_mirror_pattern
+
+c0686fd0 d spifcnand_bbt_pattern
+
+c0687054 d dev_mtd_num
+
+c0687178 d __param_ops_mtd
+
+c0689c44 d nand_wclk_sels
+
+c0696690 B ptPartition_info
+
+c0697590 b cache_id_part_number_from_dt
+
+c069cda0 b syslog_partial
+
+c06a6a68 b mtd_idr
+
+c06a6a84 b proc_mtd
+
+c06a6a88 b mtd_bdi
+
+c06a6c18 b part_parser_lock
+
+c06a6c28 b partitions
+
+c06a6c2c b mtdparts
+
+c06a6c38 b nand_led_trigger
+
+c06a6c3c B zteflashinfo
+
+c06a6cc8 B nanddebug
+
+c06a6ccc b nandoobtree
+
+c06a74d4 B nandeccdebug
+
+c06a74d8 b flashid
+
+c06a74e0 b nand_param
+
+c06a7508 B spinanddebug
+
+c06a7520 B zx_spifc_lock
+
+c06a7528 b mirco_2gflash
+
+c06a7534 B spifc_debug
+
+

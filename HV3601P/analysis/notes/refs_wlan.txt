@@ -1,0 +1,184 @@
+bin\cspd: /proc/net/netinfo/wlan_sta_connect
+bin\cspd: /proc/net/netinfo/wlan_sta_disconnect
+bin\cspd: /var/run/hostapd/wlan
+bin\cspd: /var/run/hostapd/wlan%d
+bin\cspd: /var/run/hostapd/wlan20
+bin\cspd: /var/run/hostapd/wlan28
+bin\cspd: /wlan/cal_wlan0.bin
+bin\cspd: /wlan/psd_debug.bin
+bin\cspd: dwpal_cli %s PeerList > /var/tmp/wlan_peerlist.txt
+bin\cspd: dwpal_cli %s PeerRatesInfo %s > /var/tmp/wlan_rate.txt
+bin\cspd: dwpal_cli %s RadioPhyRxStats > /var/tmp/wlan_noise
+bin\cspd: echo %02x:%02x:%02x:%02x:%02x:%02x %d %u > /proc/wlan_cfg/map/drop_limit
+bin\cspd: echo %d > /proc/wlan_cfg/map/btm_kick
+bin\cspd: rm -f /var/wlan%d.accept
+bin\cspd: rm -f /var/wlan%d.deny
+bin\cspd: wpa_supplicant_2.4g -Dnl80211 -i%s -c%s -x  -H /var/run/hostapd/wlan20 -F &
+bin\cspd: wpa_supplicant_5g -Dnl80211 -i%s -c%s -X  -H /var/run/hostapd/wlan28 -F &
+bin\cspd: wpa_supplicant_5g -Dnl80211 -i%s -c%s -X -H /var/run/hostapd/wlan28 -F &
+bin\httpd: ../wlan/webd_adaptor_sta_wlan_listap.c
+bin\httpd: ../wlan/webd_adaptor_wlan_ifname2band.c
+bin\httpd: ../wlan/webd_cmapi_wlan.c
+bin\wlandiagcli: /lib/modules/wlan_debug_module.ko
+bin\wlandiagcli: /proc/wlan_debug
+bin\wlandiagcli: /wlan/cal_wlan0.bin
+bin\wlandiagcli: echo 1 > /proc/wlan_debug/pktcnt/dbgredirect
+bin\wlandiagcli: echo 4 > /proc/wlan_debug/pktcnt/dbgflag
+config_files\rate_fst.sh:     done < /tmp/wlan_interface.txt
+config_files\rate_fst.sh:     ls -d wlan* | grep -v wlan20| grep -v wlan28 > /tmp/wlan_interface.txt
+etc\init.debug:  test -e /etc/wlan/rtecdc.trx && mount -t usbfs none /proc/bus/usb && /bin/bcmdl /etc/wlan/rtecdc.trx && sleep 2 && insmod /lib/modules/$KERNELVER/extra/wl-usb.ko
+etc\init.norm: mount -t jffs2 /dev/mtdblock3 /wlan/
+home\httpd\public\css\topo.css: background:url(./img/wlan.png) no-repeat center;
+home\httpd\webmodules\modules\Internet_Wlan_InputAP_t.lp: ../../public/css/wlan_extender_style.css
+home\httpd\webmodules\modules\Internet_Wlan_Profile_t.lp: ../../public/css/wlan_extender_style.css
+home\httpd\webmodules\modules\Internet_Wlan_ScanAP_t.lp: ../../public/css/wlan_extender_style.css
+home\httpd\webmodules\modules\home_js.lp: $.publish("/some/wlanSSidCtrl", [xml]);
+home\httpd\webmodules\modules\topo_common_js.lp: var topoImgs = ['./img/master.png', './img/router_big.png', './img/more_online.png', './img/wlan.png',
+home\httpd\webmodules\modules\wlan_acllist_status_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_acllist_status_js.lp
+home\httpd\webmodules\modules\wlan_acllist_status_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_acllist_status_lua.lua
+home\httpd\webmodules\modules\wlan_acllist_status_t.lp: ../../webmodules/modules/wlan_acllist_status_js.lp
+home\httpd\webmodules\modules\wlan_acllist_status_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_acllist_status_t.lp
+home\httpd\webmodules\modules\wlan_bandloadbalancingr_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandloadbalancingr_js.lp
+home\httpd\webmodules\modules\wlan_bandloadbalancingr_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandloadbalancingr_lua.lua
+home\httpd\webmodules\modules\wlan_bandloadbalancingr_t.lp: ../../webmodules/modules/wlan_bandloadbalancingr_js.lp
+home\httpd\webmodules\modules\wlan_bandloadbalancingr_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandloadbalancingr_t.lp
+home\httpd\webmodules\modules\wlan_bandsteer_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandsteer_js.lp
+home\httpd\webmodules\modules\wlan_bandsteer_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandsteer_lua.lua
+home\httpd\webmodules\modules\wlan_bandsteer_t.lp: ../../webmodules/modules/wlan_bandsteer_js.lp
+home\httpd\webmodules\modules\wlan_bandsteer_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandsteer_t.lp
+home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanCancelBasicConf", [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanChannel", [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanChannelOption", [tempObj]);
+home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanDFS", [Head]);
+home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanStandard", [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanTxPower", [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanmodifyConf", [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish('/some/wlanBandWidth', [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basicadconf_js.lp
+home\httpd\webmodules\modules\wlan_basicadconf_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basicadconf_lua.lua
+home\httpd\webmodules\modules\wlan_basicadconf_t.lp: ../../webmodules/modules/wlan_basicadconf_js.lp
+home\httpd\webmodules\modules\wlan_basicadconf_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basicadconf_t.lp
+home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanCancelBasicConf", [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanChannel", [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanChannelOption", [tempObj]);
+home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanDFS", [Head]);
+home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanStandard", [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanTxPower", [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanmodifyConf", [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish('/some/wlanuserBandWidth', [template]);
+home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basicadconf_user_js.lp
+home\httpd\webmodules\modules\wlan_basicadconf_user_t.lp: ../../webmodules/modules/wlan_basicadconf_user_js.lp
+home\httpd\webmodules\modules\wlan_basicadconf_user_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basicadconf_user_t.lp
+home\httpd\webmodules\modules\wlan_basiconoff_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basiconoff_js.lp
+home\httpd\webmodules\modules\wlan_basiconoff_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basiconoff_lua.lua
+home\httpd\webmodules\modules\wlan_basiconoff_t.lp: ../../webmodules/modules/wlan_basiconoff_js.lp
+home\httpd\webmodules\modules\wlan_basiconoff_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basiconoff_t.lp
+home\httpd\webmodules\modules\wlan_common_func.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_common_func.lua
+home\httpd\webmodules\modules\wlan_encry_convert_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_encry_convert_js.lp
+home\httpd\webmodules\modules\wlan_homepage_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_homepage_lua.lua
+home\httpd\webmodules\modules\wlan_macfilteraclpolicy_js.lp: $.publish("/some/wlanMACFilterACLPolicy", [Head]);
+home\httpd\webmodules\modules\wlan_macfilteraclpolicy_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_macfilteraclpolicy_js.lp
+home\httpd\webmodules\modules\wlan_macfilteraclpolicy_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_macfilteraclpolicy_lua.lua
+home\httpd\webmodules\modules\wlan_macfilteraclpolicy_t.lp: ../../webmodules/modules/wlan_macfilteraclpolicy_js.lp
+home\httpd\webmodules\modules\wlan_macfilteraclpolicy_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_macfilteraclpolicy_t.lp
+home\httpd\webmodules\modules\wlan_macfilterrule_m.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_macfilterrule_m.lua
+home\httpd\webmodules\modules\wlan_mesh_bandsteer_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_bandsteer_js.lp
+home\httpd\webmodules\modules\wlan_mesh_bandsteer_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_bandsteer_lua.lua
+home\httpd\webmodules\modules\wlan_mesh_bandsteer_t.lp: ../../webmodules/modules/wlan_mesh_bandsteer_js.lp
+home\httpd\webmodules\modules\wlan_mesh_bandsteer_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_bandsteer_t.lp
+home\httpd\webmodules\modules\wlan_mesh_wifi_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_wifi_js.lp
+home\httpd\webmodules\modules\wlan_mesh_wifi_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_wifi_lua.lua
+home\httpd\webmodules\modules\wlan_mesh_wifi_t.lp: ../../webmodules/modules/wlan_mesh_wifi_js.lp
+home\httpd\webmodules\modules\wlan_mesh_wifi_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_wifi_t.lp
+home\httpd\webmodules\modules\wlan_sssidconf_js.lp: $.publish("/some/wlanSSidRightCtrl", [WLANSSIDHead, xml]);
+home\httpd\webmodules\modules\wlan_sssidconf_js.lp: $.publish("/some/wlancancel", [template]);
+home\httpd\webmodules\modules\wlan_sssidconf_js.lp: $.publish("/some/wlanssid", [template]);
+home\httpd\webmodules\modules\wlan_sssidconf_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_sssidconf_js.lp
+home\httpd\webmodules\modules\wlan_sssidconf_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_sssidconf_lua.lua
+home\httpd\webmodules\modules\wlan_sssidconf_t.lp: ../../webmodules/modules/wlan_encry_convert_js.lp
+home\httpd\webmodules\modules\wlan_sssidconf_t.lp: ../../webmodules/modules/wlan_mlo_common_js.lp
+home\httpd\webmodules\modules\wlan_sssidconf_t.lp: ../../webmodules/modules/wlan_sssidconf_js.lp
+home\httpd\webmodules\modules\wlan_sssidconf_t.lp: ../../webmodules/modules/wlan_sssidconf_t_netsphere_modifier.lp
+home\httpd\webmodules\modules\wlan_sssidconf_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_sssidconf_t.lp
+home\httpd\webmodules\modules\wlan_sssidconf_t_netsphere_modifier.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_sssidconf_t_netsphere_modifier.lp
+home\httpd\webmodules\modules\wlan_sssidconflowright_t.lp: ../../webmodules/modules/wlan_encry_convert_js.lp
+home\httpd\webmodules\modules\wlan_sssidconflowright_t.lp: ../../webmodules/modules/wlan_mlo_common_js.lp
+home\httpd\webmodules\modules\wlan_sssidconflowright_t.lp: ../../webmodules/modules/wlan_sssidconf_js.lp
+home\httpd\webmodules\modules\wlan_sssidconflowright_t.lp: ../../webmodules/modules/wlan_sssidconf_t_netsphere_modifier.lp
+home\httpd\webmodules\modules\wlan_sssidconflowright_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_sssidconflowright_t.lp
+home\httpd\webmodules\modules\wlan_status_js.lp: $.publish("/some/wlanStatus", [WLANStatusHead]);
+home\httpd\webmodules\modules\wlan_status_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_status_js.lp
+home\httpd\webmodules\modules\wlan_status_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_status_lua.lua
+home\httpd\webmodules\modules\wlan_status_t.lp: ../../webmodules/modules/wlan_encry_convert_js.lp
+home\httpd\webmodules\modules\wlan_status_t.lp: ../../webmodules/modules/wlan_status_js.lp
+home\httpd\webmodules\modules\wlan_status_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_status_t.lp
+home\httpd\webmodules\modules\wlan_statuslowright_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_statuslowright_js.lp
+home\httpd\webmodules\modules\wlan_statuslowright_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_statuslowright_lua.lua
+home\httpd\webmodules\modules\wlan_statuslowright_t.lp: ../../webmodules/modules/wlan_encry_convert_js.lp
+home\httpd\webmodules\modules\wlan_statuslowright_t.lp: ../../webmodules/modules/wlan_statuslowright_js.lp
+home\httpd\webmodules\modules\wlan_statuslowright_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_statuslowright_t.lp
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/backport-include/net/genetlink.h
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/chan.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/ibss.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/mlme.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/nl80211.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/ocb.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/of.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/pmsr.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/reg.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/scan.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/sme.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/util.c
+kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/wext-sme.c
+kmodule\compat.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/compat/backport-4.20.c
+kmodule\compat.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/compat/backport-genetlink.c
+kmodule\compat.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/compat/lib-refcount.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/fq_impl.h
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/mac80211.h
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/agg-tx.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/cfg.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/chan.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ethtool.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ht.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ibss.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/iface.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/key.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/main.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/mlme.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ocb.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/offchannel.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/pm.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/rate.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/rx.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/scan.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/sta_info.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/sta_info.h
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/status.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/tdls.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/tx.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/util.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/vht.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/wep.c
+kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/wpa.c
+kmodule\mtlk.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/backport-include/../net/wireless/core.h
+kmodule\mtlk.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/drivers/net/wireless/intel/iwlwav/wireless/driver/mac80211.c
+kmodule\mtlk.ko: CFLAGS=/home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/drivers/net/wireless/intel/iwlwav/support/mtlkfront.sh
+kmodule\mtlkroot.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/drivers/net/wireless/intel/iwlwav/tools/mtlkroot/linux/mtlk_assert.c
+kmodule\mtlkroot.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/drivers/net/wireless/intel/iwlwav/tools/mtlkroot/log_drv.c
+kmodule\wlan_debug_module.ko: dstport - wlan0/wlan5g0/eth0/apcli0/..
+lib\libcfapi.so: source/wlan_bh_api.c
+lib\libnl-genl-3.so.200.20.0: /home/workspace/packages/function/wlan/intel/applications/app/libnl/libnl-3.2.25/lib/.libs
+lib\libnl-idiag-3.so.200.20.0: /home/workspace/packages/function/wlan/intel/applications/app/libnl/libnl-3.2.25/lib/.libs
+lib\libnl-nf-3.so.200.20.0: /home/workspace/packages/function/wlan/intel/applications/app/libnl/libnl-3.2.25/lib/.libs
+lib\libnl-route-3.so.200.20.0: /home/workspace/packages/function/wlan/intel/applications/app/libnl/libnl-3.2.25/lib/.libs
+lib\modules\4.1.25\kernel\home\workspace\csp\component\wlan\cspkernel\wlan_debug_module.ko: dstport - wlan0/wlan5g0/eth0/apcli0/..
+lib\modules\4.1.25\modules.dep.bin: kernel/home/workspace/csp/component/wlan/cspkernel/wlan_debug_module.ko:
+lib\modules\4.1.25\modules.dep: kernel/home/workspace/csp/component/wlan/cspkernel/wlan_debug_module.ko:
+lib\modules\4.1.25\modules.order: kernel//home/workspace/packages/public/cspkernel/../../../csp/component/wlan/cspkernel/wlan_debug_module.ko
+lib\modules\wlan_debug_module.ko: dstport - wlan0/wlan5g0/eth0/apcli0/..

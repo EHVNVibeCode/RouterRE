@@ -1,0 +1,20 @@
+===CMD for f in bad_blocks bbt_blocks subpagesize ecc_strength ecc_step_size numeraseregions offset; do echo -n "$f="; cat /sys/class/mtd/mtd8/$f 2>/dev/null; echo; done===
+for f in bad_blocks bbt_blocks subpagesize ecc_strength ecc_step_size numera
+seregions offset; do echo -n "$f="; cat /sys/class/mtd/mtd8/$f 2>/dev/null; echo
+; done; echo __M''K__
+bad_blocks=0
+
+bbt_blocks=0
+
+subpagesize=2048
+
+ecc_strength=1
+
+ecc_step_size=512
+
+numeraseregions=0
+
+offset=10878976
+
+__MK__
+/ # 

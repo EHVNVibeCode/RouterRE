@@ -1,0 +1,112 @@
+== pre-reboot: clear boot.log, send reboot ==
+== wait for telnet (up to 360s) ==
+port 23 open after 36s
+
+=== cat /proc/uptime ===
+cat /proc/uptime; echo __M''K__
+41.45 61.26
+
+
+=== cat /proc/cmdline ===
+cat /proc/cmdline; echo __M''K__
+console=ttyAMA0,115200n8 root=/dev/mtdblock8 ro rootfstype=jffs2 mem=256M; U-Boot V1.0.0 20240402171333 0x700000 0x0 0xaf 0xa3
+
+
+=== cat /proc/zte/verinfo/versionstates ===
+cat /proc/zte/verinfo/versionstates; echo __M''K__
+=========================Version Information=========================
+curverBootStartPhyAddr: 0x00700000
+currentverphyaddr: 0x00700000
+curverheaderaddr: 0x01aa0000
+curverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000001
+curverIsBad: 0x00000000
+curverheader_lowstart: 0x00700000
+curverheader_lowendstart: 0x02500000
+curverheader_highstart: 0x02500000
+curverheader_highendStart: 0x04300000
+curversignsize: 0x00000000
+curFirmwareForm: 0x00000001
+curFirmwareType: 0x00000000
+curUpgradeKey1: 0x00000239
+curUpgradeKey2: 0x0000002d
+backverphyaddr: 0x02500000
+backverheaderaddr: 0x038a0000
+backverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000000
+backverIsBad: 0x00000000
+maxversionum: 0x00000003
+=====================================================================
+
+
+=== cat /etc/inittab ===
+cat /etc/inittab; echo __M''K__
+::sysinit:/etc/rc
+::respawn:/sbin/getty ttyAMA0 115200
+::ctrlaltdel:/bin/umount -a -r
+
+::once:/bin/sh /usercfg/boot.sh
+
+
+=== ls -l /usercfg/boot.log; echo ---BLOG---; cat /usercfg/boot.log ===
+ls -l /usercfg/boot.log; echo ---BLOG---; cat /usercfg/boot.log; echo __M''K
+__
+-rw-r--r--    1 root     root           814 Jan  1 00:00 /usercfg/boot.log
+---BLOG---
+=== boot hook Thu Jan  1 00:00:11 UTC 1970 ===
+uptime: 11.65 13.18
+id: uid=0(root) gid=0(root)
+--- mount ---
+/dev/root on / type jffs2 (ro,relatime)
+proc on /proc type proc (rw,relatime)
+tmpfs on /var type tmpfs (rw,relatime,size=35840k)
+tmpfs on /tmp type tmpfs (rw,relatime,size=20480k)
+tmpfs on /tracelog type tmpfs (rw,relatime,size=2048k)
+sysfs on /sys type sysfs (rw,relatime)
+debugfs on /sys/kernel/debug type debugfs (rw,relatime)
+tmpfs on /mnt type tmpfs (rw,relatime,size=16k)
+/dev/mtdblock3 on /wlan type jffs2 (rw,relatime)
+/dev/mtdblock4 on /usercfg type jffs2 (rw,relatime)
+/dev/mtdblock5 on /defcfg type jffs2 (rw,relatime)
+/dev/mtdblock9 on /CuInform/bin type jffs2 (rw,relatime)
+/dev/mtdblock10 on /CuInform/conf type jffs2 (rw,relatime)
+tmpfs on /CuInform/tmp type tmpfs (rw,relatime,size=5120k)
+
+
+=== echo ---USRCFG---; ls -l /usercfg ===
+echo ---USRCFG---; ls -l /usercfg; echo __M''K__
+---USRCFG---
+-rw-r--r--    1 root     root             0 Jan  1 00:00 SecLog
+-rw-r--r--    1 root     root           814 Jan  1 00:00 boot.log
+-rw-r--r--    1 root     root           915 Jan  1  1970 boot.sh
+-rw-r--r--    1 root     root         15960 Jan  1 00:06 db_backup_cfg.xml
+-rw-r--r--    1 root     root         15960 Jan  1 00:06 db_user_cfg.xml
+-rw-r--r--    1 root     root           248 Jan  1 00:00 diagnose_info.bin
+-rwxr-xr-x    1 root     root             0 Jan  1 00:00 env_parm.bin
+-rw-r--r--    1 root     root            28 Jan  1 00:00 ftest_result
+-rw-r--r--    1 root     root             0 Jan  1 00:00 log
+-rw-r--r--    1 root     root            10 Jan  1 00:00 logconf
+
+
+=== cat /proc/mtd ===
+cat /proc/mtd; echo __M''K__
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "Whole flash"
+mtd1: 00100000 00020000 "Bootloader"
+mtd2: 00100000 00020000 "tag"
+mtd3: 00100000 00020000 "wifi"
+mtd4: 00200000 00020000 "usercfg"
+mtd5: 00200000 00020000 "defcfg"
+mtd6: 00360000 00020000 "kernel1"
+mtd7: 00360000 00020000 "kernel2"
+mtd8: 01040000 00020000 "rootfs"
+mtd9: 00500000 00020000 "cuInformbin"
+mtd10: 00100000 00020000 "cuInformconf"
+mtd11: 00200000 00020000 "other"
+
+
+=== mount | grep -E 'root|usercfg|mtd8' ===
+mount | grep -E 'root|usercfg|mtd8'; echo __M''K__
+/dev/root on / type jffs2 (ro,relatime)
+/dev/mtdblock4 on /usercfg type jffs2 (rw,relatime)
+

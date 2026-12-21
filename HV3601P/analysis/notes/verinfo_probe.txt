@@ -1,0 +1,142 @@
+=== ls -la /proc/zte 2>&1 ===
+ls -la /proc/zte 2>&1; echo __M''K__
+dr-xr-xr-x    5 root     root             0 Jan  1 00:09 .
+dr-xr-xr-x   82 root     root             0 Jan  1 00:00 ..
+dr-xr-xr-x    2 root     root             0 Jan  1 00:09 ledkey_m
+dr-xr-xr-x    4 root     root             0 Jan  1 00:09 sys
+dr-xr-xr-x    2 root     root             0 Jan  1 00:09 verinfo
+
+=== ls -la /proc/zte/verinfo 2>&1 ===
+ls -la /proc/zte/verinfo 2>&1; echo __M''K__
+dr-xr-xr-x    2 root     root             0 Jan  1 00:10 .
+dr-xr-xr-x    5 root     root             0 Jan  1 00:10 ..
+-r--r--rwx    1 root     root             0 Jan  1 00:10 bootVersion
+-r--r--rwx    1 root     root             0 Jan  1 00:10 cspversion
+-r--r--rwx    1 root     root             0 Jan  1 00:10 cspversionheader
+-r--r--rwx    1 root     root             0 Jan  1 00:10 fwdescription
+-r--r--rwx    1 root     root             0 Jan  1 00:10 hardVersion
+-r--r--rwx    1 root     root             0 Jan  1 00:10 loadtype
+-r--r--rwx    1 root     root             0 Jan  1 00:10 otherbootVersion
+-r--r--rwx    1 root     root             0 Jan  1 00:10 othersoftVersion
+-r--r--rwx    1 root     root             0 Jan  1 00:10 softReversion
+-r--r--rwx    1 root     root             0 Jan  1 00:10 softVersion
+-r--r--rwx    1 root     root             0 Jan  1 00:10 verdate
+-r--r--rwx    1 root     root             0 Jan  1 00:10 versionopenorclose
+-r--r--rwx    1 root     root             0 Jan  1 00:10 versionstates
+
+=== for f in /proc/zte/verinfo/*; do echo "=== $f ==="; cat $f; echo; done 2>&1 ===
+for f in /proc/zte/verinfo/*; do echo "=== $f ==="; cat $f; echo; done 2>&1;
+ echo __M''K__
+=== /proc/zte/verinfo/bootVersion ===
+V1.0.0
+
+=== /proc/zte/verinfo/cspversion ===
+CSP_BUILD_TIME : Tue Aug 20 16:14:11 CST 2024
+CSP_VERSION    : V4.0.00
+
+=== /proc/zte/verinfo/cspversionheader ===
+0100000003000000010000000000000001000000000070000000aa010000000000007000000070000000a6000000000000000000390200002d00000056392e322e3050345f564e31000000000000000000000000000000000100000000003a01f0d8340034030000ef34115900000401140336005d943f5b000070000000e0010000000000000001000050020000e00100000000000000015a58484e20485633363031502056392e32000000000000000000000000000000000000000000000000000000000000000100000001000000b18784713230323430383230313634303239000000000000ffffffffffffffff000000080000010000000000000000000000000000000000000000000000000000000000000000000000000000000000333333336666666699999999cccccccc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000700000005002000050020000300400007000030000000100000044fffa36000000000000500200008a03010000000000500200005002000086020000000000000000390200002d00000056392e322e3050345f564e31000000000000000000000000000000000100000000003a01f0d8340034030000ef34115900000401140336005d943f5b000070000000e0010000000000000001000050020000e00100000000000000015a58484e20485633363031502056392e32000000000000000000000000000000000000000000000000000000000000000100000001000000b18784713230323430383230313634303239000000000000ffffffffffffffff000000080000010000000000000000000000000000000000000000000000000000000000000000000000000000000000333333336666666699999999cccccccc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000700000005002000050020000300400005002030000000100000012d45157
+
+=== /proc/zte/verinfo/fwdescription ===
+FwDescription: ZXHN HV3601P V9.2
+
+=== /proc/zte/verinfo/hardVersion ===
+V9.2.1
+
+=== /proc/zte/verinfo/loadtype ===
+3
+
+=== /proc/zte/verinfo/otherbootVersion ===
+N/A
+
+=== /proc/zte/verinfo/othersoftVersion ===
+V9.2.0P4_VN1
+
+=== /proc/zte/verinfo/softReversion ===
+
+
+=== /proc/zte/verinfo/softVersion ===
+V9.2.0P4_VN1
+
+=== /proc/zte/verinfo/verdate ===
+20240820164029
+
+=== /proc/zte/verinfo/versionopenorclose ===
+close
+
+=== /proc/zte/verinfo/versionstates ===
+=========================Version Information=========================
+curverBootStartPhyAddr: 0x02500000
+currentverphyaddr: 0x02500000
+curverheaderaddr: 0x038a0000
+curverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000001
+curverIsBad: 0x00000000
+curverheader_lowstart: 0x00700000
+curverheader_lowendstart: 0x02500000
+curverheader_highstart: 0x02500000
+curverheader_highendStart: 0x04300000
+curversignsize: 0x00000000
+curFirmwareForm: 0x00000001
+curFirmwareType: 0x00000000
+curUpgradeKey1: 0x00000239
+curUpgradeKey2: 0x0000002d
+backverphyaddr: 0x00700000
+backverheaderaddr: 0x01aa0000
+backverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000000
+backverIsBad: 0x00000001
+maxversionum: 0x00000003
+=====================================================================
+
+
+=== find /proc -maxdepth 2 -name '*ver*' 2>/dev/null ===
+find /proc -maxdepth 2 -name '*ver*' 2>/dev/null; echo __M''K__
+/proc/tty/driver
+/proc/tty/drivers
+/proc/zte/verinfo
+/proc/driver
+/proc/version
+
+=== cat /proc/cmdline; echo; cat /proc/version ===
+cat /proc/cmdline; echo; cat /proc/version; echo __M''K__
+console=ttyAMA0,115200n8 root=/dev/mtdblock8 ro rootfstype=jffs2 mem=256M; U-Boot V1.0.0 20240402171333 0x2500000 0x1 0xaf 0x00
+
+Linux version 4.1.25 (root@75e1af70952f) (gcc version 4.9.3 (Buildroot 2015.08.1-svn1486) ) #2 SMP Tue Aug 20 16:21:49 CST 2024
+
+=== ls -l /bin/fw_flashing /bin/boot_flashing /bin/syn_version 2>&1 ===
+ls -l /bin/fw_flashing /bin/boot_flashing /bin/syn_version 2>&1; echo __M''K
+__
+-rwxr-xr-x    1 root     root         12384 Aug 20  2024 /bin/boot_flashing
+-rwxr-xr-x    1 root     root         60231 Aug 20  2024 /bin/fw_flashing
+-rwxr-xr-x    1 root     root         15720 Aug 20  2024 /bin/syn_version
+
+=== fw_flashing 2>&1; echo FWRET=$? ===
+fw_flashing 2>&1; echo FWRET=$?; echo __M''K__
+FWRET=255
+
+=== syn_version 2>&1; echo SYNRET=$? ===
+syn_version 2>&1; echo SYNRET=$?; echo __M''K__
+ flash block size is 0x20000)
+Start preparing for sync version...............
+g_zte_current_version_number = 2
+g_zte_current_version_base_address = 0x2500000
+g_zte_current_version_physical_address = 0x2500000
+g_zte_current_version_head_address = 0x38a0000
+g_zte_current_version_low_address = 0x700000
+g_zte_current_version_high_address = 0x2500000
+g_zte_current_version_serial_num = 3
+g_zte_current_version_isbad = 0
+g_zte_other_version_base_address = 0x700000
+g_zte_other_version_head_address = 0x1aa0000
+g_zte_other_version_serial_num = 3
+g_zte_other_version_isbad = 1
+Image1 <- Image2 ...............
+Start erasing Image1 head...
+syn_version erase  low area :0x700000,len = 0x1e00000
+Start copy jffs ,kernel ...
+src:2500000 dst:700000 header:38a0000
+Start copy version head...
+==========syn_version over!==========
+SYNRET=0
+

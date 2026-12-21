@@ -1,0 +1,574 @@
+[defcfg] userconfig.link: /defcfg
+[rc_local] bin\autowanc: WancAutoStart
+[rc_local] bin\autowanc: WancAutoStart
+[shell_exec] bin\busybox: -/bin/sh
+[shell_exec] bin\busybox: -/bin/sh
+[shell_exec] bin\busybox: SHELL=/bin/sh
+[telnetd] bin\cliagent: PROCESSTELNETD.telnetd.telnetd
+[rc_local] bin\cliagent: Startup_CLI_Telnet
+[rc_local] bin\cliagent: Startup_CLI_Serial
+[defcfg] bin\cmd: /defcfg/scp_ca.crt
+[defcfg] bin\cmd: /defcfg/scp_cloudserver.crt
+[defcfg] bin\cmd: /defcfg/scp_cloudserver.key
+[telnetd] bin\cspd: adslctl,atmarp,atmarpd,atmctl,boot_flashing,br2684ctl,chat,/bin/cliagent,/var/cpeserver,cspd,dbd,ddns3,/bin/dhcpc,dhcps,dipc,dnsmasq,dsldiag,dtdns,ebtables,ethtool,getoid,HangMgr,webd,tr069,httpd,igmp_proxy,inadyn,ip,iptables,ledkeytest,lld2d,msntp,nas,nas_protect,nas4not,nmbd,No-IP,norm_startbsp,ntfs-3g,nvram,p910nd,paed,pppd,pppoe-server,read-truepda,respawnd,routed,rpaed,rssid,sendoamlb,setoid,slctool,smbd,startbsp,startwps,sweth_ctl,tc,telnetd,testftp,tftpd,traceroute,upnpigdd,usbtest,verupload,voip,vsftpd,wbctl,wds_con,wgets,wl,wlctl,wps_btn,wps_led,wpin,wput,wsccmd,upnpd,dropbear,portmap,openl2tpd,logctrl,logcat
+[usercfg] bin\cspd: /usercfg/log
+[usercfg] bin\cspd: /usercfg/SecLog
+[wlan] bin\cspd: wpa_supplicant_2.4g -Dnl80211 -i%s -c%s -x  -H /var/run/hostapd/wlan20 -F &
+[wlan] bin\cspd: wpa_supplicant_5g -Dnl80211 -i%s -c%s -X  -H /var/run/hostapd/wlan28 -F &
+[usercfg] bin\cspd: /usercfg/calmode
+[wlan] bin\cspd: /wlan/psd_debug.bin
+[config_files] bin\cspd: hostapd_2.4g -m /config_files/hostapd-phy0-calibration.conf &
+[config_files] bin\cspd: hostapd_5g -M /config_files/hostapd-phy1-calibration.conf &
+[wlan] bin\cspd: /wlan/cal_wlan0.bin
+[config_files] bin\cspd: cp -f /config_files/hostapd.conf %s
+[wlan] bin\cspd: rm -f /var/wlan%d.accept
+[wlan] bin\cspd: rm -f /var/wlan%d.deny
+[wlan] bin\cspd: /var/run/hostapd/wlan20
+[wlan] bin\cspd: /var/run/hostapd/wlan28
+[wlan] bin\cspd: wpa_supplicant_5g -Dnl80211 -i%s -c%s -X -H /var/run/hostapd/wlan28 -F &
+[wlan] bin\cspd: /var/run/hostapd/wlan
+[usercfg] bin\cspd: /usercfg/bitfile2
+[usercfg] bin\cspd: /usercfg/bitfile5
+[wlan] bin\cspd: /var/run/hostapd/wlan%d
+[wlan] bin\cspd: dwpal_cli %s RadioPhyRxStats > /var/tmp/wlan_noise
+[wlan] bin\cspd: dwpal_cli %s PeerList > /var/tmp/wlan_peerlist.txt
+[wlan] bin\cspd: dwpal_cli %s PeerRatesInfo %s > /var/tmp/wlan_rate.txt
+[usercfg] bin\cspd: /usercfg/logconf
+[telnetd] bin\cspd: telnetd start or close fail!
+[usercfg] bin\cspd: /usercfg/log
+[rc_local] bin\cspd: StartUpLoadDiagnostics
+[defcfg] bin\cspd: /defcfg/chain1/ca1.cert
+[defcfg] bin\cspd: /defcfg/chain1/ca2.cert
+[defcfg] bin\cspd: /defcfg/chain2/ca1.cert
+[defcfg] bin\cspd: /defcfg/chain2/ca2.cert
+[defcfg] bin\cspd: /defcfg/chain3/ca1.cert
+[defcfg] bin\cspd: /defcfg/client.crt
+[defcfg] bin\cspd: /defcfg/remote_upgrade_ca.crt
+[defcfg] bin\cspd: /defcfg/ca-cert.crt
+[usercfg] bin\cspd: /usercfg/bootversion_file
+[defcfg] bin\cspd: /defcfg/scp_ca.crt
+[defcfg] bin\cspd: /defcfg/scp_cloudserver.crt
+[defcfg] bin\cspd: /defcfg/scp_cloudserver.key
+[defcfg] bin\cspd: /defcfg/tr232_ca.crt
+[defcfg] bin\cspd: /defcfg/tr232_cloudserver.crt
+[defcfg] bin\cspd: /defcfg/tr232_cloudserver.key
+[rc_local] bin\cspd: EV_WLAN_FIRST_STARTUP_DONE
+[rc_local] bin\cspd: wlan_ap_first_startup_timer_handler
+[rc_local] bin\cspd: ap startup is done, send event and stop check, now time is %d
+[rc_local] bin\cspd: ap startup is undone, check continue, now time is %d.
+[wlan] bin\cspd: /proc/net/netinfo/wlan_sta_connect
+[wlan] bin\cspd: /proc/net/netinfo/wlan_sta_disconnect
+[wlan] bin\cspd: echo %d > /proc/wlan_cfg/map/btm_kick
+[wlan] bin\cspd: echo %02x:%02x:%02x:%02x:%02x:%02x %d %u > /proc/wlan_cfg/map/drop_limit
+[defcfg] bin\cspd: /defcfg/db_default_auto_cfg.xml
+[usercfg] bin\cspd: /usercfg/db_user_cfg.xml
+[usercfg] bin\cspd: /usercfg/db_backup_cfg.xml
+[telnetd] bin\cspd: telnetd
+[telnetd] bin\cspd: telnetd
+[usercfg] bin\cspd: /usercfg/log
+[rc_local] bin\cspd: wlan_ap_first_startup_timer_handler
+[rc_local] bin\cspd: iApFirstStartUpTimerID.22572
+[rc_local] bin\cspd: g_iApFirstStartupEventRecv
+[rc_local] bin\cspd: wlan_handle_ap_first_startup_event
+[usercfg] bin\ftest: /usercfg/ftest_result
+[shell_exec] bin\fw_flashing: /bin/sh
+[usercfg] bin\fw_flashing: /usercfg/env_parm.bin
+[defcfg] bin\httpd: /defcfg/tr232_ca.crt
+[defcfg] bin\httpd: /defcfg/tr232_cloudserver.crt
+[defcfg] bin\httpd: /defcfg/tr232_cloudserver.key
+[wlan] bin\httpd: ../wlan/webd_adaptor_sta_wlan_listap.c
+[wlan] bin\httpd: ../wlan/webd_adaptor_wlan_ifname2band.c
+[wlan] bin\httpd: ../wlan/webd_cmapi_wlan.c
+[rc_local] bin\httpd: web core startup over.
+[defcfg] bin\httpd: /defcfg/ca-cert.crt
+[defcfg] bin\httpd: /defcfg/client.crt
+[rc_local] bin\httpd: _TR069EvtValChgStartup
+[rc_local] bin\httpd: _TR069EvtValChgStartup start!
+[rc_local] bin\httpd: _TR069EvtValChgStartup start
+[defcfg] bin\httpd: /defcfg/remote_upgrade_ca.crt
+[rc_local] bin\httpd: _TR069EvtValChgStartup
+[rc_local] bin\inadyn: Startup delay: %d sec ...
+[rc_local] bin\inadyn: CHECK_NOW command received, leaving startup delay.
+[rc_local] bin\inadyn:  -t, --startup-delay=SEC        Initial startup delay, default none
+[rc_local] bin\inadyn: startup-delay
+[shell_exec] bin\inadyn: /bin/sh
+[rc_local] bin\inadyn: first_startup.21615
+[rc_local] bin\inadyn: startup_delay
+[telnetd] bin\logcat: telnetd start or close fail!
+[telnetd] bin\logctrl: telnetd start or close fail!
+[defcfg] bin\mqtt: /defcfg/scp_ca.crt
+[defcfg] bin\mqtt: /defcfg/scp_cloudserver.crt
+[defcfg] bin\mqtt: /defcfg/scp_cloudserver.key
+[rc_local] bin\multiapd: AP startup timeout, Ifname:%s,OptObj:%x,startup_tmid:%d
+[rc_local] bin\multiapd: Init state: startup timeout, first send AP-autoconfiguration search message
+[rc_local] bin\multiapd: StartupTmId: %d
+[rc_local] bin\multiapd: acdAutoStart
+[shell_exec] bin\pc: %s[%d] will execl /bin/sh...
+[shell_exec] bin\pc: /bin/sh
+[defcfg] bin\phtest: /defcfg/cpu_freq
+[telnetd] bin\sendcmd: PROCESSTELNETD
+[telnetd] bin\telnetd: gTelnetdCfg
+[telnetd] bin\telnetd: RunTelnetd
+[telnetd] bin\telnetd: RunTelnetdv4
+[telnetd] bin\telnetd: RunTelnetdv6
+[telnetd] bin\telnetd: StopTelnetd
+[telnetd] bin\telnetd: TelnetdActionWithCfg
+[telnetd] bin\telnetd: CmSetTelnetdCfg
+[telnetd] bin\telnetd: PROCESSTELNETD.telnetd.telnetd
+[telnetd] bin\telnetd: telnetd had been running,needt run it
+[telnetd] bin\telnetd: telnetd start or close fail!start telnetd failed because cannt create socket
+[telnetd] bin\telnetd: run telnetd ipv4 success
+[telnetd] bin\telnetd: telnetd start or close fail!ipv6 start telnetd failed because cannt create socket
+[telnetd] bin\telnetd: run telnetd ipv6 success
+[telnetd] bin\telnetd: run telnetd failure !
+[telnetd] bin\telnetd: telnetd start or close fail!stop telnetd failed because cannt close socket
+[telnetd] bin\telnetd: stop telnetd!
+[telnetd] bin\telnetd: telnetd start or close fail!Stop telnetd Failed
+[telnetd] bin\telnetd: telnetd start or close fail!Run telnetd Failed
+[telnetd] bin\telnetd: telnetd do action with cfg failed
+[shell_exec] bin\telnetd: /bin/sh
+[telnetd] bin\telnetd: PROCESSTELNETD
+[telnetd] bin\telnetd: RunTelnetd.isra.8
+[telnetd] bin\telnetd: StopTelnetd.isra.4
+[telnetd] bin\telnetd: TelnetdActionWithCfg
+[telnetd] bin\telnetd: CmSetTelnetdCfg
+[telnetd] bin\telnetd: gTelnetdCfg
+[rc_local] bin\upnpd: UPnPIGDGetStartUpTime
+[rc_local] bin\vsftpd:      At session startup, client count was 
+[wlan] bin\wlandiagcli: /wlan/cal_wlan0.bin
+[usercfg] bin\wlandiagcli: /usercfg/calmode
+[wlan] bin\wlandiagcli: /proc/wlan_debug
+[wlan] bin\wlandiagcli: /lib/modules/wlan_debug_module.ko
+[wlan] bin\wlandiagcli: echo 4 > /proc/wlan_debug/pktcnt/dbgflag
+[wlan] bin\wlandiagcli: echo 1 > /proc/wlan_debug/pktcnt/dbgredirect
+[shell_exec] config_files\calibration: #!/bin/sh
+[config_files] config_files\calibration: /sbin/hostapd_2.4g -m /config_files/hostapd-phy0-calibration.conf &
+[config_files] config_files\calibration: /sbin/hostapd_5g -M /config_files/hostapd-phy1-calibration.conf &
+[shell_exec] config_files\rate_fst.sh: #!/bin/sh
+[wlan] config_files\rate_fst.sh:     ls -d wlan* | grep -v wlan20| grep -v wlan28 > /tmp/wlan_interface.txt
+[wlan] config_files\rate_fst.sh:     done < /tmp/wlan_interface.txt
+[hotplug] etc\autokernelconf: @ CONFIG_HOTPLUG_CPU is not set
+[hotplug] etc\autokernelconf: CONFIG_UEVENT_HELPER_PATH="/sbin/hotplug"
+[wlan] etc\init.debug:  test -e /etc/wlan/rtecdc.trx && mount -t usbfs none /proc/bus/usb && /bin/bcmdl /etc/wlan/rtecdc.trx && sleep 2 && insmod /lib/modules/$KERNELVER/extra/wl-usb.ko
+[telnetd] etc\init.debug: telnetd #
+[telnetd] etc\init.debug: #telnetd&
+[wlan] etc\init.norm: mount -t jffs2 /dev/mtdblock3 /wlan/
+[usercfg] etc\init.norm: mount -t jffs2 /dev/mtdblock4 /usercfg/
+[defcfg] etc\init.norm: mount -t jffs2 /dev/mtdblock5 /defcfg/
+[cuinform] etc\init.norm: mount -t jffs2 /dev/mtdblock9 /CuInform/bin
+[cuinform] etc\init.norm: mount -t jffs2 /dev/mtdblock10 /CuInform/conf
+[cuinform] etc\init.norm: mount -t tmpfs -o size=5120k tmpfs /CuInform/tmp
+[telnetd] etc\init.norm: telnetd   #
+[telnetd] etc\init.norm: #telnetd&
+[defcfg] etc\init.norm: if [ ! -e /defcfg/current_region ] 
+[defcfg] etc\init.norm:   regionfile=/defcfg/current_region
+[defcfg] etc\init.norm:     echo $newRegion > /defcfg/current_region
+[shell_exec] etc\origin_rc_pax: #! /bin/sh
+[shell_exec] etc\passwd: root:x:0:0:root:/root:/bin/sh
+[shell_exec] etc\rc: #! /bin/sh
+[shell_exec] etc\rdpa_dm_init.sh: #!/bin/sh
+[rc_local] etc\zxipcmd.dat: %Error copying (File name in device of Nvram: must be 'startup-config')
+[wlan] home\httpd\public\css\topo.css: background:url(./img/wlan.png) no-repeat center;
+[wlan] home\httpd\webmodules\modules\home_js.lp: $.publish("/some/wlanSSidCtrl", [xml]);
+[wlan] home\httpd\webmodules\modules\Internet_Wlan_InputAP_t.lp: ../../public/css/wlan_extender_style.css
+[wlan] home\httpd\webmodules\modules\Internet_Wlan_Profile_t.lp: ../../public/css/wlan_extender_style.css
+[wlan] home\httpd\webmodules\modules\Internet_Wlan_ScanAP_t.lp: ../../public/css/wlan_extender_style.css
+[wlan] home\httpd\webmodules\modules\topo_common_js.lp: var topoImgs = ['./img/master.png', './img/router_big.png', './img/more_online.png', './img/wlan.png',
+[wlan] home\httpd\webmodules\modules\wlan_acllist_status_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_acllist_status_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_acllist_status_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_acllist_status_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_acllist_status_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_acllist_status_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_acllist_status_t.lp: ../../webmodules/modules/wlan_acllist_status_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_bandloadbalancingr_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandloadbalancingr_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_bandloadbalancingr_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandloadbalancingr_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_bandloadbalancingr_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandloadbalancingr_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_bandloadbalancingr_t.lp: ../../webmodules/modules/wlan_bandloadbalancingr_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_bandsteer_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandsteer_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_bandsteer_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandsteer_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_bandsteer_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_bandsteer_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_bandsteer_t.lp: ../../webmodules/modules/wlan_bandsteer_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basicadconf_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanStandard", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanChannelOption", [tempObj]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish('/some/wlanBandWidth', [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanTxPower", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanChannel", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanCancelBasicConf", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanmodifyConf", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_js.lp: $.publish("/some/wlanDFS", [Head]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basicadconf_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basicadconf_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_t.lp: ../../webmodules/modules/wlan_basicadconf_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basicadconf_user_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanStandard", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanChannelOption", [tempObj]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish('/some/wlanuserBandWidth', [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanTxPower", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanChannel", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanCancelBasicConf", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanmodifyConf", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_js.lp: $.publish("/some/wlanDFS", [Head]);
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basicadconf_user_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_basicadconf_user_t.lp: ../../webmodules/modules/wlan_basicadconf_user_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_basiconoff_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basiconoff_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_basiconoff_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basiconoff_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_basiconoff_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_basiconoff_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_basiconoff_t.lp: ../../webmodules/modules/wlan_basiconoff_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_common_func.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_common_func.lua
+[wlan] home\httpd\webmodules\modules\wlan_encry_convert_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_encry_convert_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_homepage_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_homepage_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_macfilteraclpolicy_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_macfilteraclpolicy_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_macfilteraclpolicy_js.lp: $.publish("/some/wlanMACFilterACLPolicy", [Head]);
+[wlan] home\httpd\webmodules\modules\wlan_macfilteraclpolicy_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_macfilteraclpolicy_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_macfilteraclpolicy_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_macfilteraclpolicy_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_macfilteraclpolicy_t.lp: ../../webmodules/modules/wlan_macfilteraclpolicy_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_macfilterrule_m.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_macfilterrule_m.lua
+[wlan] home\httpd\webmodules\modules\wlan_mesh_bandsteer_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_bandsteer_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_mesh_bandsteer_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_bandsteer_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_mesh_bandsteer_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_bandsteer_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_mesh_bandsteer_t.lp: ../../webmodules/modules/wlan_mesh_bandsteer_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_mesh_wifi_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_wifi_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_mesh_wifi_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_wifi_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_mesh_wifi_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_mesh_wifi_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_mesh_wifi_t.lp: ../../webmodules/modules/wlan_mesh_wifi_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconflowright_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_sssidconflowright_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconflowright_t.lp: ../../webmodules/modules/wlan_encry_convert_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconflowright_t.lp: ../../webmodules/modules/wlan_sssidconf_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconflowright_t.lp: ../../webmodules/modules/wlan_sssidconf_t_netsphere_modifier.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconflowright_t.lp: ../../webmodules/modules/wlan_mlo_common_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_sssidconf_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_js.lp: $.publish("/some/wlanssid", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_js.lp: $.publish("/some/wlancancel", [template]);
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_js.lp: $.publish("/some/wlanSSidRightCtrl", [WLANSSIDHead, xml]);
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_sssidconf_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_sssidconf_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_t.lp: ../../webmodules/modules/wlan_encry_convert_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_t.lp: ../../webmodules/modules/wlan_sssidconf_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_t.lp: ../../webmodules/modules/wlan_sssidconf_t_netsphere_modifier.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_t.lp: ../../webmodules/modules/wlan_mlo_common_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_sssidconf_t_netsphere_modifier.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_sssidconf_t_netsphere_modifier.lp
+[wlan] home\httpd\webmodules\modules\wlan_statuslowright_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_statuslowright_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_statuslowright_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_statuslowright_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_statuslowright_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_statuslowright_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_statuslowright_t.lp: ../../webmodules/modules/wlan_encry_convert_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_statuslowright_t.lp: ../../webmodules/modules/wlan_statuslowright_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_status_js.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_status_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_status_js.lp: $.publish("/some/wlanStatus", [WLANStatusHead]);
+[wlan] home\httpd\webmodules\modules\wlan_status_lua.lua: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_status_lua.lua
+[wlan] home\httpd\webmodules\modules\wlan_status_t.lp: @/home/workspace/chip_zx279128s/product/HV3601PV92_VN1/scripts/../basefilesystem/web/html//webmodules/modules/wlan_status_t.lp
+[wlan] home\httpd\webmodules\modules\wlan_status_t.lp: ../../webmodules/modules/wlan_encry_convert_js.lp
+[wlan] home\httpd\webmodules\modules\wlan_status_t.lp: ../../webmodules/modules/wlan_status_js.lp
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/util.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/reg.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/scan.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/nl80211.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/backport-include/net/genetlink.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/mlme.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/ibss.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/sme.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/chan.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/ocb.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/pmsr.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/core.h
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/of.c
+[wlan] kmodule\cfg80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/wireless/wext-sme.c
+[wlan] kmodule\compat.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/compat/backport-4.20.c
+[wlan] kmodule\compat.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/compat/backport-genetlink.c
+[wlan] kmodule\compat.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/compat/lib-refcount.c
+[wlan] kmodule\compat.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/compat/backport-4.20.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/main.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/status.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/sta_info.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/wep.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/wpa.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/scan.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/offchannel.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ht.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/agg-tx.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/vht.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ibss.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/sta_info.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/iface.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/sta_info.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/rate.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/cfg.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ethtool.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/rx.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/tx.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/fq_impl.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/mac80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/key.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/util.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/chan.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/mlme.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/sta_info.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ieee80211_i.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/tdls.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/driver-ops.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/ocb.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/pm.c
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/include/net/cfg80211.h
+[wlan] kmodule\mac80211.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/net/mac80211/util.c
+[rc_local] kmodule\mtlk.ko: STARTCTRL: sta_entry startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: sta_db startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: host_entry startup started...
+[wlan] kmodule\mtlk.ko: CFLAGS=/home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/drivers/net/wireless/intel/iwlwav/support/mtlkfront.sh
+[rc_local] kmodule\mtlk.ko: STARTCTRL: vap_handler startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: hw_mmb_card_fin startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: hw_mmb_card startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: hw_mmb_eeprom startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: txmm startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: df_user startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: core startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: core_slow_ctx startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: dut_core startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: serializer startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: szr_osdep startup started...
+[rc_local] kmodule\mtlk.ko: STARTCTRL: df startup started...
+[wlan] kmodule\mtlk.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/drivers/net/wireless/intel/iwlwav/wireless/driver/mac80211.c
+[rc_local] kmodule\mtlk.ko: STARTCTRL: wave_radio startup started...
+[wlan] kmodule\mtlk.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/backport-include/../net/wireless/core.h
+[wlan] kmodule\mtlk.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/backport-include/../net/wireless/core.h
+[rc_local] kmodule\mtlk.ko: mtlk_startup_clear_step_counter
+[wlan] kmodule\mtlkroot.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/drivers/net/wireless/intel/iwlwav/tools/mtlkroot/log_drv.c
+[wlan] kmodule\mtlkroot.ko: /home/workspace/packages/function/wlan/intel/driver/iwlwav-dev-uci/drivers/net/wireless/intel/iwlwav/tools/mtlkroot/linux/mtlk_assert.c
+[rc_local] kmodule\mtlkroot.ko: mtlk_startup_clear_step_counter
+[wlan] kmodule\wlan_debug_module.ko: dstport - wlan0/wlan5g0/eth0/apcli0/..
+[usercfg] lib\libcfapi.so: /usercfg/diagnose_info.bin
+[telnetd] lib\libcfapi.so: PROCESSTELNETD.telnetd.telnetd
+[wlan] lib\libcfapi.so: source/wlan_bh_api.c
+[telnetd] lib\libcmapi.so: PROCESSTELNETD.telnetd.telnetd
+[shell_exec] lib\libcommfun.so: /bin/sh
+[rc_local] lib\libcrypto.so.1.0.0: WSAStartup
+[rc_local] lib\libcrypto.so.1.0.0: WSASTARTUP
+[rc_local] lib\libdb.so: begin to sendmsg EV_USB_STORAGE_DIR_ENABLE_STARTUP
+[usercfg] lib\libenv.so: /usercfg/env_parm.bin
+[wlan] lib\libnl-genl-3.so.200.20.0: /home/workspace/packages/function/wlan/intel/applications/app/libnl/libnl-3.2.25/lib/.libs
+[wlan] lib\libnl-idiag-3.so.200.20.0: /home/workspace/packages/function/wlan/intel/applications/app/libnl/libnl-3.2.25/lib/.libs
+[wlan] lib\libnl-nf-3.so.200.20.0: /home/workspace/packages/function/wlan/intel/applications/app/libnl/libnl-3.2.25/lib/.libs
+[wlan] lib\libnl-route-3.so.200.20.0: /home/workspace/packages/function/wlan/intel/applications/app/libnl/libnl-3.2.25/lib/.libs
+[rc_local] lib\liboss.so: oss_SendStartupMsg
+[rc_local] lib\liboss.so: oss_SendStartupMsg
+[rc_local] lib\liboss.so: StartupMsg
+[usercfg] lib\liboss.so: /usercfg/dump.log
+[rc_local] lib\liboss.so: _startupEventAssign
+[rc_local] lib\liboss.so: thread(%s,%d) exit, StartupEventAssign error
+[rc_local] lib\liboss.so: _startupCB
+[rc_local] lib\liboss.so: oss_SendStartupMsg
+[shell_exec] lib\libpthread-0.9.33.2.so: /bin/sh
+[shell_exec] lib\libuClibc-0.9.33.2.so: /bin/sh
+[wlan] lib\modules\wlan_debug_module.ko: dstport - wlan0/wlan5g0/eth0/apcli0/..
+[wlan] lib\modules\4.1.25\modules.dep: kernel/home/workspace/csp/component/wlan/cspkernel/wlan_debug_module.ko:
+[wlan] lib\modules\4.1.25\modules.dep.bin: kernel/home/workspace/csp/component/wlan/cspkernel/wlan_debug_module.ko:
+[wlan] lib\modules\4.1.25\modules.order: kernel//home/workspace/packages/public/cspkernel/../../../csp/component/wlan/cspkernel/wlan_debug_module.ko
+[wlan] lib\modules\4.1.25\kernel\home\workspace\csp\component\wlan\cspkernel\wlan_debug_module.ko: dstport - wlan0/wlan5g0/eth0/apcli0/..
+[rc_local] sbin\dutserver: STARTCTRL: dut_api startup started...
+[rc_local] sbin\dutserver: STARTCTRL: irba_app startup started...
+[rc_local] sbin\dutserver: mtlk_startup_clear_step_counter
+[rc_local] sbin\dwpal_cli: rl_startup_hook

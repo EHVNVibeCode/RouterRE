@@ -1,0 +1,329 @@
+===CMD echo '--- spifc@94406000/reg'; hexdump -C /sys/firmware/devicetree/base/soc/spifc@94406000/reg 2>&1===
+echo '--- spifc@94406000/reg'; hexdump -C /sys/firmware/devicetree/base/soc/
+spifc@94406000/reg 2>&1; echo __M''K__
+--- spifc@94406000/reg
+00000000  94 40 60 00 00 00 10 00                           |.@`.....|
+00000008
+__MK__
+/ # 
+===CMD echo '--- spifc@94406000/reg-names'; hexdump -C /sys/firmware/devicetree/base/soc/spifc@94406000/reg-names 2>&1===
+echo '--- spifc@94406000/reg-names'; hexdump -C /sys/firmware/devicetree/bas
+e/soc/spifc@94406000/reg-names 2>&1; echo __M''K__
+--- spifc@94406000/reg-names
+00000000  73 70 69 66 63 5f 72 65  67 00                    |spifc_reg.|
+0000000a
+__MK__
+/ # 
+===CMD echo '--- spifc@94406000/compatible'; hexdump -C /sys/firmware/devicetree/base/soc/spifc@94406000/compatible 2>&1===
+echo '--- spifc@94406000/compatible'; hexdump -C /sys/firmware/devicetree/ba
+se/soc/spifc@94406000/compatible 2>&1; echo __M''K__
+--- spifc@94406000/compatible
+00000000  7a 74 65 2c 5a 58 32 37  39 31 32 37 2d 73 70 69  |zte,ZX279127-spi|
+00000010  66 63 00                                          |fc.|
+00000013
+__MK__
+/ # 
+===CMD echo '--- spifc@94406000/interrupts'; hexdump -C /sys/firmware/devicetree/base/soc/spifc@94406000/interrupts 2>&1===
+echo '--- spifc@94406000/interrupts'; hexdump -C /sys/firmware/devicetree/ba
+se/soc/spifc@94406000/interrupts 2>&1; echo __M''K__
+--- spifc@94406000/interrupts
+00000000  00 00 00 00 00 00 00 0d  00 00 00 04              |............|
+0000000c
+__MK__
+/ # 
+===CMD echo '--- spifc@94406000/status'; hexdump -C /sys/firmware/devicetree/base/soc/spifc@94406000/status 2>&1===
+echo '--- spifc@94406000/status'; hexdump -C /sys/firmware/devicetree/base/s
+oc/spifc@94406000/status 2>&1; echo __M''K__
+--- spifc@94406000/status
+00000000  6f 6b 61 79 00                                    |okay.|
+00000005
+__MK__
+/ # 
+===CMD echo '--- nand@00d80000/reg'; hexdump -C /sys/firmware/devicetree/base/soc/nand@00d80000/reg 2>&1===
+echo '--- nand@00d80000/reg'; hexdump -C /sys/firmware/devicetree/base/soc/n
+and@00d80000/reg 2>&1; echo __M''K__
+--- nand@00d80000/reg
+00000000  00 d8 00 00 07 c0 00 00  00 d0 00 00 00 08 00 00  |................|
+00000010
+__MK__
+/ # 
+===CMD echo '--- nand@00d80000/reg-names'; hexdump -C /sys/firmware/devicetree/base/soc/nand@00d80000/reg-names 2>&1===
+echo '--- nand@00d80000/reg-names'; hexdump -C /sys/firmware/devicetree/base
+/soc/nand@00d80000/reg-names 2>&1; echo __M''K__
+--- nand@00d80000/reg-names
+00000000  6e 61 6e 64 5f 64 61 74  61 00 64 65 6e 61 6c 69  |nand_data.denali|
+00000010  5f 72 65 67 00                                    |_reg.|
+00000015
+__MK__
+/ # 
+===CMD echo '--- nand@00d80000/compatible'; hexdump -C /sys/firmware/devicetree/base/soc/nand@00d80000/compatible 2>&1===
+echo '--- nand@00d80000/compatible'; hexdump -C /sys/firmware/devicetree/bas
+e/soc/nand@00d80000/compatible 2>&1; echo __M''K__
+--- nand@00d80000/compatible
+00000000  64 65 6e 61 6c 69 2c 64  65 6e 61 6c 69 2d 6e 61  |denali,denali-na|
+00000010  6e 64 2d 64 74 00                                 |nd-dt.|
+00000016
+__MK__
+/ # 
+===CMD echo '--- nand@00d80000/interrupts'; hexdump -C /sys/firmware/devicetree/base/soc/nand@00d80000/interrupts 2>&1===
+echo '--- nand@00d80000/interrupts'; hexdump -C /sys/firmware/devicetree/bas
+e/soc/nand@00d80000/interrupts 2>&1; echo __M''K__
+--- nand@00d80000/interrupts
+00000000  00 00 00 00 00 00 00 14  00 00 00 04              |............|
+0000000c
+__MK__
+/ # 
+===CMD echo '--- nand@00d80000/status'; hexdump -C /sys/firmware/devicetree/base/soc/nand@00d80000/status 2>&1===
+echo '--- nand@00d80000/status'; hexdump -C /sys/firmware/devicetree/base/so
+c/nand@00d80000/status 2>&1; echo __M''K__
+--- nand@00d80000/status
+00000000  6f 6b 61 79 00                                    |okay.|
+00000005
+__MK__
+/ # 
+===CMD for a in 2487246848 2487246852 2487246856 2487246860 2487246864 2487246868 2487246872 2487246876 2487246880 2487246884 2487246888 2487246892 2487246896 2487246900 2487246904 2487246908 2487246912 2487246916 2487246920 2487246924 2487246928 2487246932 2487246936 2487246940 2487246944 2487246948 2487246952 2487246956 2487246960 2487246964 2487246968 2487246972 2487246976 2487246980 2487246984 2487246988 2487246992 2487246996 2487247000 2487247004 2487247008 2487247012 2487247016 2487247020 2487247024 2487247028 2487247032 2487247036 2487247040 2487247044 2487247048 2487247052 2487247056 2487247060 2487247064 2487247068 2487247072 2487247076 2487247080 2487247084 2487247088 2487247092 2487247096 2487247100; do echo -n "$a "; devmem2 $a w 2>&1 | grep -i 'Value at' ; done===
+for a in 2487246848 2487246852 2487246856 2487246860 2487246864 2487246868 2
+487246872 2487246876 2487246880 2487246884 2487246888 2487246892 2487246896 2487
+246900 2487246904 2487246908 2487246912 2487246916 2487246920 2487246924 2487246
+928 2487246932 2487246936 2487246940 2487246944 2487246948 2487246952 2487246956
+ 2487246960 2487246964 2487246968 2487246972 2487246976 2487246980 2487246984 24
+87246988 2487246992 2487246996 2487247000 2487247004 2487247008 2487247012 24872
+47016 2487247020 2487247024 2487247028 2487247032 2487247036 2487247040 24872470
+44 2487247048 2487247052 2487247056 2487247060 2487247064 2487247068 2487247072 
+2487247076 2487247080 2487247084 2487247088 2487247092 2487247096 2487247100; do
+ echo -n "$a "; devmem2 $a w 2>&1 | grep -i 'Value at' ; done; echo __M''K__
+2487246848 Value at address 0x94406000 (0xb6fbd000): 0x1040000
+2487246852 Value at address 0x94406004 (0xb6f29004): 0x0
+2487246856 Value at address 0x94406008 (0xb6f1e008): 0x3
+2487246860 Value at address 0x9440600C (0xb6f5400c): 0x10440
+2487246864 Value at address 0x94406010 (0xb6faa010): 0x12
+2487246868 Value at address 0x94406014 (0xb6f22014): 0x100
+2487246872 Value at address 0x94406018 (0xb6f46018): 0x0
+2487246876 Value at address 0x9440601C (0xb6fdc01c): 0xC0
+2487246880 Value at address 0x94406020 (0xb6f77020): 0xF
+2487246884 Value at address 0x94406024 (0xb6fd9024): 0x889
+2487246888 Value at address 0x94406028 (0xb6fbf028): 0x0
+2487246892 Value at address 0x9440602C (0xb6fb002c): 0xC1
+2487246896 Value at address 0x94406030 (0xb6f54030): 0x0
+2487246900 Value at address 0x94406034 (0xb6fe9034): 0x100020
+2487246904 Value at address 0x94406038 (0xb6f44038): 0x0
+2487246908 Value at address 0x9440603C (0xb6fc503c): 0x0
+2487246912 Value at address 0x94406040 (0xb6f0a040): 0x0
+2487246916 Value at address 0x94406044 (0xb6f88044): 0x0
+2487246920 Value at address 0x94406048 (0xb6f39048): 0x0
+2487246924 Value at address 0x9440604C (0xb6f8804c): 0x0
+2487246928 Value at address 0x94406050 (0xb6fd2050): 0x0
+2487246932 Value at address 0x94406054 (0xb6f22054): 0x0
+2487246936 Value at address 0x94406058 (0xb6ff1058): 0x0
+2487246940 Value at address 0x9440605C (0xb6ffb05c): 0x0
+2487246944 Value at address 0x94406060 (0xb6feb060): 0x0
+2487246948 Value at address 0x94406064 (0xb6f5c064): 0x0
+2487246952 Value at address 0x94406068 (0xb6f1d068): 0x0
+2487246956 Value at address 0x9440606C (0xb6fac06c): 0x0
+2487246960 Value at address 0x94406070 (0xb6ff6070): 0x0
+2487246964 Value at address 0x94406074 (0xb6f1f074): 0x0
+2487246968 Value at address 0x94406078 (0xb6f29078): 0x0
+2487246972 Value at address 0x9440607C (0xb6efe07c): 0x0
+2487246976 Value at address 0x94406080 (0xb6ff6080): 0x1040000
+2487246980 Value at address 0x94406084 (0xb6fc8084): 0x0
+2487246984 Value at address 0x94406088 (0xb6f2c088): 0x3
+2487246988 Value at address 0x9440608C (0xb6f7908c): 0x10440
+2487246992 Value at address 0x94406090 (0xb6fa8090): 0x12
+2487246996 Value at address 0x94406094 (0xb6f4e094): 0x100
+2487247000 Value at address 0x94406098 (0xb6f96098): 0x0
+2487247004 Value at address 0x9440609C (0xb6f3e09c): 0xC0
+2487247008 Value at address 0x944060A0 (0xb6fed0a0): 0xF
+2487247012 Value at address 0x944060A4 (0xb6faa0a4): 0x889
+2487247016 Value at address 0x944060A8 (0xb6fda0a8): 0x0
+2487247020 Value at address 0x944060AC (0xb6fa60ac): 0xC1
+2487247024 Value at address 0x944060B0 (0xb6f5a0b0): 0x0
+2487247028 Value at address 0x944060B4 (0xb6f7a0b4): 0x100020
+2487247032 Value at address 0x944060B8 (0xb6f730b8): 0x0
+2487247036 Value at address 0x944060BC (0xb6f640bc): 0x0
+2487247040 Value at address 0x944060C0 (0xb6f950c0): 0x0
+2487247044 Value at address 0x944060C4 (0xb6f4b0c4): 0x0
+2487247048 Value at address 0x944060C8 (0xb6f100c8): 0x0
+2487247052 Value at address 0x944060CC (0xb6f250cc): 0x0
+2487247056 Value at address 0x944060D0 (0xb6f4a0d0): 0x0
+2487247060 Value at address 0x944060D4 (0xb6f030d4): 0x0
+2487247064 Value at address 0x944060D8 (0xb6f750d8): 0x0
+2487247068 Value at address 0x944060DC (0xb6ff30dc): 0x0
+2487247072 Value at address 0x944060E0 (0xb6f4a0e0): 0x0
+2487247076 Value at address 0x944060E4 (0xb6f520e4): 0x0
+2487247080 Value at address 0x944060E8 (0xb6fae0e8): 0x0
+2487247084 Value at address 0x944060EC (0xb6f3d0ec): 0x0
+2487247088 Value at address 0x944060F0 (0xb6f730f0): 0x0
+2487247092 Value at address 0x944060F4 (0xb6f670f4): 0x0
+2487247096 Value at address 0x944060F8 (0xb6f940f8): 0x0
+2487247100 Value at address 0x944060FC (0xb6f420fc): 0x0
+__MK__
+/ # 
+===CMD for a in 2487247104 2487247108 2487247112 2487247116 2487247120 2487247124 2487247128 2487247132 2487247136 2487247140 2487247144 2487247148 2487247152 2487247156 2487247160 2487247164 2487247168 2487247172 2487247176 2487247180 2487247184 2487247188 2487247192 2487247196 2487247200 2487247204 2487247208 2487247212 2487247216 2487247220 2487247224 2487247228 2487247232 2487247236 2487247240 2487247244 2487247248 2487247252 2487247256 2487247260 2487247264 2487247268 2487247272 2487247276 2487247280 2487247284 2487247288 2487247292 2487247296 2487247300 2487247304 2487247308 2487247312 2487247316 2487247320 2487247324 2487247328 2487247332 2487247336 2487247340 2487247344 2487247348 2487247352 2487247356; do echo -n "$a "; devmem2 $a w 2>&1 | grep -i 'Value at' ; done===
+for a in 2487247104 2487247108 2487247112 2487247116 2487247120 2487247124 2
+487247128 2487247132 2487247136 2487247140 2487247144 2487247148 2487247152 2487
+247156 2487247160 2487247164 2487247168 2487247172 2487247176 2487247180 2487247
+184 2487247188 2487247192 2487247196 2487247200 2487247204 2487247208 2487247212
+ 2487247216 2487247220 2487247224 2487247228 2487247232 2487247236 2487247240 24
+87247244 2487247248 2487247252 2487247256 2487247260 2487247264 2487247268 24872
+47272 2487247276 2487247280 2487247284 2487247288 2487247292 2487247296 24872473
+00 2487247304 2487247308 2487247312 2487247316 2487247320 2487247324 2487247328 
+2487247332 2487247336 2487247340 2487247344 2487247348 2487247352 2487247356; do
+ echo -n "$a "; devmem2 $a w 2>&1 | grep -i 'Value at' ; done; echo __M''K__
+2487247104 Value at address 0x94406100 (0xb6f82100): 0x1040000
+2487247108 Value at address 0x94406104 (0xb6f27104): 0x0
+2487247112 Value at address 0x94406108 (0xb6fbf108): 0x3
+2487247116 Value at address 0x9440610C (0xb6f7010c): 0x10440
+2487247120 Value at address 0x94406110 (0xb6f1a110): 0x12
+2487247124 Value at address 0x94406114 (0xb6efc114): 0x100
+2487247128 Value at address 0x94406118 (0xb6fa5118): 0x0
+2487247132 Value at address 0x9440611C (0xb6fed11c): 0xC0
+2487247136 Value at address 0x94406120 (0xb6f2a120): 0xF
+2487247140 Value at address 0x94406124 (0xb6f2a124): 0x889
+2487247144 Value at address 0x94406128 (0xb6f3a128): 0x0
+2487247148 Value at address 0x9440612C (0xb6f3812c): 0xC1
+2487247152 Value at address 0x94406130 (0xb6f41130): 0x0
+2487247156 Value at address 0x94406134 (0xb6f2a134): 0x100020
+2487247160 Value at address 0x94406138 (0xb6f33138): 0x0
+2487247164 Value at address 0x9440613C (0xb6f2f13c): 0x0
+2487247168 Value at address 0x94406140 (0xb6f7f140): 0x0
+2487247172 Value at address 0x94406144 (0xb6f11144): 0x0
+2487247176 Value at address 0x94406148 (0xb6f42148): 0x0
+2487247180 Value at address 0x9440614C (0xb6f6814c): 0x0
+2487247184 Value at address 0x94406150 (0xb6f9a150): 0x0
+2487247188 Value at address 0x94406154 (0xb6fe6154): 0x0
+2487247192 Value at address 0x94406158 (0xb6fca158): 0x0
+2487247196 Value at address 0x9440615C (0xb6f1715c): 0x0
+2487247200 Value at address 0x94406160 (0xb6f07160): 0x0
+2487247204 Value at address 0x94406164 (0xb6f41164): 0x0
+2487247208 Value at address 0x94406168 (0xb6fa5168): 0x0
+2487247212 Value at address 0x9440616C (0xb6fae16c): 0x0
+2487247216 Value at address 0x94406170 (0xb6f29170): 0x0
+2487247220 Value at address 0x94406174 (0xb6fa6174): 0x0
+2487247224 Value at address 0x94406178 (0xb6fa5178): 0x0
+2487247228 Value at address 0x9440617C (0xb6f7b17c): 0x0
+2487247232 Value at address 0x94406180 (0xb6f84180): 0x1040000
+2487247236 Value at address 0x94406184 (0xb6fd8184): 0x0
+2487247240 Value at address 0x94406188 (0xb6fca188): 0x3
+2487247244 Value at address 0x9440618C (0xb6f9c18c): 0x10440
+2487247248 Value at address 0x94406190 (0xb6f66190): 0x12
+2487247252 Value at address 0x94406194 (0xb6f1e194): 0x100
+2487247256 Value at address 0x94406198 (0xb6fbd198): 0x0
+2487247260 Value at address 0x9440619C (0xb6f8719c): 0xC0
+2487247264 Value at address 0x944061A0 (0xb6faa1a0): 0xF
+2487247268 Value at address 0x944061A4 (0xb6f681a4): 0x889
+2487247272 Value at address 0x944061A8 (0xb6f651a8): 0x0
+2487247276 Value at address 0x944061AC (0xb6f181ac): 0xC1
+2487247280 Value at address 0x944061B0 (0xb6f271b0): 0x0
+2487247284 Value at address 0x944061B4 (0xb6fc71b4): 0x100020
+2487247288 Value at address 0x944061B8 (0xb6f481b8): 0x0
+2487247292 Value at address 0x944061BC (0xb6fce1bc): 0x0
+2487247296 Value at address 0x944061C0 (0xb6f5a1c0): 0x0
+2487247300 Value at address 0x944061C4 (0xb6f0e1c4): 0x0
+2487247304 Value at address 0x944061C8 (0xb6f171c8): 0x0
+2487247308 Value at address 0x944061CC (0xb6f311cc): 0x0
+2487247312 Value at address 0x944061D0 (0xb6f9e1d0): 0x0
+2487247316 Value at address 0x944061D4 (0xb6f441d4): 0x0
+2487247320 Value at address 0x944061D8 (0xb6f151d8): 0x0
+2487247324 Value at address 0x944061DC (0xb6f321dc): 0x0
+2487247328 Value at address 0x944061E0 (0xb6fbd1e0): 0x0
+2487247332 Value at address 0x944061E4 (0xb6f4d1e4): 0x0
+2487247336 Value at address 0x944061E8 (0xb6fbc1e8): 0x0
+2487247340 Value at address 0x944061EC (0xb6f4a1ec): 0x0
+2487247344 Value at address 0x944061F0 (0xb6f0a1f0): 0x0
+2487247348 Value at address 0x944061F4 (0xb6fd31f4): 0x0
+2487247352 Value at address 0x944061F8 (0xb6f5f1f8): 0x0
+2487247356 Value at address 0x944061FC (0xb6f1f1fc): 0x0
+__MK__
+/ # 
+===CMD cat /sys/kernel/debug/clk/clk_summary 2>&1 | sed -n '1,80p'===
+cat /sys/kernel/debug/clk/clk_summary 2>&1 | sed -n '1,80p'; echo __M''K__
+   clock                         enable_cnt  prepare_cnt        rate   accuracy   phase
+----------------------------------------------------------------------------------------
+ main_clk                                 4            4    25000000          0 0  
+    lb_usb30_u3phy_pllrefclkin            0            0    25000000          0 0  
+    lb_lsp1_25m_wclk                      1            1    25000000          0 0  
+       fb_efuse_wclk                      0            0    25000000          0 0  
+       fb_ssp_wclk_sel                    1            1    25000000          0 0  
+          fb_ssp_wclk_div                 1            1    12500000          0 0  
+             fb_ssp_wclk                  1            1    12500000          0 0  
+       fb_usim_wclk_div                   0            0    12500000          0 0  
+          fb_usim_wclk                    0            0    12500000          0 0  
+    lb_lsp0_25m_wclk                      1            1    25000000          0 0  
+       fb_uart1_wclk_sel                  0            0    25000000          0 0  
+          fb_uart1_wclk                   0            0    25000000          0 0  
+       fb_uart0_wclk_sel                  1            1    25000000          0 0  
+          fb_uart0_wclk                   2            3    25000000          0 0  
+       fb_timer2_wclk_sel                 0            0    25000000          0 0  
+          fb_timer2_wclk                  0            0    25000000          0 0  
+       fb_timer2_wclk_div                 0            0    25000000          0 0  
+       fb_timer1_wclk_sel                 0            0    25000000          0 0  
+          fb_timer1_wclk                  0            0    25000000          0 0  
+       fb_timer1_wclk_div                 0            0    25000000          0 0  
+       fb_timer0_wclk_sel                 0            0    25000000          0 0  
+          fb_timer0_wclk                  0            0    25000000          0 0  
+       fb_timer0_wclk_div                 0            0    25000000          0 0  
+    nand_wclk_sel                         0            0    25000000          0 0  
+       lb_nandflash_100m_wclk             0            0    25000000          0 0  
+          lb_nandflash_wclk               0            0     6250000          0 0  
+    clk_plla9_cpu                         1            1  1000000000          0 0  
+       a9_wclk_sel                        1            1  1000000000          0 0  
+          lb_a9mg_clk                     1            1  1000000000          0 0  
+             a9_periphclk                 1            1   500000000          0 0  
+    pll_pon                               0            0   125000000          0 0  
+    pll_ddr                               0            0  1332000000          0 0  
+       clk_166m5                          0            0   166500000          0 0  
+       pll_ddr_postdiv                    0            0   266400000          0 0  
+          clk_266m4                       0            0   266400000          0 0  
+    pll_audio                             0            0   983000000          0 0  
+       pll_audio_postdiv                  0            0    49152000          0 0  
+          clk_49m152                      0            0    49152000          0 0  
+             lb_lsp1_49m152_wclk           0            0    49152000          0 0  
+                fb_isi_pswclk             0            0    49152000          0 0  
+                fb_isi_pswclk_div           0            0     5461334          0 0  
+                fb_tdm_wclk_div           0            0    24576000          0 0  
+                   fb_tdm_wclk            0            0    24576000          0 0  
+                      fb_isi_pcm_wclk           0            0    24576000          0 0  
+                      fb_zsi_pcm_wclk           0            0    24576000          0 0  
+                fb_zsi_fastclk            0            0    49152000          0 0  
+          clk_32k768                      0            0       32768          0 0  
+             usb_suspend_clk              0            0       32768          0 0  
+             lb_lsp0_32k_wclk             0            0       32768          0 0  
+                fb_sdmmc_cdet_clk           0            0       32768          0 0  
+    pll_lsp                               1            1  1000000000          0 0  
+       clk_250m                           0            0   250000000          0 0  
+          matrix_aclk_sel                 0            0   250000000          0 0  
+             matrix_aclk                  0            0   250000000          0 0  
+                fb_sdmmc_wclk_div           0            0    20833334          0 0  
+                   fb_sdmmc_work_clk           0            0    20833334          0 0  
+                lb_usb30_aclk             0            0   250000000          0 0  
+                axi_irom_saclk            0            0   250000000          0 0  
+                axi_iram_saclk            0            0   250000000          0 0  
+                lb_lsp1_axi_aclk           0            0   250000000          0 0  
+                   fb_tdm_aclk            0            0   250000000          0 0  
+                matrix_pclk               0            0   125000000          0 0  
+                   sys_ctrl_pclk           0            0   125000000          0 0  
+                   lb_lsp1_apb_pclk           0            0   125000000          0 0  
+                      fb_tdm_pclk           0            0   125000000          0 0  
+                      fb_efuse_pclk           0            0   125000000          0 0  
+                      fb_ssp_pclk           0            0   125000000          0 0  
+                      fb_usim_pclk           0            0   125000000          0 0  
+                      fb_i2c1_pclk           0            0   125000000          0 0  
+                      fb_i2c0_pclk           0            0   125000000          0 0  
+                      fb_mdio_pclk           0            0   125000000          0 0  
+                   lb_lsp0_apb_pclk           0            0   125000000          0 0  
+                      fb_spi_pclk           0            0   125000000          0 0  
+                      fb_uart1_pclk           0            0   125000000          0 0  
+                      fb_uart0_pclk           0            0   125000000          0 0  
+                      fb_gpio_pclk           0            0   125000000          0 0  
+                      fb_timer2_pclk           0            0   125000000          0 0  
+                      fb_timer1_pclk           0            0   125000000          0 0  
+__MK__
+/ # 
+===CMD ls -la /sys/kernel/debug/regmap 2>&1; find /sys/kernel/debug/regmap -maxdepth 2 2>/dev/null | sed -n '1,80p'===
+ls -la /sys/kernel/debug/regmap 2>&1; find /sys/kernel/debug/regmap -maxdept
+h 2 2>/dev/null | sed -n '1,80p'; echo __M''K__
+drwxr-xr-x    2 root     root             0 Jan  1 00:00 .
+drwx------   13 root     root             0 Jan  1 00:00 ..
+/sys/kernel/debug/regmap
+__MK__
+/ # 

@@ -1,0 +1,102 @@
+== send reboot ==
+== wait for telnet (up to 300s) ==
+port 23 open after 36s
+
+=== cat /proc/uptime ===
+cat /proc/uptime; echo __M''K__
+39.50 57.18
+
+
+=== cat /proc/cmdline ===
+cat /proc/cmdline; echo __M''K__
+console=ttyAMA0,115200n8 root=/dev/mtdblock8 ro rootfstype=jffs2 mem=256M; U-Boot V1.0.0 20240402171333 0x2500000 0x1 0x00 0xaf
+
+
+=== cat /proc/zte/verinfo/versionstates ===
+cat /proc/zte/verinfo/versionstates; echo __M''K__
+=========================Version Information=========================
+curverBootStartPhyAddr: 0x02500000
+currentverphyaddr: 0x02500000
+curverheaderaddr: 0x038a0000
+curverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000001
+curverIsBad: 0x00000000
+curverheader_lowstart: 0x00700000
+curverheader_lowendstart: 0x02500000
+curverheader_highstart: 0x02500000
+curverheader_highendStart: 0x04300000
+curversignsize: 0x00000000
+curFirmwareForm: 0x00000001
+curFirmwareType: 0x00000000
+curUpgradeKey1: 0x00000239
+curUpgradeKey2: 0x0000002d
+backverphyaddr: 0x00000000
+backverheaderaddr: 0x00000000
+backverSerialNumber: 0x00000000
+IsCurrentVersion: 0x00000000
+backverIsBad: 0x00000000
+maxversionum: 0x00000003
+=====================================================================
+
+
+=== cat /etc/inittab ===
+cat /etc/inittab; echo __M''K__
+::sysinit:/etc/rc
+::respawn:/sbin/getty ttyAMA0 115200
+::ctrlaltdel:/bin/umount -a -r
+
+
+
+=== ls -l /usercfg/boot.log; echo ---BLOG---; cat /usercfg/boot.log ===
+ls -l /usercfg/boot.log; echo ---BLOG---; cat /usercfg/boot.log; echo __M''K
+__
+ls: /usercfg/boot.log: No such file or directory
+---BLOG---
+cat: can't open '/usercfg/boot.log': No such file or directory
+
+
+=== echo ---USRCFG---; ls -l /usercfg ===
+echo ---USRCFG---; ls -l /usercfg; echo __M''K__
+---USRCFG---
+-rw-r--r--    1 root     root             0 Jan  1 00:00 SecLog
+-rw-r--r--    1 root     root           915 Jan  1  1970 boot.sh
+-rw-r--r--    1 root     root         15960 Jan  1 00:06 db_backup_cfg.xml
+-rw-r--r--    1 root     root         15960 Jan  1 00:06 db_user_cfg.xml
+-rw-r--r--    1 root     root           248 Jan  1 00:00 diagnose_info.bin
+-rwxr-xr-x    1 root     root             0 Jan  1 00:00 env_parm.bin
+-rw-r--r--    1 root     root            28 Jan  1 00:00 ftest_result
+-rw-r--r--    1 root     root             0 Jan  1 00:00 log
+-rw-r--r--    1 root     root            10 Jan  1 00:00 logconf
+
+
+=== echo ---MTD8-NODE---; hexdump -C -s $((0x103c308)) -n 48 /dev/mtd8 ===
+echo ---MTD8-NODE---; hexdump -C -s $((0x103c308)) -n 48 /dev/mtd8; echo __M
+''K__
+---MTD8-NODE---
+0103c308  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+0103c338
+
+
+=== cat /proc/mtd ===
+cat /proc/mtd; echo __M''K__
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "Whole flash"
+mtd1: 00100000 00020000 "Bootloader"
+mtd2: 00100000 00020000 "tag"
+mtd3: 00100000 00020000 "wifi"
+mtd4: 00200000 00020000 "usercfg"
+mtd5: 00200000 00020000 "defcfg"
+mtd6: 01e00000 00020000 "kernel1"
+mtd7: 00360000 00020000 "kernel2"
+mtd8: 01040000 00020000 "rootfs"
+mtd9: 00500000 00020000 "cuInformbin"
+mtd10: 00100000 00020000 "cuInformconf"
+mtd11: 00200000 00020000 "other"
+
+
+=== mount | grep -E 'root|usercfg|mtd8' ===
+mount | grep -E 'root|usercfg|mtd8'; echo __M''K__
+/dev/root on / type jffs2 (ro,relatime)
+/dev/mtdblock4 on /usercfg type jffs2 (rw,relatime)
+

@@ -1,0 +1,48 @@
+rm -f /tmp/kmsg; cat /proc/kmsg > /tmp/kmsg 2>&1 & KPID=$!; sleep 1; echo in
+
+
+it > /proc/$$/comm; echo NOW=$(cat /proc/$$/comm); echo 'jiffies' > /proc/tm/she
+
+
+ll; echo '-a jiffies' > /proc/tm/shell; echo 'pt_info' > /proc/tm/shell; echo '-
+
+
+a pt_info' > /proc/tm/shell; echo 'ptPartition_info' > /proc/tm/shell; echo '-a 
+
+
+ptPartition_info' > /proc/tm/shell; echo 'bootPara' > /proc/tm/shell; echo 'isOp
+
+
+enFW' > /proc/tm/shell; echo 'zte_token' > /proc/tm/shell; sleep 2; kill $KPID 2
+
+
+>/dev/null; echo ---KMSG---; cat /tmp/kmsg; echo sh > /proc/$$/comm; echo RESTOR
+
+
+ED=$(cat /proc/$$/comm); echo __M''K__
+
+NOW=init
+
+---KMSG---
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+RESTORED=sh
+
+

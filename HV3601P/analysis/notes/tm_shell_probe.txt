@@ -1,0 +1,38 @@
+rm -f /tmp/kmsg; cat /proc/kmsg > /tmp/kmsg 2>&1 & KPID=$!; sleep 1; echo 'j
+
+
+iffies' > /proc/tm/shell; echo '-a jiffies' > /proc/tm/shell; echo '-s c000c4e0'
+
+
+ > /proc/tm/shell; echo 'pt_info' > /proc/tm/shell; echo '-a pt_info' > /proc/tm
+
+
+/shell; echo 'ptPartition_info' > /proc/tm/shell; echo 'bootPara' > /proc/tm/she
+
+
+ll; echo 'isOpenFW' > /proc/tm/shell; echo 'zte_token' > /proc/tm/shell; sleep 2
+
+
+; kill $KPID 2>/dev/null; echo ---KMSG---; cat /tmp/kmsg; echo __M''K__
+
+---KMSG---
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+

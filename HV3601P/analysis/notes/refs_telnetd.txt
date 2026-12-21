@@ -1,0 +1,35 @@
+bin\cliagent: PROCESSTELNETD.telnetd.telnetd
+bin\cspd: adslctl,atmarp,atmarpd,atmctl,boot_flashing,br2684ctl,chat,/bin/cliagent,/var/cpeserver,cspd,dbd,ddns3,/bin/dhcpc,dhcps,dipc,dnsmasq,dsldiag,dtdns,ebtables,ethtool,getoid,HangMgr,webd,tr069,httpd,igmp_proxy,inadyn,ip,iptables,ledkeytest,lld2d,msntp,nas,nas_protect,nas4not,nmbd,No-IP,norm_startbsp,ntfs-3g,nvram,p910nd,paed,pppd,pppoe-server,read-truepda,respawnd,routed,rpaed,rssid,sendoamlb,setoid,slctool,smbd,startbsp,startwps,sweth_ctl,tc,telnetd,testftp,tftpd,traceroute,upnpigdd,usbtest,verupload,voip,vsftpd,wbctl,wds_con,wgets,wl,wlctl,wps_btn,wps_led,wpin,wput,wsccmd,upnpd,dropbear,portmap,openl2tpd,logctrl,logcat
+bin\cspd: telnetd
+bin\cspd: telnetd start or close fail!
+bin\logcat: telnetd start or close fail!
+bin\logctrl: telnetd start or close fail!
+bin\sendcmd: PROCESSTELNETD
+bin\telnetd: CmSetTelnetdCfg
+bin\telnetd: PROCESSTELNETD
+bin\telnetd: PROCESSTELNETD.telnetd.telnetd
+bin\telnetd: RunTelnetd
+bin\telnetd: RunTelnetd.isra.8
+bin\telnetd: RunTelnetdv4
+bin\telnetd: RunTelnetdv6
+bin\telnetd: StopTelnetd
+bin\telnetd: StopTelnetd.isra.4
+bin\telnetd: TelnetdActionWithCfg
+bin\telnetd: gTelnetdCfg
+bin\telnetd: run telnetd failure !
+bin\telnetd: run telnetd ipv4 success
+bin\telnetd: run telnetd ipv6 success
+bin\telnetd: stop telnetd!
+bin\telnetd: telnetd do action with cfg failed
+bin\telnetd: telnetd had been running,needt run it
+bin\telnetd: telnetd start or close fail!Run telnetd Failed
+bin\telnetd: telnetd start or close fail!Stop telnetd Failed
+bin\telnetd: telnetd start or close fail!ipv6 start telnetd failed because cannt create socket
+bin\telnetd: telnetd start or close fail!start telnetd failed because cannt create socket
+bin\telnetd: telnetd start or close fail!stop telnetd failed because cannt close socket
+etc\init.debug: #telnetd&
+etc\init.debug: telnetd #
+etc\init.norm: #telnetd&
+etc\init.norm: telnetd   #
+lib\libcfapi.so: PROCESSTELNETD.telnetd.telnetd
+lib\libcmapi.so: PROCESSTELNETD.telnetd.telnetd

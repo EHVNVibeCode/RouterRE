@@ -1,0 +1,10 @@
+== restore bank B to original ==
+  push B_blk_restore (131372 bytes)
+    pullback match=True sha=ab5876e2cef0f5ff
+    chmod 755 /tmp/r_B_blk_restore; sync; /tmp/r_B_blk_restore; echo WRET=$?; sy nc; echo __M''K__ WRET=0
+    readback match=True sha=7ff5803c1a5d75c6
+  push B_hdr_restore (131372 bytes)
+    pullback match=True sha=1e8f2c48fcdb0b9b
+    chmod 755 /tmp/r_B_hdr_restore; sync; /tmp/r_B_hdr_restore; echo WRET=$?; sy nc; echo __M''K__ WRET=0
+    readback match=True sha=e1cc2ff3ac63cc23
+  header B now @0x48=0x5b3f945d @0x1fc=0x5751d412

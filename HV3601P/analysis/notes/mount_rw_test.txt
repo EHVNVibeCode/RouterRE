@@ -1,0 +1,27 @@
+===CMD mkdir -p /mnt/rootrw===
+mkdir -p /mnt/rootrw; echo __M''K__
+__MK__
+/ # 
+===CMD mount -t jffs2 /dev/mtdblock8 /mnt/rootrw; echo "MNT=$?"===
+mount -t jffs2 /dev/mtdblock8 /mnt/rootrw; echo "MNT=$?"; echo __M''K__
+MNT=0
+__MK__
+/ # 
+===CMD cat /proc/mounts | grep rootrw===
+cat /proc/mounts | grep rootrw; echo __M''K__
+/dev/mtdblock8 /mnt/rootrw jffs2 ro,relatime 0 0
+__MK__
+/ # 
+===CMD ls -l /mnt/rootrw/etc/inittab 2>&1===
+ls -l /mnt/rootrw/etc/inittab 2>&1; echo __M''K__
+-rwxr-xr-x    1 root     root            87 Aug 20  2024 /mnt/rootrw/etc/inittab
+__MK__
+/ # 
+===CMD cat /mnt/rootrw/etc/inittab 2>&1===
+cat /mnt/rootrw/etc/inittab 2>&1; echo __M''K__
+::sysinit:/etc/rc
+::respawn:/sbin/getty ttyAMA0 115200
+::ctrlaltdel:/bin/umount -a -r
+
+__MK__
+/ # 

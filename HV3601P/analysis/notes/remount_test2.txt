@@ -1,0 +1,69 @@
+===CMD mount --help 2>&1===
+mount --help 2>&1; echo __M''K__
+BusyBox v1.17.2 (2024-08-20 16:32:32 CST) multi-call binary.
+
+Usage: mount [OPTIONS] [-o OPTS] DEVICE NODE
+
+Mount a filesystem. Filesystem autodetection requires /proc.
+
+Options:
+        -a              Mount all filesystems in fstab
+        -f              Dry run
+        -r              Read-only mount
+        -w              Read-write mount (default)
+        -t FSTYPE       Filesystem type
+        -O OPT          Mount only filesystems with option OPT (-a only)
+-o OPT:
+        loop            Ignored (loop devices are autodetected)
+        [a]sync         Writes are [a]synchronous
+        [no]atime       Disable/enable updates to inode access times
+        [no]diratime    Disable/enable atime updates to directories
+        [no]relatime    Disable/enable atime updates relative to modification time
+        [no]dev         (Dis)allow use of special device files
+        [no]exec        (Dis)allow use of executable files
+        [no]suid        (Dis)allow set-user-id-root programs
+        [r]shared       Convert [recursively] to a shared subtree
+        [r]slave        Convert [recursively] to a slave subtree
+        [r]private      Convert [recursively] to a private subtree
+        [un]bindable    Make mount point [un]able to be bind mounted
+        bind            Bind a file or directory to another location
+        move            Relocate an existing mount point
+        remount         Remount a mounted filesystem, changing flags
+        ro/rw           Same as -r/-w
+
+There are filesystem-specific -o flags.
+
+__MK__
+/ # 
+===CMD cat /proc/mounts | grep /wlan===
+cat /proc/mounts | grep /wlan; echo __M''K__
+/dev/mtdblock3 /wlan jffs2 rw,relatime 0 0
+__MK__
+/ # 
+===CMD mount -o remount,noatime /wlan; echo RC=$?; cat /proc/mounts | grep /wlan===
+mount -o remount,noatime /wlan; echo RC=$?; cat /proc/mounts | grep /wlan; e
+cho __M''K__
+RC=0
+/dev/mtdblock3 /wlan jffs2 rw,relatime 0 0
+__MK__
+/ # 
+===CMD mount -o remount,ro -t jffs2 /dev/mtdblock3 /wlan; echo RC=$?; cat /proc/mounts | grep /wlan; touch /wlan/.t2 2>&1; echo T=$?; rm -f /wlan/.t2===
+mount -o remount,ro -t jffs2 /dev/mtdblock3 /wlan; echo RC=$?; cat /proc/mou
+nts | grep /wlan; touch /wlan/.t2 2>&1; echo T=$?; rm -f /wlan/.t2; echo __M''K_
+_
+RC=0
+/dev/mtdblock3 /wlan jffs2 rw,relatime 0 0
+T=0
+__MK__
+/ # 
+===CMD mount -o remount,rw -t jffs2 /dev/mtdblock8 /; echo RC=$?; cat /proc/mounts | grep ' / '; touch /etc/.t3 2>&1; echo T=$?; ls -l /etc/.t3 2>&1; sync; rm -f /etc/.t3===
+mount -o remount,rw -t jffs2 /dev/mtdblock8 /; echo RC=$?; cat /proc/mounts 
+| grep ' / '; touch /etc/.t3 2>&1; echo T=$?; ls -l /etc/.t3 2>&1; sync; rm -f /
+etc/.t3; echo __M''K__
+RC=0
+/dev/root / jffs2 ro,relatime 0 0
+touch: /etc/.t3: Read-only file system
+T=1
+ls: /etc/.t3: No such file or directory
+__MK__
+/ # 

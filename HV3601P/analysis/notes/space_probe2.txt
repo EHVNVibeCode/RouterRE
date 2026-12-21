@@ -1,0 +1,102 @@
+=== ls /sys/module | tr '\n' ' '; echo
+ls /sys/module | tr '\n' ' '; echo; echo __M''K__
+8021q block bridge bspdriver cfg80211 ch compat firmware_class hid idmfdb ip6_tunnel ipv6 kernel libata mac80211 mmcblk mtlk mtlkroot nf_conntrack nf_conntrack_ftp nf_conntrack_h323 nf_conntrack_ipv4 nf_conntrack_irc nf_conntrack_sip nf_conntrack_tftp ntfs patch plat_zxylzb_9128S printk rcupdate rcutree rng_core sch_htb scsi_mod sg shellproc sit smsc911x spidev spurious switch sysrq tcp_cubic tm ubi workqueue xt_layer7 xz_dec zx_denali_nand zx_ponreg 
+
+
+=== ls -l /sys/module/mtd 2>&1; ls -l /sys/module/mtd/parameters 2>&1; cat /sys/module/mtd/parameters/* 2>&1
+ls -l /sys/module/mtd 2>&1; ls -l /sys/module/mtd/parameters 2>&1; cat /sys/
+module/mtd/parameters/* 2>&1; echo __M''K__
+ls: /sys/module/mtd: No such file or directory
+ls: /sys/module/mtd/parameters: No such file or directory
+cat: can't open '/sys/module/mtd/parameters/*': No such file or directory
+
+
+=== ls -ld /sys/module/loop /sys/module/mtdblock /sys/module/mtdpart /sys/module/block2mtd /sys/module/ubifs /sys/module/ext4 /sys/module/overlay 2>&1
+ls -ld /sys/module/loop /sys/module/mtdblock /sys/module/mtdpart /sys/module
+/block2mtd /sys/module/ubifs /sys/module/ext4 /sys/module/overlay 2>&1; echo __M
+''K__
+ls: /sys/module/loop: No such file or directory
+ls: /sys/module/mtdblock: No such file or directory
+ls: /sys/module/mtdpart: No such file or directory
+ls: /sys/module/block2mtd: No such file or directory
+ls: /sys/module/ubifs: No such file or directory
+ls: /sys/module/ext4: No such file or directory
+ls: /sys/module/overlay: No such file or directory
+
+
+=== ls -l /sys/block 2>&1
+ls -l /sys/block 2>&1; echo __M''K__
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock0 -> ../devices/virtual/mtd/mtd0/mtdblock0
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock1 -> ../devices/virtual/mtd/mtd1/mtdblock1
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock10 -> ../devices/virtual/mtd/mtd10/mtdblock10
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock11 -> ../devices/virtual/mtd/mtd11/mtdblock11
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock2 -> ../devices/virtual/mtd/mtd2/mtdblock2
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock3 -> ../devices/virtual/mtd/mtd3/mtdblock3
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock4 -> ../devices/virtual/mtd/mtd4/mtdblock4
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock5 -> ../devices/virtual/mtd/mtd5/mtdblock5
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock6 -> ../devices/virtual/mtd/mtd6/mtdblock6
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock7 -> ../devices/virtual/mtd/mtd7/mtdblock7
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock8 -> ../devices/virtual/mtd/mtd8/mtdblock8
+lrwxrwxrwx    1 root     root             0 Jan  1 00:20 mtdblock9 -> ../devices/virtual/mtd/mtd9/mtdblock9
+
+
+=== cat /proc/devices
+cat /proc/devices; echo __M''K__
+Character devices:
+  1 mem
+  2 pty
+  3 ttyp
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+ 10 misc
+ 13 input
+ 21 sg
+ 29 fb
+ 86 ch
+ 90 mtd
+ 99 logger_main
+101 logger_sys
+104 switch_dev
+108 ppp
+128 ptm
+133 ioctl_dev
+134 boardcfg
+136 pts
+153 spi
+198 tm_sample_dev
+204 ttyAMA
+222 fpga
+253 mtlk_irb
+254 mtlk_log
+
+Block devices:
+259 blkext
+ 31 mtdblock
+179 mmc
+254 ubiblock
+
+
+=== mount -t jffs2 /dev/mtdblock11 /mnt; echo M=$?; df -k /mnt 2>&1; echo hello_nand > /mnt/_probe; echo W=$?; cat /mnt/_probe 2>&1; ls -la /mnt 2>&1; sync; rm -f /mnt/_probe; echo R=$?; umount /mnt; echo U=$?
+mount -t jffs2 /dev/mtdblock11 /mnt; echo M=$?; df -k /mnt 2>&1; echo hello_
+nand > /mnt/_probe; echo W=$?; cat /mnt/_probe 2>&1; ls -la /mnt 2>&1; sync; rm 
+-f /mnt/_probe; echo R=$?; umount /mnt; echo U=$?; echo __M''K__
+mount: mounting /dev/mtdblock11 on /mnt failed: Input/output error
+M=255
+Filesystem           1024-blocks    Used Available Use% Mounted on
+tmpfs                       16         0        16   0% /mnt
+W=0
+hello_nand
+drwxrwxrwt    2 root     root            60 Jan  1 00:20 .
+drwxr-xr-x   23 root     root             0 Jan  1 00:00 ..
+-rw-r--r--    1 root     root            11 Jan  1 00:20 _probe
+R=0
+U=0
+
+
+=== df -k /mnt 2>&1
+df -k /mnt 2>&1; echo __M''K__
+Filesystem           1024-blocks    Used Available Use% Mounted on
+/dev/root                16640     16640         0 100% /
+
+

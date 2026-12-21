@@ -1,0 +1,187 @@
+ps; echo __M''K__
+
+  PID USER       VSZ      RSS   STAT  CPU  COMMAND
+
+    1  root      2332     584  S    <1>  init 
+
+    2  root         0       0  SW   <1>  kthreadd 
+
+    3  root         0       0  SW   <0>  ksoftirqd/0 
+
+    4  root         0       0  SW   <0>  kworker/0:0 
+
+    5  root         0       0  SW<  <0>  kworker/0:0H 
+
+    7  root         0       0  SW   <0>  rcu_sched 
+
+    8  root         0       0  SW   <0>  rcu_bh 
+
+    9  root         0       0  SW   <0>  migration/0 
+
+   10  root         0       0  SW   <1>  migration/1 
+
+   11  root         0       0  SW   <1>  ksoftirqd/1 
+
+   12  root         0       0  SW   <1>  kworker/1:0 
+
+   13  root         0       0  SW<  <1>  kworker/1:0H 
+
+   14  root         0       0  SW<  <1>  khelper 
+
+   15  root         0       0  SW   <0>  kdevtmpfs 
+
+   18  root         0       0  SW<  <0>  perf 
+
+  172  root         0       0  SW   <0>  khungtaskd 
+
+  173  root         0       0  SW<  <1>  writeback 
+
+  175  root         0       0  SW<  <0>  crypto 
+
+  176  root         0       0  SW<  <1>  kintegrityd 
+
+  177  root         0       0  SW<  <1>  bioset 
+
+  179  root         0       0  SW<  <1>  kblockd 
+
+  186  root         0       0  SW<  <0>  ata_sff 
+
+  232  root         0       0  SW   <1>  kswapd0 
+
+  233  root         0       0  SW   <1>  kworker/1:1 
+
+  285  root         0       0  SW   <0>  fsnotify_mark 
+
+  402  root         0       0  SW   <0>  spi0 
+
+  431  root         0       0  SW<  <1>  ipv6_addrconf 
+
+  435  root         0       0  SW   <0>  kworker/0:1 
+
+  444  root         0       0  SW<  <0>  deferwq 
+
+  447  root         0       0  SW   <0>  ffeflush 
+
+  459  root         0       0  SWN  <0>  jffs2_gcd_mtd3 
+
+  461  root         0       0  SWN  <0>  jffs2_gcd_mtd4 
+
+  463  root         0       0  SWN  <0>  jffs2_gcd_mtd5 
+
+  465  root         0       0  SWN  <0>  jffs2_gcd_mtd9 
+
+  467  root         0       0  SWN  <0>  jffs2_gcd_mtd10 
+
+  509  root         0       0  SW   <1>  sw_port_alarm_k 
+
+  531  root      2328     660  S    <1>  getty 
+
+  535  root      1420     500  S    <0>  pc 
+
+  537  root     17444     472  S    <0>  logcat 
+
+  538  root      149m    6280  S    <0>  cspd 
+
+  539  root      1252     428  S    <0>  rpcAgent 
+
+  623  root         0       0  SW<  <1>  cfg80211 
+
+  647  root         0       0  SW   <0>  mtlk_wlan20 
+
+  648  root         0       0  SW   <0>  mtlk_wlan28 
+
+  951  root     35276    3096  S    <0>  mqtt 
+
+  961  root     55912    8868  S    <0>  httpd 
+
+  962  root     14836    1332  S    <0>  telnetd 
+
+  963  root     15460    1688  S    <0>  upnpd 
+
+  964  root     16536    1664  S    <0>  laninfo 
+
+  965  root     16460    1360  S    <0>  autowanc 
+
+  966  root     18616    2720  S    <0>  cmd 
+
+ 1017  root     43732    3168  S    <0>  multiapd 
+
+ 1102  root      5484    2752  S    <0>  hostapd_2.4g 
+
+ 1121  root      1840    1052  S    <0>  dnsmasq 
+
+ 1247  root         0       0  SW   <1>  mtlk_wlan0 
+
+ 1262  root         0       0  SW   <1>  mtlk_wlan4 
+
+ 1271  root      5388    2600  S    <0>  hostapd_5g 
+
+ 1330  root         0       0  SW   <1>  mtlk_wlan5 
+
+ 3634  root         0       0  SW   <1>  kworker/u4:0 
+
+ 4783  root         0       0  SW   <1>  kworker/u4:1 
+
+ 6574  root      2340     884  S    <0>  sh 
+
+ 6577  root      2332     860  R    <0>  ps 
+
+
+echo PID=$$ PPID=$PPID; cat /proc/$$/comm; cat /proc/$PPID/comm; echo __M''K
+
+
+__
+
+PID=6574 PPID=962
+
+sh
+
+telnetd
+
+
+rm -f /tmp/kmsg; cat /proc/kmsg > /tmp/kmsg 2>&1 & KPID=$!; sleep 1; echo te
+
+
+ln > /proc/$$/comm; echo NOWCOMM=$(cat /proc/$$/comm); sh -c "echo 'jiffies' > /
+
+
+proc/tm/shell"; sh -c "echo '-a jiffies' > /proc/tm/shell"; sh -c "echo 'pt_info
+
+
+' > /proc/tm/shell"; sh -c "echo '-a pt_info' > /proc/tm/shell"; sh -c "echo 'pt
+
+
+Partition_info' > /proc/tm/shell"; sh -c "echo '-a ptPartition_info' > /proc/tm/
+
+
+shell"; sh -c "echo 'bootPara' > /proc/tm/shell"; sh -c "echo 'isOpenFW' > /proc
+
+
+/tm/shell"; sh -c "echo 'zte_token' > /proc/tm/shell"; sleep 2; kill $KPID 2>/de
+
+
+v/null; echo ---KMSG---; cat /tmp/kmsg; echo sh > /proc/$$/comm; echo __M''K__
+
+NOWCOMM=teln
+
+---KMSG---
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+<4>operation forbid
+
+

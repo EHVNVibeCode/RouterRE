@@ -1,0 +1,22 @@
+===CMD hexdump -C -s 0x103c400 -n 2048 /dev/mtd8===
+hexdump -C -s 0x103c400 -n 2048 /dev/mtd8; echo __M''K__
+0103c400  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+0103cc00
+__MK__
+/ # 
+===CMD for b in 0 1 2 3 4 5 6 7; do echo -n "bb$b="; cat /sys/class/mtd/mtd8/bbtblocks 2>/dev/null; break; done===
+for b in 0 1 2 3 4 5 6 7; do echo -n "bb$b="; cat /sys/class/mtd/mtd8/bbtblo
+cks 2>/dev/null; break; done; echo __M''K__
+bb0=__MK__
+/ # 
+===CMD ls /sys/class/mtd/mtd8/===
+ls /sys/class/mtd/mtd8/; echo __M''K__
+bad_blocks         ecc_step_size      numeraseregions    subsystem
+bbt_blocks         ecc_strength       offset             type
+bitflip_threshold  erasesize          oobsize            uevent
+corrected_bits     flags              power              writesize
+dev                mtdblock8          size
+ecc_failures       name               subpagesize
+__MK__
+/ # 

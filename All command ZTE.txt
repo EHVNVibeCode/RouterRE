@@ -1,0 +1,508 @@
+
+The default telnet username is root, and the default password is Zte521.
+
+1. Check hardware information:
+cat /proc/capability/boardinfo
+
+2. Check CPU information (you can see whether it is dual-core or quad-core, and frequency)
+cat proc/cpuinfo
+
+3. Check CPU usage
+cat /proc/cpuusage
+
+
+4. Check the temperature:
+cat /proc/tempsensor
+
+
+5. Check system parameters
+setmac show2
+
+6. View device overview
+sendcmd 1 DB p DevInfo
+
+7. The grayed-out option is not available for restoring dual-mode switching
+setmac 3 40962
+reboot
+
+8. Turn off the LED light  
+tso alloff                    
+
+9. Enable LED lights   
+tso allon
+
+10. Check the firmware version
+upgradetest getver
+
+11. Delete the tr069 connection (be careful, if you have a phone, it is not recommended to delete it, usually just close it.)
+Execute first
+sendcmd 1 DB p WANC
+Look at the data, tr069 is in <Row No="number">, usually 0 is
+sendcmd 1 DB delr WANC 0 The 0 here is the number above
+Then delete it, save it and restart.
+sendcmd 1 DB save
+sendcmd 1 DB reboot
+
+12. Turn off TR069 and scheduled reporting (users who do not understand this should be careful):
+sendcmd 1 DB p MgtServer # Check the current telecom remote control
+sendcmd 1 DB set MgtServer 0 URL http://127.0.0.1 Change the server URL
+sendcmd 1 DB set MgtServer 0 Tr069Enable 0
+sendcmd 1 DB set MgtServer 0 PeriodicInformEnable 0
+sendcmd 1 DB save
+
+
+13. Restore TR069 and scheduled reporting functions (the servers in most telecom regions are the same)
+sendcmd 1 DB p MgtServer # Check the current telecom remote control
+sendcmd 1 DB set MgtServer 0 URL http://devacs.edatahome.com:9090/ACS-server/ACS
+sendcmd 1 DB set MgtServer 0 Tr069Enable 1
+sendcmd 1 DB set MgtServer 0 PeriodicInformEnable 1
+sendcmd 1 DB save
+
+
+
+14. Modify the super user name and password:
+sendcmd 1 DB set DevAuthInfo 0 User telecomadmin (new username)
+sendcmd 1 DB set DevAuthInfo 0 Pass nE7jA%5m (new password)
+sendcmd 1 DB save
+
+
+15. Ordinary user privileges are upgraded to admin: (After this operation, the user can directly enter the super user page after logging in.)
+sendcmd 1 DB set DevAuthInfo 1 Level 1
+sendcmd 1 DB save
+
+
+16. Restoration of ordinary user privilege reduction
+sendcmd 1 DB set DevAuthInfo 1 Level 2
+sendcmd 1 DB save
+
+
+17. Hijack ITMS registration (showing registered):
+sendcmd 1 DB set PDTCTUSERINFO 0 Status 0
+sendcmd 1 DB set PDTCTUSERINFO 0 Result 1
+sendcmd 1 DB save
+
+18. Registration jump repair
+sendcmd 1 DB set PDTCTUSERINFO 0 Status 0
+sendcmd 1 DB set PDTCTUSERINFO 0 Result 1
+sendcmd 1 DB set PDTCTUSERINFO 0 tForcePushFlg 0
+sendcmd 1 DB save
+
+19. Modify user restrictions: (Recommended)
+sendcmd 1 DB p CltLmt
+sendcmd 1 DB set CltLmt 8 Max 255 (change the maximum number of users to 200, which can be changed to other numbers, and the maximum number does not exceed 255)
+sendcmd 1 DB set CltLmt 8 Enable 0
+sendcmd 1 DB save
+
+20. Modify the connection limit: (Recommended)
+sendcmd 1 DB p FWBase //View the connection number setting information
+sendcmd 1 DB set FWBase 0 FwConnMaxEnable 0 //Disable the connection limit
+sendcmd 1 DB set FWBase 0 FwConntrackMax 65535 //Set the maximum number of connections to 65535 (default 4000)
+sendcmd 1 DB set FWBase 0 ConntrackMax 65535 //Set the maximum number of connections for a single user to 65535 (default 3000)
+sendcmd 1 DB save //Save settings
+
+
+21. Initialize super secret
+sendcmd 1 DB set DevAuthInfo 0 Pass admin
+sendcmd 1 DB save
+
+
+22. Modify parameter command
+1. Modify the MAC address of the optical modem (XEPON modification)
+setmac 1 32769 old optical modem MAC address (format XX:XX:XX:XX:XX)
+
+
+23. Modify the EPON SN of the optical modem (XEPON modification)
+setmac 1 2182 old optical modem EPON SN
+
+24. Modify the optical modem device identification number
+setmac 1 768 D8312C (first 6 of the device identification number)         
+setmac 1 512 3B852D8312CE9D065 (17 after the device identification number)      
+sendcmd 1 DB save
+
+
+25. Restore factory settings
+sendcmd 1 DB rreset
+
+
+
+26. View device overview
+sendcmd 1 DB p DevInfo
+
+
+
+27. Plug-in (According to netizens, this command will cause some configurations to be lost, so operate with caution!)
+upgradetest sdefconf 0 plugin stopped
+The upgradetest sdefconf 234 plugin runs.
+
+
+
+28. Modify MAC address
+setmac 1 32769 11:22:33:44:55:66 (MAC address is modified by yourself)
+setmac 1 256 11:22:33:44:55:66
+setmac 1 257 11:22:33:44:55:6a
+setmac 1 258 11:22:33:44:55:6b
+setmac 1 259 11:22:33:44:55:6c
+setmac 1 260 11:22:33:44:55:6d
+setmac 1 261 11:22:33:44:55:6e
+setmac 1 262 11:22:33:44:55:6f
+setmac 1 263 11:22:33:44:55:67
+sendcmd 1 DB save
+
+
+
+
+29. Modify the device SN
+setmac 1 2182 ZTE12345678
+sendcmd 1 DB save
+
+
+
+30. The first 6 digits of the equipment identification
+setmac 1 768 689FF0
+sendcmd 1 DB save
+
+
+
+31. Last 17 digits of the device ID
+setmac 1 512 39841689FF03D6F26
+sendcmd 1 DB save
+
+
+
+32. Region Switching
+cat /userconfig/flag_type
+Use the upgradetest sdefconf “three-digit region code”> command to change the optical modem region
+
+
+Switch to default version
+upgradetest sdefconf 0
+sendcmd 1 DB rreset
+
+Switch to Jiangsu version
+upgradetest sdefconf 200
+sendcmd 1 DB rreset
+
+Switch to Xinjiang version
+upgradetest sdefconf 201
+sendcmd 1 DB rreset
+
+Switch to Hainan version
+upgradetest sdefconf 202
+sendcmd 1 DB rreset
+
+Switch to Tianjin version
+upgradetest sdefconf 203
+sendcmd 1 DB rreset
+
+Switch to Anhui version
+upgradetest sdefconf 204
+sendcmd 1 DB rreset
+
+Switch to Shanghai version
+upgradetest sdefconf 205
+sendcmd 1 DB rreset
+
+Switch to Chongqing version
+upgradetest sdefconf 206
+sendcmd 1 DB rreset
+
+Switch to Beijing version
+upgradetest sdefconf 207
+sendcmd 1 DB rreset
+
+Switch to Sichuan version
+upgradetest sdefconf 208
+sendcmd 1 DB rreset
+
+Switch to Shandong version
+upgradetest sdefconf 209
+sendcmd 1 DB rreset
+
+Switch to Guangdong version
+upgradetest sdefconf 210
+sendcmd 1 DB rreset
+
+Switch to Hubei version
+upgradetest sdefconf 211
+sendcmd 1 DB rreset
+
+Switch to Fujian version
+upgradetest sdefconf 212
+sendcmd 1 DB rreset
+
+Switch to Suzhou version
+upgradetest sdefconf 213
+sendcmd 1 DB rreset
+
+Switch to Zhejiang version
+upgradetest sdefconf 214
+sendcmd 1 DB rreset
+
+Switch to Shaanxi version
+upgradetest sdefconf 215
+sendcmd 1 DB rreset
+
+Switch to Hunan version
+upgradetest sdefconf 216
+sendcmd 1 DB rreset
+
+Switch to Yunnan version
+upgradetest sdefconf 217
+sendcmd 1 DB rreset
+
+Switch to Tibetan version
+upgradetest sdefconf 218
+sendcmd 1 DB rreset
+
+Switch to Heilongjiang version
+upgradetest sdefconf 219
+sendcmd 1 DB rreset
+
+Switch to Guizhou version
+upgradetest sdefconf 220
+sendcmd 1 DB rreset
+
+Switch to Shanxi version
+upgradetest sdefconf 221
+sendcmd 1 DB rreset
+
+Switch to Hebei version
+upgradetest sdefconf 222
+sendcmd 1 DB rreset
+
+Switch to Ningxia version
+upgradetest sdefconf 223
+sendcmd 1 DB rreset
+
+Switch to Guangxi version
+upgradetest sdefconf 224
+sendcmd 1 DB rreset
+
+Switch to Jiangxi version
+upgradetest sdefconf 225
+sendcmd 1 DB rreset
+
+Switch to Gansu version
+upgradetest sdefconf 226
+sendcmd 1 DB rreset
+
+Switch to Qinghai version
+upgradetest sdefconf 227
+sendcmd 1 DB rreset
+
+Switch to Liaoning version
+upgradetest sdefconf 229
+sendcmd 1 DB rreset
+
+Switch to Jilin version
+upgradetest sdefconf 230
+sendcmd 1 DB rreset
+
+Switch to Inner Mongolia version
+upgradetest sdefconf 231
+sendcmd 1 DB rreset
+
+Switch to Henan version
+upgradetest sdefconf 232
+sendcmd 1 DB rreset
+
+
+Login with super secret
+CMCCAdmin
+aDm8H%MdA
+—Open a permanent telnet password Zte521
+
+sendcmd 1 DB p TelnetCfg
+
+sendcmd 1 DB set TelnetCfg 0 Lan_Enable 1
+
+sendcmd 1 DB set TelnetCfg 0 TS_UName root
+
+sendcmd 1 DB set TelnetCfg 0 TSLan_UName root
+
+sendcmd 1 DB set TelnetCfg 0 TS_UPwd Zte521  
+
+sendcmd 1 DB set TelnetCfg 0 TSLan_UPwd Zte521
+
+sendcmd 1 DB set TelnetCfg 0 Max_Con_Num 99
+
+sendcmd 1 DB set TelnetCfg 0 ExitTime 999999
+
+sendcmd 1 DB set TelnetCfg 0 InitSecLvl 3
+
+sendcmd 1 DB set TelnetCfg 0 CloseServerTime 9999999
+
+sendcmd 1 DB set TelnetCfg 0 Lan_EnableAfterOlt 1
+
+sendcmd 1 DB save
+
+killall telnetd
+
+
+Open tftpd, log in to the optical modem, and enter:
+
+tftp -p -l userconfig/cfg/db_user_cfg.xml -r db_user_cfg.xml 192.168.1.2
+
+Decryption configuration file: Open the ZTE decryption folder, hold down the Shit key in a blank space, right-click, and select Open terminal on this page.
+
+ztecfg.exe -d AESCBC -i db_user_cfg.xml -o user.cfg
+
+
+—Backup the mtd0 partition–
+
+dd if=/dev/mtd0 of=/mnt/[USB directory name]/f7607p.bin
+
+or
+
+cat /dev/mtd0 > /mnt/usb2_1/f7610M.bin
+
+
+
+— Remove Wi-Fi prefix —
+
+sendcmd 1 DB set WLANCfg 0 ESSIDPrefix (set the 2.4G ssid prefix to empty)
+
+sendcmd 1 DB set WLANCfg 4 ESSIDPrefix (set the 5G ssid prefix to empty)
+
+sendcmd 1 DB save
+
+
+
+—Switch Region (Province)—
+
+cat /etc/init.d/regioncode View region
+
+upgradetest sdefconf 406 Chongqing
+
+
+
+—Modify Super Secret—
+
+sendcmd 1 DB set DevAuthInfo 0 User xxxxxxxx (change the super user name)
+
+sendcmd 1 DB set DevAuthInfo 0 Pass xxxxxxxx (change the super user password)
+
+
+
+—View system parameters—
+
+setmac show2
+
+
+
+— Modification of ponmac —
+
+setmac 1 32769 MAC address
+
+
+
+—Remove Telecom Remote Control—
+
+sendcmd 1 DB p MgtServer (check the current telecom remote control)
+
+sendcmd 1 DB set MgtServer 0 URL http://127.0.0.1 Change the server URL
+
+sendcmd 1 DB set MgtServer 0 Tr069Enable 0 Disable TR069 remote control
+
+sendcmd 1 DB save
+
+
+
+— Turn off the downstream GPON optical port and WiFi —
+
+ip link set mini-olt down
+
+rmmod optical
+
+rmmod mtlk
+
+rmmod mtlkroot
+
+
+
+—Manually spoofing ITMS registration results—
+
+sendcmd 1 DB set PDTCTUSERINFO 0 Status 0
+
+sendcmd 1 DB set PDTCTUSERINFO 0 Result 1
+
+sendcmd 1 DB save
+
+
+
+—View hardware configuration information—
+
+cat /proc/capability/boardinfo
+Initialize Super Dense
+sendcmd 1 DB set DevAuthInfo 0 Pass admin
+sendcmd 1 DB save
+
+Ordinary user privilege escalation
+sendcmd 1 DB set DevAuthInfo 1 Level 1
+sendcmd 1 DB save
+
+
+View configuration information
+sendcmd 1 DB p WANCPPP
+sendcmd 1 DB p VoIPSIPLine
+sendcmd 1 DB p VoIPSIPServer
+
+
+Remove user restrictions
+sendcmd 1 DB set CltLmt 8 Enable 0
+sendcmd 1 DB save
+
+
+Deleting Remote Control
+sendcmd 1 DB delr WANC 0
+sendcmd 1 DB delr MgtServer
+sendcmd 1 DB delr DDNSClient
+sendcmd 1 DB save
+
+
+Registration jump fix
+sendcmd 1 DB set PDTCTUSERINFO 0 Status 0
+sendcmd 1 DB set PDTCTUSERINFO 0 Result 1
+sendcmd 1 DB set PDTCTUSERINFO 0 tForcePushFlg 0
+sendcmd 1 DB save
+
+
+Restore factory settings
+sendcmd 1 DB rreset
+
+
+View Equipment Overview
+sendcmd 1 DB p DevInfo
+
+
+View device information
+setmac show
+
+
+Modify MAC Address
+setmac 1 32769 11:22:33:44:55:66
+setmac 1 256 11:22:33:44:55:66
+setmac 1 257 11:22:33:44:55:6a
+setmac 1 258 11:22:33:44:55:6b
+setmac 1 259 11:22:33:44:55:6c
+setmac 1 260 11:22:33:44:55:6d
+setmac 1 261 11:22:33:44:55:6e
+setmac 1 262 11:22:33:44:55:6f
+setmac 1 263 11:22:33:44:55:67
+sendcmd 1 DB save
+
+
+Modify the device SN
+setmac 1 2182 ZTE12345678
+sendcmd 1 DB save
+
+
+The first 6 digits of the device identification
+setmac 1 768 689FF0
+sendcmd 1 DB save
+
+
+The last 17 digits of the device ID
+setmac 1 512 39841689FF03D6F26
+sendcmd 1 DB save
+

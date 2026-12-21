@@ -1,0 +1,114 @@
+=== cat /proc/mtd ===
+cat /proc/mtd; echo __M''K__
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "Whole flash"
+mtd1: 00100000 00020000 "Bootloader"
+mtd2: 00100000 00020000 "tag"
+mtd3: 00100000 00020000 "wifi"
+mtd4: 00200000 00020000 "usercfg"
+mtd5: 00200000 00020000 "defcfg"
+mtd6: 01e00000 00020000 "kernel1"
+mtd7: 00360000 00020000 "kernel2"
+mtd8: 01040000 00020000 "rootfs"
+mtd9: 00500000 00020000 "cuInformbin"
+mtd10: 00100000 00020000 "cuInformconf"
+mtd11: 00200000 00020000 "other"
+
+=== for i in 0 1 2 3 4 5 6 7 8 9 10 11; do echo -n "mtd$i off="; cat /sys/class/mtd/mtd$i/offset; echo -n " size="; cat /sys/class/mtd/mtd$i/size; echo -n " name="; cat /sys/class/mtd/mtd$i/name; done ===
+for i in 0 1 2 3 4 5 6 7 8 9 10 11; do echo -n "mtd$i off="; cat /sys/class/
+mtd/mtd$i/offset; echo -n " size="; cat /sys/class/mtd/mtd$i/size; echo -n " nam
+e="; cat /sys/class/mtd/mtd$i/name; done; echo __M''K__
+mtd0 off=0
+ size=134217728
+ name=Whole flash
+mtd1 off=0
+ size=1048576
+ name=Bootloader
+mtd2 off=1048576
+ size=1048576
+ name=tag
+mtd3 off=2097152
+ size=1048576
+ name=wifi
+mtd4 off=3145728
+ size=2097152
+ name=usercfg
+mtd5 off=5242880
+ size=2097152
+ name=defcfg
+mtd6 off=7340032
+ size=31457280
+ name=kernel1
+mtd7 off=38797312
+ size=3538944
+ name=kernel2
+mtd8 off=42336256
+ size=17039360
+ name=rootfs
+mtd9 off=116391936
+ size=5242880
+ name=cuInformbin
+mtd10 off=126877696
+ size=1048576
+ name=cuInformconf
+mtd11 off=70254592
+ size=2097152
+ name=other
+
+=== cat /proc/cmdline ===
+cat /proc/cmdline; echo __M''K__
+console=ttyAMA0,115200n8 root=/dev/mtdblock8 ro rootfstype=jffs2 mem=256M; U-Boot V1.0.0 20240402171333 0x2500000 0x1 0xaf 0x00
+
+=== cat /proc/mounts ===
+cat /proc/mounts; echo __M''K__
+/dev/root / jffs2 ro,relatime 0 0
+proc /proc proc rw,relatime 0 0
+tmpfs /var tmpfs rw,relatime,size=35840k 0 0
+tmpfs /tmp tmpfs rw,relatime,size=20480k 0 0
+tmpfs /tracelog tmpfs rw,relatime,size=2048k 0 0
+sysfs /sys sysfs rw,relatime 0 0
+debugfs /sys/kernel/debug debugfs rw,relatime 0 0
+tmpfs /mnt tmpfs rw,relatime,size=16k 0 0
+/dev/mtdblock3 /wlan jffs2 rw,relatime 0 0
+/dev/mtdblock4 /usercfg jffs2 rw,relatime 0 0
+/dev/mtdblock5 /defcfg jffs2 rw,relatime 0 0
+/dev/mtdblock9 /CuInform/bin jffs2 rw,relatime 0 0
+/dev/mtdblock10 /CuInform/conf jffs2 rw,relatime 0 0
+tmpfs /CuInform/tmp tmpfs rw,relatime,size=5120k 0 0
+
+=== cat /proc/zte/verinfo/versionstates ===
+cat /proc/zte/verinfo/versionstates; echo __M''K__
+=========================Version Information=========================
+curverBootStartPhyAddr: 0x02500000
+currentverphyaddr: 0x02500000
+curverheaderaddr: 0x038a0000
+curverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000001
+curverIsBad: 0x00000000
+curverheader_lowstart: 0x00700000
+curverheader_lowendstart: 0x02500000
+curverheader_highstart: 0x02500000
+curverheader_highendStart: 0x04300000
+curversignsize: 0x00000000
+curFirmwareForm: 0x00000001
+curFirmwareType: 0x00000000
+curUpgradeKey1: 0x00000239
+curUpgradeKey2: 0x0000002d
+backverphyaddr: 0x00700000
+backverheaderaddr: 0x01aa0000
+backverSerialNumber: 0x00000003
+IsCurrentVersion: 0x00000000
+backverIsBad: 0x00000001
+maxversionum: 0x00000003
+=====================================================================
+
+=== ls -la /usercfg/ 2>&1 | head -30 ===
+ls -la /usercfg/ 2>&1 | head -30; echo __M''K__
+/bin/sh: head: not found
+
+=== cat /sys/class/mtd/mtd8/erasesize; cat /sys/class/mtd/mtd8/writesize 2>/dev/null ===
+cat /sys/class/mtd/mtd8/erasesize; cat /sys/class/mtd/mtd8/writesize 2>/dev/
+null; echo __M''K__
+131072
+2048
+

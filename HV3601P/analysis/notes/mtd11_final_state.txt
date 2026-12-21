@@ -1,0 +1,78 @@
+=== grep other /proc/mtd ===
+grep other /proc/mtd; echo __M''K__
+mtd11: 02c00000 00020000 "other"
+
+=== df -k /mnt/other ===
+df -k /mnt/other; echo __M''K__
+Filesystem           1024-blocks    Used Available Use% Mounted on
+/dev/mtdblock11          45056      1296     43760   3% /mnt/other
+
+=== ls -l /mnt/other ===
+ls -l /mnt/other; echo __M''K__
+-rw-r--r--    1 root     root           875 Jan  1 00:02 README.txt
+
+=== mount | grep other ===
+mount | grep other; echo __M''K__
+/dev/mtdblock11 on /mnt/other type jffs2 (rw,relatime)
+
+=== ls -l /usercfg/boot.sh /usercfg/mtd11_patch.elf ===
+ls -l /usercfg/boot.sh /usercfg/mtd11_patch.elf; echo __M''K__
+-rwxr-xr-x    1 root     root           897 Jan  1 00:11 /usercfg/boot.sh
+-rwxr-xr-x    1 root     root           741 Jan  1 00:03 /usercfg/mtd11_patch.elf
+
+=== cat /usercfg/boot.sh ===
+cat /usercfg/boot.sh; echo __M''K__
+#!/bin/sh
+# /usercfg/boot.sh - hook chay MOT LAN moi boot (tu /etc/inittab)
+# Mo rong partition 'other' (mtd11) 2MB -> 44MB bang cach sua mtd_info.size
+# trong RAM; khong dong vao flash. Reboot = tu dong hoan nguyen.
+LOG=/usercfg/boot.log
+log(){ echo "$*" >> "$LOG"; }
+
+log "=== boot hook $(date) ==="
+log "uptime: $(cat /proc/uptime)"
+log "id: $(id)"
+
+# ELF tu do mtd_idr -> slot[11] -> mtd_info.size, chi ghi khi dang la 0x200000.
+# rc=0 OK | 1 open | 2/3/4 doc | 5 size la (bo qua) | 6 write loi
+cp /usercfg/mtd11_patch.elf /tmp/mtd11_patch.elf 2>/dev/null
+chmod 755 /tmp/mtd11_patch.elf 2>/dev/null
+/tmp/mtd11_patch.elf
+RC=$?
+log "mtd11_patch rc=$RC"
+log "proc/mtd: $(grep other /proc/mtd)"
+
+mkdir -p /mnt/other
+if mount -t jffs2 /dev/mtdblock11 /mnt/other >> "$LOG" 2>&1; then
+    log "mount /mnt/other OK"
+    log "$(df -k /mnt/other)"
+else
+    log "mount /mnt/other FAILED rc=$?"
+fi
+exit 0
+
+=== grep -A4 'mtd11_patch rc=0' /usercfg/boot.log ===
+grep -A4 'mtd11_patch rc=0' /usercfg/boot.log; echo __M''K__
+mtd11_patch rc=0
+proc/mtd: mtd11: 02c00000 00020000 "other"
+mount /mnt/other OK
+Filesystem           1024-blocks    Used Available Use% Mounted on
+/dev/mtdblock11          45056      4748     40308  11% /mnt/other
+--
+mtd11_patch rc=0
+proc/mtd: mtd11: 02c00000 00020000 "other"
+mount /mnt/other OK
+Filesystem           1024-blocks    Used Available Use% Mounted on
+/dev/mtdblock11          45056     15092     29964  33% /mnt/other
+--
+mtd11_patch rc=0
+proc/mtd: mtd11: 02c00000 00020000 "other"
+mount /mnt/other OK
+Filesystem           1024-blocks    Used Available Use% Mounted on
+/dev/mtdblock11          45056     39196      5860  87% /mnt/other
+--
+mtd11_patch rc=0
+proc/mtd: mtd11: 02c00000 00020000 "other"
+mount /mnt/other OK
+Filesystem           1024-blocks    Used Available Use% Mounted on
+/dev/mtdblock11          45056      1296     43760   3% /mnt/other

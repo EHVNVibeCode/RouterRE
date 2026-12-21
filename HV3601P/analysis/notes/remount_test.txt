@@ -1,0 +1,29 @@
+===CMD mount -o remount,ro /wlan; echo RC1=$?; mount | grep /wlan; touch /wlan/.t 2>&1; echo T1=$?; rm -f /wlan/.t===
+mount -o remount,ro /wlan; echo RC1=$?; mount | grep /wlan; touch /wlan/.t 2
+>&1; echo T1=$?; rm -f /wlan/.t; echo __M''K__
+RC1=0
+/dev/mtdblock3 on /wlan type jffs2 (rw,relatime)
+T1=0
+__MK__
+/ # 
+===CMD mount -o remount,rw /wlan; echo RC2=$?; mount | grep /wlan; touch /wlan/.t 2>&1; echo T2=$?; ls -l /wlan/.t 2>&1; sync; rm -f /wlan/.t===
+mount -o remount,rw /wlan; echo RC2=$?; mount | grep /wlan; touch /wlan/.t 2
+>&1; echo T2=$?; ls -l /wlan/.t 2>&1; sync; rm -f /wlan/.t; echo __M''K__
+RC2=0
+/dev/mtdblock3 on /wlan type jffs2 (rw,relatime)
+T2=0
+-rw-r--r--    1 root     root             0 Jan  1 01:09 /wlan/.t
+__MK__
+/ # 
+===CMD mount | grep /wlan===
+mount | grep /wlan; echo __M''K__
+/dev/mtdblock3 on /wlan type jffs2 (rw,relatime)
+__MK__
+/ # 
+===CMD mount -o remount,rw / ; echo RC3=$?; cat /proc/mounts | grep ' / '===
+mount -o remount,rw / ; echo RC3=$?; cat /proc/mounts | grep ' / '; echo __M
+''K__
+RC3=0
+/dev/root / jffs2 ro,relatime 0 0
+__MK__
+/ # 

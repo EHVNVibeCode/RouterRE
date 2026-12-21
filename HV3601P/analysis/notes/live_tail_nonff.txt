@@ -1,0 +1,48 @@
+===CMD echo -n "PAGE 0x103c000 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103c000 -n 2048 /dev/mtd8 | grep -vc "^ff$"===
+echo -n "PAGE 0x103c000 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103c000 -
+n 2048 /dev/mtd8 | grep -vc "^ff$"; echo __M''K__
+PAGE 0x103c000 nonff=756
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103c800 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103c800 -n 2048 /dev/mtd8 | grep -vc "^ff$"===
+echo -n "PAGE 0x103c800 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103c800 -
+n 2048 /dev/mtd8 | grep -vc "^ff$"; echo __M''K__
+PAGE 0x103c800 nonff=191
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103d000 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103d000 -n 2048 /dev/mtd8 | grep -vc "^ff$"===
+echo -n "PAGE 0x103d000 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103d000 -
+n 2048 /dev/mtd8 | grep -vc "^ff$"; echo __M''K__
+PAGE 0x103d000 nonff=2048
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103d800 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103d800 -n 2048 /dev/mtd8 | grep -vc "^ff$"===
+echo -n "PAGE 0x103d800 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103d800 -
+n 2048 /dev/mtd8 | grep -vc "^ff$"; echo __M''K__
+PAGE 0x103d800 nonff=0
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103e000 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103e000 -n 2048 /dev/mtd8 | grep -vc "^ff$"===
+echo -n "PAGE 0x103e000 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103e000 -
+n 2048 /dev/mtd8 | grep -vc "^ff$"; echo __M''K__
+PAGE 0x103e000 nonff=2048
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103e800 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103e800 -n 2048 /dev/mtd8 | grep -vc "^ff$"===
+echo -n "PAGE 0x103e800 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103e800 -
+n 2048 /dev/mtd8 | grep -vc "^ff$"; echo __M''K__
+PAGE 0x103e800 nonff=0
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103f000 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103f000 -n 2048 /dev/mtd8 | grep -vc "^ff$"===
+echo -n "PAGE 0x103f000 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103f000 -
+n 2048 /dev/mtd8 | grep -vc "^ff$"; echo __M''K__
+PAGE 0x103f000 nonff=0
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103f800 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103f800 -n 2048 /dev/mtd8 | grep -vc "^ff$"===
+echo -n "PAGE 0x103f800 nonff="; hexdump -v -e '1/1 "%02x\n"' -s 0x103f800 -
+n 2048 /dev/mtd8 | grep -vc "^ff$"; echo __M''K__
+PAGE 0x103f800 nonff=16
+__MK__
+/ # 

@@ -1,0 +1,33 @@
+=== hexdump -s 0xc0696ddc -n 32 -v -e '1/1 "%02x"' /dev/kmem; echo RC=$?; echo ---A
+hexdump -s 0xc0696ddc -n 32 -v -e '1/1 "%02x"' /dev/kmem; echo RC=$?; echo -
+--A; echo __M''K__
+hexdump: number 0xc0696ddc is not in 0..2147483647 range
+RC=1
+---A
+
+=== hexdump -s 0x40696ddc -n 32 -v -e '1/1 "%02x"' /dev/mem; echo RC=$?; echo ---B
+hexdump -s 0x40696ddc -n 32 -v -e '1/1 "%02x"' /dev/mem; echo RC=$?; echo --
+-B; echo __M''K__
+cccccccc55555555aaaaaaaa1111111156312e302e3000000000000000000000RC=0
+---B
+
+=== devmem2 0x40696DDC w; echo RC=$?; echo ---C
+devmem2 0x40696DDC w; echo RC=$?; echo ---C; echo __M''K__
+Memory mapped at address 0xb6fe5000.
+Value at address 0x40696DDC (0xb6fe5ddc): 0xCCCCCCCC
+RC=0
+---C
+
+=== hexdump -s 0x40008000 -n 16 -v -e '1/1 "%02x"' /dev/mem; echo RC=$?; echo ---D
+hexdump -s 0x40008000 -n 16 -v -e '1/1 "%02x"' /dev/mem; echo RC=$?; echo --
+-D; echo __M''K__
+b62900eb00900fe11a9029e21f0019e3RC=0
+---D
+
+=== cat /proc/sys/kernel/kptr_restrict; cat /proc/sys/kernel/dmesg_restrict 2>/dev/null; echo ---E
+cat /proc/sys/kernel/kptr_restrict; cat /proc/sys/kernel/dmesg_restrict 2>/d
+ev/null; echo ---E; echo __M''K__
+0
+0
+---E
+

@@ -1,0 +1,46 @@
+== baseline mtd0 @0x4400000 ==
+  mtd0  : ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  mtd11 : ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+
+== test 1: write 2048B pattern via /dev/mtd0 (no erase) @0x4400000 ==
+  [write-only] pushed 6 chunks, elf=2312 B
+    chmod 755 /tmp/w0a; /tmp/w0a; echo WRET=$?; echo __M''K__
+    WRET=0
+  mtd0  : 5a 7f a4 c9 ee 13 38 5d 82 a7 cc f1 16 3b 60 85 aa cf f4 19 3e 63 88 ad d2 f7 1c 41 66 8b b0 d5 fa 1f 44 69 8e b3 d8 fd 22 47 6c 91 b6 db 00 25 4a 6f 94 b9 de 03 28 4d 72 97 bc e1 06 2b 50 75
+  mtd11 : 5a 7f a4 c9 ee 13 38 5d 82 a7 cc f1 16 3b 60 85 aa cf f4 19 3e 63 88 ad d2 f7 1c 41 66 8b b0 d5 fa 1f 44 69 8e b3 d8 fd 22 47 6c 91 b6 db 00 25 4a 6f 94 b9 de 03 28 4d 72 97 bc e1 06 2b 50 75
+  mtd0 match  : True
+  mtd11 match : True
+  mtd11==mtd0 : True
+
+== test 2: MEMERASE 0x20000 via /dev/mtd0 @0x4400000 ==
+  [erase-only] pushed 1 chunks, elf=244 B
+    chmod 755 /tmp/e0a; /tmp/e0a; echo WRET=$?; echo __M''K__
+    WRET=0
+  mtd0  : ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  mtd11 : ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  erased (mtd0 all FF): True
+  erased (mtd11 all FF): True
+
+== test 3: MEMERASE + write 2048B via /dev/mtd0 @0x4400000 ==
+  [erase+write] pushed 6 chunks, elf=2348 B
+    chmod 755 /tmp/ew0a; /tmp/ew0a; echo WRET=$?; echo __M''K__
+    WRET=0
+  mtd0  : 5a 7f a4 c9 ee 13 38 5d 82 a7 cc f1 16 3b 60 85 aa cf f4 19 3e 63 88 ad d2 f7 1c 41 66 8b b0 d5 fa 1f 44 69 8e b3 d8 fd 22 47 6c 91 b6 db 00 25 4a 6f 94 b9 de 03 28 4d 72 97 bc e1 06 2b 50 75
+  mtd11 : 5a 7f a4 c9 ee 13 38 5d 82 a7 cc f1 16 3b 60 85 aa cf f4 19 3e 63 88 ad d2 f7 1c 41 66 8b b0 d5 fa 1f 44 69 8e b3 d8 fd 22 47 6c 91 b6 db 00 25 4a 6f 94 b9 de 03 28 4d 72 97 bc e1 06 2b 50 75
+  mtd0 match  : True
+  mtd11 match : True
+  mtd11==mtd0 : True
+
+== test 4: kiem tra ciphertext block129 tren thiet bi ==
+  read 131072 bytes from mtd0 @0x1A80000 -> device_block129_cipher.bin
+  sha256 7ff5803c1a5d75c6c9ccdea60885d9d082e99e544965962e084632c474f4a76b
+  local AES(orig block129) sha 7ff5803c1a5d75c6c9ccdea60885d9d082e99e544965962e084632c474f4a76b
+  local AES(patch block129) sha 964a7303aa6e54f18b349f7eca93099eadbd672f8acd7ec88e52739f64d347db
+  device == AES(orig) : True
+  device == AES(patch): False
+  so byte device khac AES(orig): 0
+
+  read /dev/mtd8 @0x1020000 (plaintext) ...
+  mtd8 : 85 19 02 e0 3a 03 00 00 eb 92 51 11 cb 05 00 00 ef 00 00 00 ed 81 00 00 00 00 00 00 ea f3 12 00 6a 56 c4 66 6a 56 c4 66 6a 56 c4 66 d5 a9 0e 00 f6 02 00 00 2b 06 00 00 06 00 00 00 67 d7 40 83
+  == orig plaintext block129[:64] : True
+  == patch plaintext block129[:64]: True

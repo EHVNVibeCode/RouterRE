@@ -1,0 +1,180 @@
+c0455c70  push     {r3, r4, r5, lr}
+c0455c74  movw     r4, #0x6120
+c0455c78  movt     r4, #0xc069
+c0455c7c  movw     r1, #0x544
+c0455c80  mov      r5, r0
+c0455c84  bl       #0xc01806c0
+c0455c88  ldr      r1, [r4, #0x4c]
+c0455c8c  movw     r0, #0x8d94
+c0455c90  movt     r0, #0xc056
+c0455c94  strb     r1, [r5, #8]
+c0455c98  uxtb     r1, r1
+c0455c9c  bl       #0xc0456430
+c0455ca0  ldr      r3, [r4, #0x58]
+c0455ca4  movw     r0, #0x8dc0
+c0455ca8  movt     r0, #0xc056
+c0455cac  strb     r3, [r5, #9]
+c0455cb0  ldr      r1, [r4, #0x58]
+c0455cb4  bl       #0xc0456430
+c0455cb8  movw     r0, #0x8ddc
+c0455cbc  ldr      r1, [r4, #0x70]
+c0455cc0  movt     r0, #0xc056
+c0455cc4  bl       #0xc0456430
+c0455cc8  ldr      r3, [r4, #0x70]
+c0455ccc  add      r1, r4, #0x128
+c0455cd0  add      r0, r5, #0xfc
+c0455cd4  movw     r2, #0x448
+c0455cd8  str      r3, [r5, #0xc]
+c0455cdc  ldr      r3, [r4, #0x60]
+c0455ce0  strb     r3, [r5, #0x13]
+c0455ce4  ldr      r3, [r4, #0x88]
+c0455ce8  str      r3, [r5, #0x34]
+c0455cec  ldr      r3, [r4, #0x78]
+c0455cf0  strb     r3, [r5, #0x3b]
+c0455cf4  bl       #0xc017ff60
+c0455cf8  movw     r3, #0x8e0c
+c0455cfc  movt     r3, #0xc056
+c0455d00  add      r2, r5, #0xac
+c0455d04  ldr      r0, [r3]
+c0455d08  ldrh     ip, [r3, #4]
+c0455d0c  mov      r1, r2
+c0455d10  ldrb     r3, [r3, #6]
+c0455d14  str      r0, [r5, #0xac]
+c0455d18  movw     r0, #0x8e14
+c0455d1c  strh     ip, [r5, #0xb0]
+c0455d20  movt     r0, #0xc056
+c0455d24  strb     r3, [r5, #0xb2]
+c0455d28  bl       #0xc0456430
+c0455d2c  add      r1, r4, #0x2c
+c0455d30  add      r0, r5, #0xcc
+c0455d34  bl       #0xc0186d40
+c0455d38  mov      r0, #0
+c0455d3c  pop      {r3, r4, r5, pc}
+c0455d40  push     {r3, r4, r5, r6, r7, lr}
+c0455d44  mov      r4, r0
+c0455d48  bl       #0xc000db98
+c0455d4c  movw     r2, #0x554
+c0455d50  mov      r5, r0
+c0455d54  mov      r0, r4
+c0455d58  mov      r1, r5
+c0455d5c  bl       #0xc017ff60
+c0455d60  movw     r0, #0x8e28
+c0455d64  mov      r2, r5
+c0455d68  movw     r1, #0x554
+c0455d6c  movt     r0, #0xc056
+c0455d70  bl       #0xc0456430
+c0455d74  movw     r0, #0x8e54
+c0455d78  ldr      r1, [r4]
+c0455d7c  movt     r0, #0xc056
+c0455d80  bl       #0xc0456430
+c0455d84  movw     r0, #0x8e74
+c0455d88  ldr      r1, [r4, #4]
+c0455d8c  movt     r0, #0xc056
+c0455d90  bl       #0xc0456430
+c0455d94  movw     r0, #0x8e94
+c0455d98  ldr      r1, [r4, #8]
+c0455d9c  movt     r0, #0xc056
+c0455da0  bl       #0xc0456430
+c0455da4  movw     r0, #0x8eb4
+c0455da8  ldr      r1, [r4, #0xc]
+c0455dac  movt     r0, #0xc056
+c0455db0  bl       #0xc0456430
+c0455db4  movw     r0, #0x8ed4
+c0455db8  ldr      r1, [r4, #0x30]
+c0455dbc  movt     r0, #0xc056
+c0455dc0  bl       #0xc0456430
+c0455dc4  movw     r0, #0x8ee8
+c0455dc8  ldr      r1, [r4, #0x34]
+c0455dcc  movt     r0, #0xc056
+c0455dd0  bl       #0xc0456430
+c0455dd4  movw     r0, #0x8f00
+c0455dd8  ldr      r1, [r4, #0x38]
+c0455ddc  movt     r0, #0xc056
+c0455de0  bl       #0xc0456430
+c0455de4  movw     r0, #0x8f18
+c0455de8  ldr      r1, [r4, #0x3c]
+c0455dec  movt     r0, #0xc056
+c0455df0  bl       #0xc0456430
+c0455df4  movw     r0, #0x8f34
+c0455df8  ldr      r1, [r4, #0xa0]
+c0455dfc  movt     r0, #0xc056
+c0455e00  bl       #0xc0456430
+c0455e04  movw     r0, #0x8f50
+c0455e08  ldr      r1, [r4, #0x318]
+c0455e0c  movt     r0, #0xc056
+c0455e10  bl       #0xc0456430
+c0455e14  movw     r0, #0x8f68
+c0455e18  ldr      r1, [r4, #0x320]
+c0455e1c  movt     r0, #0xc056
+c0455e20  bl       #0xc0456430
+c0455e24  movw     r0, #0x8f80
+c0455e28  ldr      r1, [r4, #0x130]
+c0455e2c  movt     r0, #0xc056
+c0455e30  bl       #0xc0456430
+c0455e34  movw     r0, #0x8fa8
+c0455e38  ldr      r1, [r4, #0x134]
+c0455e3c  movt     r0, #0xc056
+c0455e40  bl       #0xc0456430
+c0455e44  movw     r0, #0x8fcc
+c0455e48  ldr      r1, [r4, #0x34c]
+c0455e4c  movt     r0, #0xc056
+c0455e50  bl       #0xc0456430
+c0455e54  movw     r0, #0x8ff4
+c0455e58  ldr      r1, [r4, #0x350]
+c0455e5c  movt     r0, #0xc056
+c0455e60  bl       #0xc0456430
+c0455e64  movw     r0, #0x9018
+c0455e68  ldr      r1, [r4, #0x534]
+c0455e6c  movt     r0, #0xc056
+c0455e70  bl       #0xc0456430
+c0455e74  movw     r0, #0x9030
+c0455e78  ldr      r1, [r4, #0x53c]
+c0455e7c  movt     r0, #0xc056
+c0455e80  bl       #0xc0456430
+c0455e84  ldr      r2, [r4]
+c0455e88  movw     r3, #0xcccc
+c0455e8c  movt     r3, #0xcccc
+c0455e90  cmp      r2, r3
+c0455e94  bne      #0xc0455ed4
+c0455e98  ldr      r2, [r4, #4]
+c0455e9c  movw     r3, #0x5555
+c0455ea0  movt     r3, #0x5555
+c0455ea4  cmp      r2, r3
+c0455ea8  bne      #0xc0455ed4
+c0455eac  ldr      r2, [r4, #8]
+c0455eb0  movw     r3, #0xaaaa
+c0455eb4  movt     r3, #0xaaaa
+c0455eb8  cmp      r2, r3
+c0455ebc  bne      #0xc0455ed4
+c0455ec0  ldr      r2, [r4, #0xc]
+c0455ec4  movw     r3, #0x1111
+c0455ec8  movt     r3, #0x1111
+c0455ecc  cmp      r2, r3
+c0455ed0  beq      #0xc0455ee0
+c0455ed4  movw     r0, #0x9048
+c0455ed8  movt     r0, #0xc056
+c0455edc  bl       #0xc0456430
+c0455ee0  movw     r0, #0x9064
+c0455ee4  movt     r0, #0xc056
+c0455ee8  bl       #0xc0456430
+c0455eec  add      ip, r4, #0x550
+c0455ef0  mov      r1, #0
+c0455ef4  add      ip, ip, #4
+c0455ef8  mov      r2, r1
+c0455efc  mov      r3, r4
+c0455f00  ldr      r0, [r4, #0xa0]
+c0455f04  str      r1, [r4, #0xa0]
+c0455f08  ldrb     r1, [r3], #1
+c0455f0c  cmp      r3, ip
+c0455f10  add      r2, r2, r1
+c0455f14  bne      #0xc0455f08
+c0455f18  cmp      r0, r2
+c0455f1c  str      r2, [r4, #0xa0]
+c0455f20  beq      #0xc0455f30
+c0455f24  movw     r0, #0x9080
+c0455f28  movt     r0, #0xc056
+c0455f2c  bl       #0xc0456430
+c0455f30  movw     r0, #0x9098
+c0455f34  movw     r5, #0x6120
+c0455f38  movt     r0, #0xc056
+c0455f3c  movt     r5, #0xc069

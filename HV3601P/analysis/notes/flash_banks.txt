@@ -1,0 +1,27 @@
+== PREFLIGHT ==
+mode: GO (se ghi flash)
+
+== BUILD ELF ==
+  blkA_neutral off=0x01a80000 payload=131072 elf=131372
+
+== PUSH + PULLBACK VERIFY ==
+  push blkA_neutral (131372 bytes) -> /tmp/f_blkA_neutral
+    pullback=131372 match=True sha256=ea929f5d34e4947a6c7a451d6f13c9f9aef91984527f234520f57be39731ecbd (55.9s)
+
+== FLASH ==
+  write blkA_neutral -> /dev/mtd0 @0x01a80000
+chmod 755 /tmp/f_blkA_neutral; sync; /tmp/f_blkA_neutral; echo WRET=$?; sync
+; echo __M''K__
+WRET=0
+    readback=131072 match=True sha256=57ea8443687f1384cce135cb3b27296ad45f8bc4d3abef81a272efef05c3dbe4
+
+== POST: plaintext /dev/mtd8 (bank B rootfs) ==
+  len=131072 match_patched_plain=False sha256=bd09a8677eaccdbe8b19504b7a60139f658a862be19e0adaeef04c9a742622f7
+  node @0x103c308: 85 19 02 e0 bb 00 00 00 ec fd f2 46 eb 01 00 00 02 00 00 00 ed 81 00 00 00 00 00 00 77 00 00 00 3d 50 c4 66 3d 50 c4 66 3d 50 c4 66 00 00 00 00
+  node == patched: True
+
+== POST: header CRC checks ==
+  A @0x48=0x5b3f945d @0x1fc=0x36faff44
+  B @0x48=0x5b3f945d @0x1fc=0x5751d412
+
+ALL FLASH WRITES OK

@@ -1,0 +1,59 @@
+===CMD for i in 1 2 3 4 5 6 7 8 9 10 11; do echo -n "mtd$i flags="; cat /sys/class/mtd/mtd$i/flags; echo -n " ro="; cat /sys/class/mtd/mtd$i/ro 2>/dev/null; echo; done===
+for i in 1 2 3 4 5 6 7 8 9 10 11; do echo -n "mtd$i flags="; cat /sys/class/
+mtd/mtd$i/flags; echo -n " ro="; cat /sys/class/mtd/mtd$i/ro 2>/dev/null; echo; 
+done; echo __M''K__
+mtd1 flags=0x400
+ ro=
+mtd2 flags=0x400
+ ro=
+mtd3 flags=0x400
+ ro=
+mtd4 flags=0x400
+ ro=
+mtd5 flags=0x400
+ ro=
+mtd6 flags=0x400
+ ro=
+mtd7 flags=0x400
+ ro=
+mtd8 flags=0x400
+ ro=
+mtd9 flags=0x400
+ ro=
+mtd10 flags=0x400
+ ro=
+mtd11 flags=0x400
+ ro=
+__MK__
+/ # 
+===CMD cat /proc/mtd===
+cat /proc/mtd; echo __M''K__
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "Whole flash"
+mtd1: 00100000 00020000 "Bootloader"
+mtd2: 00100000 00020000 "tag"
+mtd3: 00100000 00020000 "wifi"
+mtd4: 00200000 00020000 "usercfg"
+mtd5: 00200000 00020000 "defcfg"
+mtd6: 00360000 00020000 "kernel1"
+mtd7: 00360000 00020000 "kernel2"
+mtd8: 01040000 00020000 "rootfs"
+mtd9: 00500000 00020000 "cuInformbin"
+mtd10: 00100000 00020000 "cuInformconf"
+mtd11: 00200000 00020000 "other"
+__MK__
+/ # 
+===CMD mkdir -p /tmp/rw; mount -t jffs2 -o rw /dev/mtdblock8 /tmp/rw 2>&1; echo RC=$?; cat /proc/mounts | grep /tmp/rw; umount /tmp/rw 2>/dev/null; rmdir /tmp/rw===
+mkdir -p /tmp/rw; mount -t jffs2 -o rw /dev/mtdblock8 /tmp/rw 2>&1; echo RC=
+$?; cat /proc/mounts | grep /tmp/rw; umount /tmp/rw 2>/dev/null; rmdir /tmp/rw; 
+echo __M''K__
+RC=0
+/dev/mtdblock8 /tmp/rw jffs2 ro,relatime 0 0
+__MK__
+/ # 
+===CMD cat /proc/kmsg 2>/dev/null | head -c 0; echo KMSG_RC=$?===
+cat /proc/kmsg 2>/dev/null | head -c 0; echo KMSG_RC=$?; echo __M''K__
+/bin/sh: head: not found
+KMSG_RC=127
+__MK__
+/ # 

@@ -1,0 +1,717 @@
+Z"e"
+e%e 
+Z'e(d
+e'e"
+Z+e"
+Messagebox)
+ScrolledText
+ScrolledFrame)
+filedialog
+win32c
+fcntl_dummy
+self
+args
+    
+up_fw_free.py
+fcntlz
+fcntl_dummy.fcntl
+mutable_flags
+     r
+ioctlz
+fcntl_dummy.ioctl
+   r
+flockz
+fcntl_dummy.flock 
+length
+start
+whences
+      r
+lockfz
+fcntl_dummy.lockf!
+__name__
+__module__
+__qualname__
+LOCK_EX
+LOCK_SH
+LOCK_UNr
+I: Thi
+u th
+n 'u)
+Vui l
+ng ch
+nh 'pip install z
+' trong CMD.u
+i Thi
+u Th
+Z d&d!
+Z!d"
+Z"d#
+Z#d$S
+FinalAppc
+H196A upgrade Brazill P2 - by D
+ng Vi
+t Ph
+700x650F
+127.0.0.1z
+upgrade.binz
+mtd1.bin
+bothT)
+pady
+padx
+fill
+expandu
+  1. K
+i Telnet  
+textu!
+  2. N
+p Firmware & Thao t
+WM_DELETE_WINDOW)#
+master
+title
+geometry
+telnet
+is_executing
+is_upgrading
+connection_alive
+tftp_server
+tftp_thread
+tftp_server_ip
+_setup_firmware_directory
+firmware_dir
+path
+join
+selected_firmware_path
+selected_mdt1_path
+Notebook
+notebook
+pack
+Frame
+telnet_tab_container
+firmware_tab_container
+_apply_scrolled_frame_pattern
+telnet_tab
+firmware_tab
+_create_telnet_tab_widgets
+_create_firmware_tab_widgets
+_create_console_widgets
+_update_ui_state
+protocol
+_on_closing
+_start_connection_check)
+__init__z
+FinalApp.__init__8
+p th
+c firmware, gi
+n thi
+frozenF
+nt_firmware_)
+prefix
+Firmware
+_MEIPASSu"
+n firmware 
+n: T)
+exist_oku!
+o th
+c firmware m
+i: r
+getattr
+tempfile
+mkdtemprD
+hasattrra
+exists
+shutil
+copytree
+_safe_log_console
+makedirs
+platform
+ctypes
+windll
+kernel32
+SetFileAttributesW
+dirname
+abspath
+__file__)
+temp_dirrC
+base_path
+source_firmware_dirrn
+      r
+z"FinalApp._setup_firmware_directoryc
+u thread ki
+m tra k
+nh k
+t hi
+i Telnet, 
+ang ng
+i...)
+time
+sleepr;
+write
+read_very_eager
+ConnectionAbortedError
+EOFError
+OSError
+AttributeErrorrk
+_disconnect_telnet_worker)
+check_connectionz:FinalApp._start_connection_check.<locals>.check_connection
+target
+daemonN)
+threading
+Thread
+connection_check_threadr
+z FinalApp._start_connection_check
+m tra k
+i sau m
+t kho
+ng th
+i gian delayc
+ng c
+ thi
+i sau khi th
+c hi
+nhF)
+responser
+delayr
+checkz5FinalApp._check_connection_after_delay.<locals>.check
+`` r
+_check_connection_after_delayz&FinalApp._check_connection_after_delay
+weightT)
+autohide
+nsew
+column
+sticky)
+columnconfigure
+rowconfigurer
+grid)
+parent_frame
+scrolled_frames
+   r
+z&FinalApp._apply_scrolled_frame_pattern
+ng d
+ng d
+ng, ho
+ng cho c
+ file .py v
+ .exer]
+executablers
+_get_base_pathz
+FinalApp._get_base_path
+a nh
+p IP Telnet, fallback localhost.r.
+ethernet
+lanz
+local area connection
+eno)
+wlan
+wifi
+wirelessz
+wi-fi
+Wireless
+Otherc
+lower)
+keyword
+iface_names
+<genexpr>z-FinalApp._find_ethernet_ip.<locals>.<genexpr>
+127.
+localhostu
+m th
+y IP 'u
+ng d
+i Telnet IP 'u
+' tr
+n card z
+'.u4
+ng t
+m th
+y IP n
+ng d
+ng localhost.u
+i khi t
+m IP: )
+entry_ip
+striprk
+split
+psutil
+net_if_addrs
+net_if_stats
+items
+isup
+family
+socket
+AF_INET
+address
+startswith
+Exception)
+telnet_ip
+telnet_prefix
+all_interfaces
+interface_stats
+lan_keywords
+wireless_keywords
+interface_categories
+category_name
+keywords
+iface_addresses
+addr
+iface_ipr
+              @r
+_find_ethernet_ipz
+FinalApp._find_ethernet_ip
+)"Nr
+ng tin k
+i Telnet
+paddingTr/
+a ch
+ ( IP) :r5
+192.168.2.253r
+columnspanr
+ng ( Port ) :
+ng nh
+p ( Login ) :
+adminu
+t kh
+u ( Password ) :r
+i ( Connect ) 
+success
+command
+bootstyle
+ewu"
+i ( Disconnect ) 
+disabled
+danger)
+stater
+LabelframerL
+Labelr
+Entryr
+insert
+entry_port
+entry_username
+entry_password
+Button
+_on_connect_click
+connect_btn
+_on_disconnect_click
+disconnect_btn)
+parent
+connect_frames
+   r
+z#FinalApp._create_telnet_tab_widgets
+d"d#
+)-Nr
+y ch
+ng c
+p (Y
+i Telnet)r
+xTr/
+IP M
+y ch
+ TFTP:r5
+readonly
+<FocusOut>c
+setattr
+tftp_ip_displayr
+<lambda>z7FinalApp._create_firmware_tab_widgets.<locals>.<lambda>
+ng c
+p FW ( Upgrade FW ) )
+ng c
+p FW+mdt1 ( Upgrade FW+boot ) r
+ang x
+...i,
+indeterminate)
+modeu
+Thao t
+c nhanhu
+nh t
+y ch
+TkFixedFont)
+font
+Run)
+Reboot
+warning)
+bindrM
+start_safe_upgrade
+upgrade_btn
+start_safe_upgrade_with_mdt1
+upgrade_mdt1_btn
+progress_frame
+progress_label
+Progressbar
+progress_bar
+grid_remove
+code_entry
+_on_run_code_click
+run_btn
+_on_reboot_click
+reboot_btn)
+sel_frame
+upgrade_buttons_frame
+gen_frame
+btn_frames
+`     r
+z%FinalApp._create_firmware_tab_widgets
+NTr/
+sider3
+solid)
+height
+relief
+borderwidthr
+secondary
+anchor)
+a Consolez
+secondary-outliner
+BOTTOM
+BOTHr
+consoler
+status_label
+LEFTr
+clear_console
+RIGHT)
+bottom_frame
+status_frame
+clear_btns
+    r
+z FinalApp._create_console_widgets9
+[INFO] 
+ang 
+ng d
+ng, d
+ng TFTP server...r]
+ignore_errorsu*
+[INFO] 
+p th
+m: u5
+[WARNING] Kh
+ng th
+p th
+m: )
+_stop_python_tftp_serverrc
+rmtreer
+destroy)
+   r
+FinalApp._on_closingI
+[INFO] Th
+c TFTP 
+t th
+nh: )
+tftproot
+i kh
+ng th
+ng TFTP server: z
+Permission deniedu5
+Vui l
+ng ch
+i quy
+n Administrator.u
+erroru
+i TFTP)
+tftpy
+TftpServerr?
+listenrA
+_safe_show_messagebox)
+error_msgr
+run_serverz6FinalApp._start_python_tftp_server.<locals>.run_server\
+ [INFO] 
+ng TFTP server t
+:69)
+is_aliver
+_start_python_tftp_serverz"FinalApp._start_python_tftp_serverY
+is_running
+stop)
+z!FinalApp._stop_python_tftp_serverl
+normalr
+config
+delete
+ENDr
+_initialize_and_start_tftpz#FinalApp._initialize_and_start_tftpp
+NORMAL
+DISABLEDr
+is_ready
+new_state
+widgets_to_update
+widgets
+     r
+FinalApp._update_ui_statex
+NTr:
+i Lu
+ngu$
+i trong qu
+nh th
+c thi:
+argsr
+worker_funcs
+task_wrapperz6FinalApp._execute_task_in_thread.<locals>.task_wrapper
+``` r
+_execute_task_in_threadz FinalApp._execute_task_in_thread
+_connect_telnet_worker)
+FinalApp._on_connect_click
+FinalApp._on_disconnect_click
+_run_code_workerr
+FinalApp._on_run_code_click
+)#Nr
+u th
+ng tinu:
+Vui l
+ IP, C
+ng v
+ng nh
+--- 
+ang k
+... ---u
+ang k
+i...
+inforz
+timeouts
+login: 
+asciir{
+Password: r
+ignorez
+login incorrectu=
+Sai t
+ng nh
+p ho
+t kh
+u (Login incorrect).r|
+i th
+nh c
+--- 
+i th
+nh c
+ng! ---Tr
+z1FinalApp._connect_telnet_worker.<locals>.<lambda>
+z1FinalApp._connect_telnet_worker.<locals>.<lambda>
+ng nh
+u nh
+nh h
+ sai m
+t kh
+i: r
+--- 
+i: z
+ ---F)
+allr?
+_safe_update_status
+telnetlib
+Telnet
+intr;
+read_untilr
+encoder}
+decoder
+ConnectionRefusedErrorr>
+afterrM
+closerW
+port
+username
+password
+response_bytes
+response_text
+final_prompt_bytes
+final_prompt_textr
+`         r
+FinalApp._connect_telnet_worker
+H1L>
+A N-
+--- 
+i Telnet. ---r
+z4FinalApp._disconnect_telnet_worker.<locals>.<lambda>
+z4FinalApp._disconnect_telnet_worker.<locals>.<lambda>
+z"FinalApp._disconnect_telnet_worker
+Vui l
+ng k
+i Telnet tr
+c.Frd
+g333333
+ng nh
+c ph
+ thi
+i: T)
+commands
+cmdr
+     r
+_run_telnet_commandsz
+FinalApp._run_telnet_commands
+ang ch
+'...rb
+nh t
+y ch
+nh ho
+i khi ch
+nh - 
+code_to_runr
+   r
+FinalApp._run_code_worker
+_safe_upgrade_task)
+FinalApp.start_safe_upgrade
+_safe_upgrade_mdt1_task)
+z%FinalApp.start_safe_upgrade_with_mdt1
+c nh
+c mu
+n kh
+ng l
+i modem?
+reboot)
+yesnor8
+FinalApp._on_reboot_click
+r+t+
+d"d#
+d$d%d&
+d)d*d+|
+d)d-t1
+).NTr
+z2FinalApp._generic_upgrade_worker.<locals>.<lambda>
+tftp
+flashingc
+z2FinalApp._generic_upgrade_worker.<locals>.<lambda>
+i thi
+i: rd
+resetr
+nh kh
+ng l
+i/reset 
+i.rz
+z2FinalApp._generic_upgrade_worker.<locals>.<lambda>.
+utf-8re
+i trong khi ch
+i: c
+outputs
+z3FinalApp._generic_upgrade_worker.<locals>.<genexpr>
+not foundr:
+failz
+can't openz
+cannot openu
+nh 'u
+' th
+t: u
+NG C
+P HO
+nh c
+ngu#
+Quy tr
+nh n
+ng c
+p ho
+i Telnet: r
+i Telnet trong qu
+nh n
+ng c
+ng c
+p th
+i: u
+ng c
+formatrk
+RuntimeErrorr?
+stepsrA
+cmd_template
+descriptionr
+is_long_taskr
+end_time
+chunkr
+`          @r
+_generic_upgrade_workerz FinalApp._generic_upgrade_worker
+B#M)
+.A9M)
+setmac 1 1792 61646D696Eu@
+c 0.1: 
+t kh
+ng nh
+p admin/admin)
+"rm /defcfg/db_default_auto_cfg.xmlu
+c 0.2: Config 1
+z4echo 'current : 1017001000' > /defcfg/current_regionu
+c 0.3: 
+i Config
+cd /var/tmpu.
+c 1: Chuy
+n th
+m...
+rm -f /var/tmp/*u,
+c 1.5: D
+m...
+tftp -l fw.bin -r 
+ -g {tftp_server_ip}u
+c 2: T
+i file 'r
+ls -l /var/tmp/fw.bin
+c 3: Ki
+m tra file 
+i...
+$/bin/fw_flashing -d 0 -r 0 -f fw.bin
+c 4: B
+u ghi firmware...)
+basenamerG
+filenamer
+   r
+FinalApp._safe_upgrade_task0
+c 0.2: Config ...r
+tftp -l mtd1.bin -r r
+c 2: T
+i file mdt1 'r
+c 3: T
+i file firmware '
+'ls -l /var/tmp/mtd1.bin /var/tmp/fw.bin
+c 4: Ki
+m tra c
+c file 
+i...
+&cat /var/tmp/mtd1.bin > /dev/mtdblock1
+c 5: Ghi file mdt1 v
+...r
+c 6: B
+u ghi firmware...)
+fw_file
+mdt1_filer
+    r
+z FinalApp._safe_upgrade_mdt1_task>
+1.0)
+FinalApp.clear_consoleO
+styler6
+z.FinalApp._safe_update_status.<locals>.<lambda>P
+```r
+FinalApp._safe_update_statusP
+see)
+messager
+z,FinalApp._safe_log_console.<locals>.<lambda>Q
+FinalApp._safe_log_consoleQ
+show_r
+actionr
+z0FinalApp._safe_show_messagebox.<locals>.<lambda>T
+show_infor8
+mtyper9
+` ``@r
+FinalApp._safe_show_messageboxR
+)$r"
+__main__
+superhero)
+themenameu
+============================================================
+I NGO
+Y RA
+============================================================z<============================================================u3
+i nghi
+m tr
+ng. Nh
+n Enter 
+ tho
+t...)0
+tkinterrK
+ttkbootstraprI
+ttkbootstrap.constants
+ttkbootstrap.dialogsr
+ttkbootstrap.scrolledr
+traceback
+multiprocessingre
+modulesr
+ImportErrorr
+missing_libr@
+root
+withdraw
+show_error
+print
+exitr+
+freeze_support
+Window
+mainloopr
+print_exc
+inputr
+<module>r
+54C*
+<0E.
+30F)

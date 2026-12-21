@@ -1,0 +1,74 @@
+===CMD dmesg | tail -n 25===
+dmesg | tail -n 25; echo __M''K__
+/bin/sh: tail: not found
+/bin/sh: dmesg: not found
+__MK__
+/ # 
+===CMD cat /sys/block/mtdblock8/ro 2>/dev/null; cat /proc/mtd===
+cat /sys/block/mtdblock8/ro 2>/dev/null; cat /proc/mtd; echo __M''K__
+0
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "Whole flash"
+mtd1: 00100000 00020000 "Bootloader"
+mtd2: 00100000 00020000 "tag"
+mtd3: 00100000 00020000 "wifi"
+mtd4: 00200000 00020000 "usercfg"
+mtd5: 00200000 00020000 "defcfg"
+mtd6: 00360000 00020000 "kernel1"
+mtd7: 00360000 00020000 "kernel2"
+mtd8: 01040000 00020000 "rootfs"
+mtd9: 00500000 00020000 "cuInformbin"
+mtd10: 00100000 00020000 "cuInformconf"
+mtd11: 00200000 00020000 "other"
+__MK__
+/ # 
+===CMD mount -o remount,rw /dev/mtdblock8 / ; echo REMOUNT_DEV_RC=$?; touch /etc/.rwtest 2>&1; echo TOUCH_RC=$?; ls -l /etc/.rwtest 2>&1; sync; rm -f /etc/.rwtest; mount -o remount,ro /dev/mtdblock8 /===
+mount -o remount,rw /dev/mtdblock8 / ; echo REMOUNT_DEV_RC=$?; touch /etc/.r
+wtest 2>&1; echo TOUCH_RC=$?; ls -l /etc/.rwtest 2>&1; sync; rm -f /etc/.rwtest;
+ mount -o remount,ro /dev/mtdblock8 /; echo __M''K__
+REMOUNT_DEV_RC=0
+touch: /etc/.rwtest: Read-only file system
+TOUCH_RC=1
+ls: /etc/.rwtest: No such file or directory
+__MK__
+/ # 
+===CMD mount | grep ' / '===
+mount | grep ' / '; echo __M''K__
+/dev/root on / type jffs2 (ro,relatime)
+__MK__
+/ # 
+===CMD mkdir -p /tmp/rw; mount -t jffs2 -o rw /dev/mtdblock8 /tmp/rw; echo MOUNT2_RC=$?; mount | grep /tmp/rw; touch /tmp/rw/etc/.rwtest2 2>&1; echo TOUCH2_RC=$?; ls -l /tmp/rw/etc/.rwtest2 2>&1===
+mkdir -p /tmp/rw; mount -t jffs2 -o rw /dev/mtdblock8 /tmp/rw; echo MOUNT2_R
+C=$?; mount | grep /tmp/rw; touch /tmp/rw/etc/.rwtest2 2>&1; echo TOUCH2_RC=$?; 
+ls -l /tmp/rw/etc/.rwtest2 2>&1; echo __M''K__
+MOUNT2_RC=0
+/dev/mtdblock8 on /tmp/rw type jffs2 (ro,relatime)
+touch: /tmp/rw/etc/.rwtest2: Read-only file system
+TOUCH2_RC=1
+ls: /tmp/rw/etc/.rwtest2: No such file or directory
+__MK__
+/ # 
+===CMD sync; rm -f /tmp/rw/etc/.rwtest2; umount /tmp/rw; echo UMOUNT_RC=$?; rmdir /tmp/rw===
+sync; rm -f /tmp/rw/etc/.rwtest2; umount /tmp/rw; echo UMOUNT_RC=$?; rmdir /
+tmp/rw; echo __M''K__
+UMOUNT_RC=0
+__MK__
+/ # 
+===CMD cat /proc/self/mountinfo | grep -E ' / |/usercfg'===
+cat /proc/self/mountinfo | grep -E ' / |/usercfg'; echo __M''K__
+14 0 31:8 / / ro,relatime - jffs2 /dev/root ro
+15 14 0:4 / /proc rw,relatime - proc proc rw
+16 14 0:14 / /var rw,relatime - tmpfs tmpfs rw,size=35840k
+17 14 0:15 / /tmp rw,relatime - tmpfs tmpfs rw,size=20480k
+18 14 0:16 / /tracelog rw,relatime - tmpfs tmpfs rw,size=2048k
+19 14 0:17 / /sys rw,relatime - sysfs sysfs rw
+20 19 0:7 / /sys/kernel/debug rw,relatime - debugfs debugfs rw
+21 14 0:18 / /mnt rw,relatime - tmpfs tmpfs rw,size=16k
+22 14 31:3 / /wlan rw,relatime - jffs2 /dev/mtdblock3 rw
+23 14 31:4 / /usercfg rw,relatime - jffs2 /dev/mtdblock4 rw
+24 14 31:5 / /defcfg rw,relatime - jffs2 /dev/mtdblock5 rw
+25 14 31:9 / /CuInform/bin rw,relatime - jffs2 /dev/mtdblock9 rw
+26 14 31:10 / /CuInform/conf rw,relatime - jffs2 /dev/mtdblock10 rw
+27 14 0:19 / /CuInform/tmp rw,relatime - tmpfs tmpfs rw,size=5120k
+__MK__
+/ # 

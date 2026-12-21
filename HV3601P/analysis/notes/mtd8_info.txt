@@ -1,0 +1,51 @@
+===CMD for f in type writesize erasesize oobsize size flags; do echo -n "$f="; cat /sys/class/mtd/mtd8/$f 2>/dev/null; echo; done===
+for f in type writesize erasesize oobsize size flags; do echo -n "$f="; cat 
+/sys/class/mtd/mtd8/$f 2>/dev/null; echo; done; echo __M''K__
+type=nand
+
+writesize=2048
+
+erasesize=131072
+
+oobsize=64
+
+size=17039360
+
+flags=0x400
+
+__MK__
+/ # 
+===CMD cat /sys/class/mtd/mtd8/name===
+cat /sys/class/mtd/mtd8/name; echo __M''K__
+rootfs
+__MK__
+/ # 
+===CMD hexdump -C -s 0x103c2f8 -n 32 /dev/mtd8===
+hexdump -C -s 0x103c2f8 -n 32 /dev/mtd8; echo __M''K__
+0103c2f8  00 00 00 00 00 00 00 00  00 00 00 00 3d 35 99 7b  |............=5.{|
+0103c308  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+0103c318
+__MK__
+/ # 
+===CMD hexdump -C -s 0x103c300 -n 32 /dev/mtd8===
+hexdump -C -s 0x103c300 -n 32 /dev/mtd8; echo __M''K__
+0103c300  00 00 00 00 3d 35 99 7b  ff ff ff ff ff ff ff ff  |....=5.{........|
+0103c310  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+0103c320
+__MK__
+/ # 
+===CMD hexdump -C -s 0x103ff00 -n 256 /dev/mtd8===
+hexdump -C -s 0x103ff00 -n 256 /dev/mtd8; echo __M''K__
+0103ff00  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+0103fff0  f9 75 cb 17 a0 c7 74 3c  93 06 1a 53 a1 76 67 82  |.u....t<...S.vg.|
+01040000
+__MK__
+/ # 
+===CMD hexdump -C -s 0x4850d0 -n 32 /dev/mtd8===
+hexdump -C -s 0x4850d0 -n 32 /dev/mtd8; echo __M''K__
+004850d0  74 61 62 ff 85 19 02 e0  9b 00 00 00 d2 52 c0 e6  |tab..........R..|
+004850e0  eb 01 00 00 01 00 00 00  ed 81 00 00 00 00 00 00  |................|
+004850f0
+__MK__
+/ # 

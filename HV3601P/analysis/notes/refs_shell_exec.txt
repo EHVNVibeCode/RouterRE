@@ -1,0 +1,16 @@
+bin\busybox: -/bin/sh
+bin\busybox: SHELL=/bin/sh
+bin\fw_flashing: /bin/sh
+bin\inadyn: /bin/sh
+bin\pc: %s[%d] will execl /bin/sh...
+bin\pc: /bin/sh
+bin\telnetd: /bin/sh
+config_files\calibration: #!/bin/sh
+config_files\rate_fst.sh: #!/bin/sh
+etc\origin_rc_pax: #! /bin/sh
+etc\passwd: root:x:0:0:root:/root:/bin/sh
+etc\rc: #! /bin/sh
+etc\rdpa_dm_init.sh: #!/bin/sh
+lib\libcommfun.so: /bin/sh
+lib\libpthread-0.9.33.2.so: /bin/sh
+lib\libuClibc-0.9.33.2.so: /bin/sh

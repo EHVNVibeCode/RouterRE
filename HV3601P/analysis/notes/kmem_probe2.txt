@@ -1,0 +1,52 @@
+=== devmem2 0x696DDC w; echo RC=$?; echo ---A
+devmem2 0x696DDC w; echo RC=$?; echo ---A; echo __M''K__
+Memory mapped at address 0xb6f27000.
+Bus error
+RC=135
+---A
+
+=== devmem2 0x696DE0 w; echo RC=$?; echo ---B
+devmem2 0x696DE0 w; echo RC=$?; echo ---B; echo __M''K__
+Memory mapped at address 0xb6fe4000.
+Bus error
+RC=135
+---B
+
+=== devmem2 0x696DDC b; echo RC=$?; echo ---C
+devmem2 0x696DDC b; echo RC=$?; echo ---C; echo __M''K__
+Memory mapped at address 0xb6f73000.
+Bus error
+RC=135
+---C
+
+=== hexdump -s $((0x696DDC)) -n 16 -v -e '1/1 "%02x"' /dev/mem; echo RC=$?; echo ---D
+hexdump -s $((0x696DDC)) -n 16 -v -e '1/1 "%02x"' /dev/mem; echo RC=$?; echo
+ ---D; echo __M''K__
+hexdump: /dev/mem: Bad address
+RC=0
+---D
+
+=== hexdump -s $((0xC0696DDC)) -n 16 -v -e '1/1 "%02x"' /dev/kmem; echo RC=$?; echo ---E
+hexdump -s $((0xC0696DDC)) -n 16 -v -e '1/1 "%02x"' /dev/kmem; echo RC=$?; e
+cho ---E; echo __M''K__
+hexdump: invalid number '-1066832420'
+RC=1
+---E
+
+=== cat /proc/iomem | sed -n '1,60p'; echo ---F
+cat /proc/iomem | sed -n '1,60p'; echo ---F; echo __M''K__
+00800620-0080063f : /soc/watchdog@00800620
+10000000-17ffffff : pcie0 mem space
+  10000000-11ffffff : 0000:00:00.0
+20000000-27ffffff : pcie1 mem space
+40000000-4fffffff : System RAM
+  40008000-40615d0f : Kernel code
+  4064e000-4088afe7 : Kernel data
+94100034-9410003f : /soc/temp@94100034
+94404000-94404fff : /soc/serial@0x94404000
+94405000-94405fff : /soc/serial@0x94405000
+94406000-94406fff : spifc_reg
+9a102000-9a10203f : /soc/i2c@9a102000
+9a105000-9a105fff : /soc/ssp@9a105000
+---F
+

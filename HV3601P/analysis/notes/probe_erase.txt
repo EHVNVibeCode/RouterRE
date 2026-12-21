@@ -1,0 +1,43 @@
+=== cat /sys/class/mtd/mtd6/name /sys/class/mtd/mtd6/size /sys/class/mtd/mtd6/erasesize /sys/class/mtd/mtd6/flags /sys/class/mtd/mtd6/type 2>&1
+cat /sys/class/mtd/mtd6/name /sys/class/mtd/mtd6/size /sys/class/mtd/mtd6/er
+
+
+asesize /sys/class/mtd/mtd6/flags /sys/class/mtd/mtd6/type 2>&1; echo __M''K__
+
+kernel1
+
+3538944
+
+131072
+
+0x400
+
+nand
+
+
+=== ls -l /dev/mtd6 /dev/mtd7 /dev/mtd11
+ls -l /dev/mtd6 /dev/mtd7 /dev/mtd11; echo __M''K__
+
+crw-r--r--    1 root     root       90,  22 Aug 20  2024 /dev/mtd11
+
+crw-r--r--    1 root     root       90,  12 Aug 20  2024 /dev/mtd6
+
+crw-r--r--    1 root     root       90,  14 Aug 20  2024 /dev/mtd7
+
+
+=== hexdump -s $((0xa5e000)) -n 32 /dev/mtd0
+hexdump -s $((0xa5e000)) -n 32 /dev/mtd0; echo __M''K__
+
+0a5e000 0000 0000 0000 0000 0000 0000 0000 0000
+
+*
+
+0a5e020
+
+
+== erase mtd11 last block ==
+   ret = 0
+== erase mtd0 @0x4B40000 (unused, FF) ==
+   ret = 0
+== erase mtd6 last block again ==
+   ret = 234

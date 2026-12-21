@@ -1,0 +1,49 @@
+===CMD echo -n "PAGE 0x103c800 allff_lines="; hexdump -C -v -s 0x103c800 -n 2048 /dev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff ff"===
+echo -n "PAGE 0x103c800 allff_lines="; hexdump -C -v -s 0x103c800 -n 2048 /d
+ev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff f
+f"; echo __M''K__
+PAGE 0x103c800 allff_lines=0
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103d000 allff_lines="; hexdump -C -v -s 0x103d000 -n 2048 /dev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff ff"===
+echo -n "PAGE 0x103d000 allff_lines="; hexdump -C -v -s 0x103d000 -n 2048 /d
+ev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff f
+f"; echo __M''K__
+PAGE 0x103d000 allff_lines=0
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103d800 allff_lines="; hexdump -C -v -s 0x103d800 -n 2048 /dev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff ff"===
+echo -n "PAGE 0x103d800 allff_lines="; hexdump -C -v -s 0x103d800 -n 2048 /d
+ev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff f
+f"; echo __M''K__
+PAGE 0x103d800 allff_lines=0
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103e000 allff_lines="; hexdump -C -v -s 0x103e000 -n 2048 /dev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff ff"===
+echo -n "PAGE 0x103e000 allff_lines="; hexdump -C -v -s 0x103e000 -n 2048 /d
+ev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff f
+f"; echo __M''K__
+PAGE 0x103e000 allff_lines=0
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103e800 allff_lines="; hexdump -C -v -s 0x103e800 -n 2048 /dev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff ff"===
+echo -n "PAGE 0x103e800 allff_lines="; hexdump -C -v -s 0x103e800 -n 2048 /d
+ev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff f
+f"; echo __M''K__
+PAGE 0x103e800 allff_lines=0
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103f000 allff_lines="; hexdump -C -v -s 0x103f000 -n 2048 /dev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff ff"===
+echo -n "PAGE 0x103f000 allff_lines="; hexdump -C -v -s 0x103f000 -n 2048 /d
+ev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff f
+f"; echo __M''K__
+PAGE 0x103f000 allff_lines=0
+__MK__
+/ # 
+===CMD echo -n "PAGE 0x103f800 allff_lines="; hexdump -C -v -s 0x103f800 -n 2048 /dev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff ff"===
+echo -n "PAGE 0x103f800 allff_lines="; hexdump -C -v -s 0x103f800 -n 2048 /d
+ev/mtd8 | grep -c "^[0-9a-f]*  ff ff ff ff  ff ff ff ff  ff ff ff ff  ff ff ff f
+f"; echo __M''K__
+PAGE 0x103f800 allff_lines=0
+__MK__
+/ # 

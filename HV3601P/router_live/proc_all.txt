@@ -1,0 +1,118 @@
+cat /proc/mtd; echo; cat /proc/cmdline; echo; cat /proc/mounts; echo; cat /p
+roc/partitions; echo; cat /proc/version; echo; cat /proc/filesystems; echo; cat 
+/proc/devices; echo; lsmod; echo __M''K__
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "Whole flash"
+mtd1: 00100000 00020000 "Bootloader"
+mtd2: 00100000 00020000 "tag"
+mtd3: 00100000 00020000 "wifi"
+mtd4: 00200000 00020000 "usercfg"
+mtd5: 00200000 00020000 "defcfg"
+mtd6: 00360000 00020000 "kernel1"
+mtd7: 00360000 00020000 "kernel2"
+mtd8: 01040000 00020000 "rootfs"
+mtd9: 00500000 00020000 "cuInformbin"
+mtd10: 00100000 00020000 "cuInformconf"
+mtd11: 00200000 00020000 "other"
+
+console=ttyAMA0,115200n8 root=/dev/mtdblock8 ro rootfstype=jffs2 mem=256M; U-Boot V1.0.0 20240402171333 0x700000 0x0 0xaf 0xa3
+
+/dev/root / jffs2 ro,relatime 0 0
+proc /proc proc rw,relatime 0 0
+tmpfs /var tmpfs rw,relatime,size=35840k 0 0
+tmpfs /tmp tmpfs rw,relatime,size=20480k 0 0
+tmpfs /tracelog tmpfs rw,relatime,size=2048k 0 0
+sysfs /sys sysfs rw,relatime 0 0
+debugfs /sys/kernel/debug debugfs rw,relatime 0 0
+tmpfs /mnt tmpfs rw,relatime,size=16k 0 0
+/dev/mtdblock3 /wlan jffs2 rw,relatime 0 0
+/dev/mtdblock4 /usercfg jffs2 rw,relatime 0 0
+/dev/mtdblock5 /defcfg jffs2 rw,relatime 0 0
+/dev/mtdblock9 /CuInform/bin jffs2 rw,relatime 0 0
+/dev/mtdblock10 /CuInform/conf jffs2 rw,relatime 0 0
+tmpfs /CuInform/tmp tmpfs rw,relatime,size=5120k 0 0
+
+major minor  #blocks  name
+
+  31        0     131072 mtdblock0
+  31        1       1024 mtdblock1
+  31        2       1024 mtdblock2
+  31        3       1024 mtdblock3
+  31        4       2048 mtdblock4
+  31        5       2048 mtdblock5
+  31        6       3456 mtdblock6
+  31        7       3456 mtdblock7
+  31        8      16640 mtdblock8
+  31        9       5120 mtdblock9
+  31       10       1024 mtdblock10
+  31       11       2048 mtdblock11
+
+Linux version 4.1.25 (root@75e1af70952f) (gcc version 4.9.3 (Buildroot 2015.08.1-svn1486) ) #2 SMP Tue Aug 20 16:21:49 CST 2024
+
+nodev   sysfs
+nodev   rootfs
+nodev   ramfs
+nodev   bdev
+nodev   proc
+nodev   tmpfs
+nodev   devtmpfs
+nodev   debugfs
+nodev   sockfs
+nodev   pipefs
+nodev   devpts
+        squashfs
+        ntfs
+nodev   jffs2
+nodev   overlay
+nodev   mqueue
+
+Character devices:
+  1 mem
+  2 pty
+  3 ttyp
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+ 10 misc
+ 13 input
+ 21 sg
+ 29 fb
+ 86 ch
+ 90 mtd
+ 99 logger_main
+101 logger_sys
+104 switch_dev
+108 ppp
+128 ptm
+133 ioctl_dev
+134 boardcfg
+136 pts
+153 spi
+198 tm_sample_dev
+204 ttyAMA
+222 fpga
+253 mtlk_irb
+254 mtlk_log
+
+Block devices:
+259 blkext
+ 31 mtdblock
+179 mmc
+254 ubiblock
+
+
+mtlk 1578556 0 - Live 0xbf32d000 (O)
+mtlkroot 273888 1 mtlk, Live 0xbf2df000 (O)
+mac80211 394739 1 mtlk, Live 0xbf269000 (O)
+cfg80211 307685 2 mtlk,mac80211, Live 0xbf20b000 (O)
+compat 38415 4 mtlk,mtlkroot,mac80211,cfg80211, Live 0xbf1fa000 (O)
+idmfdb 54075 0 - Live 0xbf1e7000 (O)
+switch 161439 1 idmfdb, Live 0xbf1b1000 (O)
+tm 1176859 2 mtlk,switch, Live 0xbf055000 (O)
+plat_zxylzb_9128S 169269 7 mtlk,mtlkroot,mac80211,cfg80211,idmfdb,switch,tm, Live 0xbf01f000 (O)
+zx_ponreg 2256 2 switch,tm, Live 0xbf01b000 (O)
+patch 2057 0 - Live 0xbf017000 (O)
+shellproc 47904 1 patch,[permanent], Live 0xbf007000 (O)
+bspdriver 8607 0 - Live 0xbf000000 (O)
+__MK__
+/ # 

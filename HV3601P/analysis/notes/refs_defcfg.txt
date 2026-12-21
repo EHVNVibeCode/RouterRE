@@ -1,0 +1,33 @@
+bin\cmd: /defcfg/scp_ca.crt
+bin\cmd: /defcfg/scp_cloudserver.crt
+bin\cmd: /defcfg/scp_cloudserver.key
+bin\cspd: /defcfg/ca-cert.crt
+bin\cspd: /defcfg/chain1/ca1.cert
+bin\cspd: /defcfg/chain1/ca2.cert
+bin\cspd: /defcfg/chain2/ca1.cert
+bin\cspd: /defcfg/chain2/ca2.cert
+bin\cspd: /defcfg/chain3/ca1.cert
+bin\cspd: /defcfg/client.crt
+bin\cspd: /defcfg/db_default_auto_cfg.xml
+bin\cspd: /defcfg/remote_upgrade_ca.crt
+bin\cspd: /defcfg/scp_ca.crt
+bin\cspd: /defcfg/scp_cloudserver.crt
+bin\cspd: /defcfg/scp_cloudserver.key
+bin\cspd: /defcfg/tr232_ca.crt
+bin\cspd: /defcfg/tr232_cloudserver.crt
+bin\cspd: /defcfg/tr232_cloudserver.key
+bin\httpd: /defcfg/ca-cert.crt
+bin\httpd: /defcfg/client.crt
+bin\httpd: /defcfg/remote_upgrade_ca.crt
+bin\httpd: /defcfg/tr232_ca.crt
+bin\httpd: /defcfg/tr232_cloudserver.crt
+bin\httpd: /defcfg/tr232_cloudserver.key
+bin\mqtt: /defcfg/scp_ca.crt
+bin\mqtt: /defcfg/scp_cloudserver.crt
+bin\mqtt: /defcfg/scp_cloudserver.key
+bin\phtest: /defcfg/cpu_freq
+etc\init.norm:     echo $newRegion > /defcfg/current_region
+etc\init.norm:   regionfile=/defcfg/current_region
+etc\init.norm: if [ ! -e /defcfg/current_region ] 
+etc\init.norm: mount -t jffs2 /dev/mtdblock5 /defcfg/
+userconfig.link: /defcfg

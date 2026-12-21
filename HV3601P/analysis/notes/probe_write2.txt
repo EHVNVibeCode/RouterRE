@@ -1,0 +1,15 @@
+== truoc: mtd6@0x340000, mtd0@0xA40000 ==
+  mtd6: ae 4f 24 d8 f6 ef 21 37 1b 4f 76 64 08 02 21 18 2b 39 71 98 6a e7 f2 32 c0 fc 31 f9 22 86 16 e3
+  mtd0: ae 4f 24 d8 f6 ef 21 37 1b 4f 76 64 08 02 21 18 2b 39 71 98 6a e7 f2 32 c0 fc 31 f9 22 86 16 e3
+== erase qua mtd0 @0xA40000 len 0x20000 ==
+  ret = 0
+== sau erase ==
+  mtd6: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  mtd0: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+== ghi 64x0xA5 qua mtd6 offset 0x340100 ==
+  ret = 64
+  mtd6: a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5
+  mtd0: a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5
+  => mtd6 write PASSTHROUGH (raw)
+== ket thuc: block cuoi kernel1 hien tai ==
+  mtd6 first32: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff

@@ -1,0 +1,33 @@
+== TRY ADDPART ==
+
+--- start=0x4B00000 len=0x3400000 datalen=152 ---
+    push batch 1/1
+  exec: chmod 755 /tmp/addpart_try; sync; /tmp/addpart_try; echo RET=$?; sync; echo  | __M''K__ | RET=234
+  ret=234
+  chua thay partition "data"
+
+--- start=0x4B00000 len=0x3400000 datalen=148 ---
+    push batch 1/1
+  exec: chmod 755 /tmp/addpart_try; sync; /tmp/addpart_try; echo RET=$?; sync; echo  | __M''K__ | RET=234
+  ret=234
+  chua thay partition "data"
+
+--- start=0x4B00000 len=0x2000000 datalen=152 ---
+    push batch 1/1
+  exec: chmod 755 /tmp/addpart_try; sync; /tmp/addpart_try; echo RET=$?; sync; echo  | __M''K__ | RET=234
+  ret=234
+  chua thay partition "data"
+
+--- start=0x4B00000 len=0x200000 datalen=152 ---
+    push batch 1/1
+  exec: chmod 755 /tmp/addpart_try; sync; /tmp/addpart_try; echo RET=$?; sync; echo  | __M''K__ | RET=234
+  ret=234
+  chua thay partition "data"
+
+--- start=0x4B00000 len=0x200000 datalen=148 ---
+    push batch 1/1
+  exec: chmod 755 /tmp/addpart_try; sync; /tmp/addpart_try; echo RET=$?; sync; echo  | __M''K__ | RET=234
+  ret=234
+  chua thay partition "data"
+
+KHONG BIEN THE NAO THANH CONG

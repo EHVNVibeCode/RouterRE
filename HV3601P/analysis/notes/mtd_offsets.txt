@@ -1,0 +1,54 @@
+for i in 0 1 2 3 4 5 6 7 8 9 10 11; do echo -n "mtd$i "; cat /sys/class/mtd/
+mtd$i/offset 2>/dev/null; echo -n ' size='; cat /sys/class/mtd/mtd$i/size 2>/dev
+/null; echo -n ' name='; cat /sys/class/mtd/mtd$i/name 2>/dev/null; echo; done; 
+echo __M''K__
+mtd0 0
+ size=134217728
+ name=Whole flash
+
+mtd1 0
+ size=1048576
+ name=Bootloader
+
+mtd2 1048576
+ size=1048576
+ name=tag
+
+mtd3 2097152
+ size=1048576
+ name=wifi
+
+mtd4 3145728
+ size=2097152
+ name=usercfg
+
+mtd5 5242880
+ size=2097152
+ name=defcfg
+
+mtd6 7340032
+ size=3538944
+ name=kernel1
+
+mtd7 38797312
+ size=3538944
+ name=kernel2
+
+mtd8 10878976
+ size=17039360
+ name=rootfs
+
+mtd9 116391936
+ size=5242880
+ name=cuInformbin
+
+mtd10 126877696
+ size=1048576
+ name=cuInformconf
+
+mtd11 70254592
+ size=2097152
+ name=other
+
+__MK__
+/ # 

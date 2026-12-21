@@ -1,0 +1,413 @@
+#!/bin/sh
+# 60_repeater_bridge - Repeater "bridge thuan" (giong H196A) + sua loi ping quan tri.
+#
+# Nguyen tac:
+#  - apcli0 nam trong br0 -> LAN/WiFi thong minh voi upstream o lop 2.
+#  - DHCP server noi bo TAT: client LAN xin lease truc tiep tu router upstream
+#    (nhan ca gateway + DNS cua upstream, khong can NAT).
+#  - KHONG gia dinh upstream la 192.168.2.0/24. Tu dong do:
+#      * quet song song cac dia chi gateway pho bien bang ARP tren br0
+#      * uu tien gateway co MAC == BSSID cua AP dang ket noi
+#      * tu do IP con trong trong subnet tim duoc
+#      * luu ket qua vao /usercfg/repeater.conf (jffs2) -> boot sau tuc thi
+#    Mat ket noi / doi router / doi subnet -> watchdog do lai.
+#  - Khong hardcode DNS: doc tu cau hinh DNS cua router (DNS Server ->
+#    DHCP pool -> LAN interface -> DNS override), cuoi cung moi dung gateway.
+#  - ping trang quan tri: busybox ping dung resolver rieng cua ZTE
+#    (csp_gethostbynameMix trong libcommfun.so). Resolver nay doc
+#      /var/tmp/default_resolv.conf        (wancid + nameserver)
+#      /var/tmp/wancid_realname_map.conf   (map wancid -> ifname)
+#      /var/tmp/resolv.conf, default_resolv_proxy.conf
+#    va bind socket bang SO_BINDTODEVICE. Separator BAT BUOC la TAB.
+
+LOG=/usercfg/boot.log
+log(){ echo "$(date) [repeater] $*" >> "$LOG"; }
+
+F=/usercfg/features/60_repeater_bridge
+LOCK=/var/tmp/repeater.lock
+CONF=/usercfg/repeater.conf
+
+. $F/mode.sh
+
+WAN_IF=apcli0
+BR=br0
+MGMT_IP=192.168.22.253
+MGMT_NET=192.168.22.0/24
+IPFILE=/var/tmp/repeater.ip
+DNSFILE=/var/tmp/repeater.dns
+WD_PID=/var/tmp/repeater.wd.pid
+
+# 0) lock: watchdog co the goi apply.sh trong khi ban dang chay
+if [ -f $LOCK ]; then
+    lp=$(cat $LOCK 2>/dev/null)
+    if [ -n "$lp" ] && kill -0 "$lp" 2>/dev/null; then
+        log "apply.sh dang chay (pid $lp), bo qua lan nay"
+        exit 0
+    fi
+fi
+echo $$ > $LOCK
+trap 'rm -f $LOCK' EXIT INT TERM
+
+# 0b) watchdog LUON chay (ke ca khi dang o che do khac) de con theo doi
+#     viec nguoi dung bat lai repeater ma khong can reboot.
+if [ -f $WD_PID ] && kill -0 $(cat $WD_PID) 2>/dev/null; then
+    log "watchdog da chay"
+else
+    setsid /bin/sh $F/watchdog.sh >/dev/null 2>&1 &
+    echo $! > $WD_PID
+    log "watchdog bat dau pid=$!"
+fi
+
+# 1) CHI ap cau hinh khi dang o che do repeater. Che do khac -> don dep va thoat.
+if ! repeater_is_active; then
+    log "khong phai che do repeater (mode=$(repeater_current_mode)) -> bo qua"
+    repeater_cleanup
+    exit 0
+fi
+repeater_mark_active
+
+# 2) phai co apcli0 va da associate
+ip link show $WAN_IF >/dev/null 2>&1 || { log "ERR: khong co $WAN_IF"; exit 1; }
+n=0
+while [ $n -lt 90 ]; do
+    ip link show $WAN_IF 2>/dev/null | grep -q 'state UP' && break
+    sleep 3; n=$((n+3))
+done
+ip link show $WAN_IF 2>/dev/null | grep -q 'state UP' || { log "ERR: $WAN_IF chua associate"; exit 1; }
+
+# 2) apcli0 phai nam trong br0
+if ! brctl show $BR 2>/dev/null | grep -qw $WAN_IF; then
+    brctl addif $BR $WAN_IF && log "them $WAN_IF vao $BR"
+fi
+
+# 2b) HV3601P mac dinh chan ARP LAN<->WAN (arp_stolen=3), H196A = 0.
+if [ -w /proc/net/bridge/arp_stolen ]; then
+    v=$(cat /proc/net/bridge/arp_stolen 2>/dev/null | sed -n 1p)
+    [ "$v" = "0" ] || { echo 0 > /proc/net/bridge/arp_stolen && log "arp_stolen: $v -> 0"; }
+fi
+
+# 3) DHCP server noi bo TAT (client nhan lease tu upstream)
+if [ "$(sendcmd 1 DB p DHCP4sServer 2>/dev/null | sed -n 's/.*name="Enable" val="\([^"]*\)".*/\1/p' | sed -n 1p)" != "0" ]; then
+    sendcmd 1 DB set DHCP4sServer 0 Enable 0 >/dev/null 2>&1
+    log "DHCP4sServer -> 0"
+fi
+if [ "$(sendcmd 1 DB p DHCP4sPool 2>/dev/null | sed -n 's/.*name="Enable" val="\([^"]*\)".*/\1/p' | sed -n 1p)" != "0" ]; then
+    sendcmd 1 DB set DHCP4sPool 0 Status 0 >/dev/null 2>&1
+    sendcmd 1 DB set DHCP4sPool 0 Enable 0 >/dev/null 2>&1
+    log "DHCP4sPool -> 0"
+fi
+# DHCP client cua vendor gan cung DEV.IP.IF2 -> khong dung duoc tren br0
+sendcmd 1 DB set DHCP4CInfo 3 Enable 0 >/dev/null 2>&1
+sendcmd 1 DB set DHCP4CInfo 3 Status 0 >/dev/null 2>&1
+
+# 4) IP quan tri du phong (khong cap phat DHCP)
+ip -4 addr show $BR 2>/dev/null | grep -q "inet $MGMT_IP/" || \
+    ip addr add $MGMT_IP/24 dev $BR 2>/dev/null
+
+MYMAC=$(cat /sys/class/net/$BR/address 2>/dev/null)
+
+# ---- ham phu -------------------------------------------------------------
+
+# arping 1 lan tren br0, in ra MAC cua thiet bi tra loi (rong neu khong ai)
+arp_mac(){
+    out=$(arping -c 1 -w 1 -I $BR "$1" 2>/dev/null | sed -n 's/.*Unicast reply from [0-9.]* \[\([0-9A-Fa-f:]*\)\].*/\1/p' | tr 'A-F' 'a-f')
+    # bo reply cua chinh br0
+    for m in $out; do
+        [ "$m" = "$MYMAC" ] || echo "$m"
+    done
+}
+
+# gateway ung vien: moi subnet pho bien x {.1, .254}
+SUBNETS="192.168.0 192.168.1 192.168.2 192.168.3 192.168.4 192.168.5 192.168.8
+192.168.10 192.168.11 192.168.16 192.168.18 192.168.20 192.168.30 192.168.31
+192.168.32 192.168.50 192.168.68 192.168.88 192.168.99 192.168.100 192.168.101
+192.168.123 192.168.168 192.168.200 192.168.254 10.0.0 10.0.1 10.1.1 10.10.10
+172.16.0 172.20.10"
+
+# quet song song danh sach IP (chia lo 16 de khong mo qua nhieu process)
+scan_list(){
+    SFT=/var/tmp/repeater.scan
+    : > $SFT
+    BATCH=""
+    NB=0
+    for g in "$@"; do
+        BATCH="$BATCH $g"
+        NB=$((NB+1))
+        if [ $NB -ge 16 ]; then
+            _scan_run $BATCH $SFT
+            BATCH=""; NB=0
+        fi
+    done
+    [ -n "$BATCH" ] && _scan_run $BATCH $SFT
+    cat $SFT 2>/dev/null
+    rm -f $SFT
+}
+
+_scan_run(){
+    _b="$1"; _f="$2"
+    for g in $_b; do
+        (
+            m=$(arping -c 1 -w 1 -I $BR $g 2>/dev/null | sed -n 's/.*Unicast reply from [0-9.]* \[\([0-9A-Fa-f:]*\)\].*/\1/p' | tr 'A-F' 'a-f' | sed -n 1p)
+            [ -n "$m" ] && [ "$m" != "$MYMAC" ] && echo "$g $m" >> $_f
+        ) &
+    done
+    wait
+}
+
+# quet toan bo /24 cua 1 subnet, chia lo 32 IP (dung khi khong tim thay gateway)
+scan_subnet24(){
+    s3=$1
+    a=1
+    while [ $a -le 254 ]; do
+        batch=""
+        b=0
+        while [ $b -lt 32 ] && [ $a -le 254 ]; do
+            batch="$batch $s3.$a"
+            a=$((a+1)); b=$((b+1))
+        done
+        hit=$(scan_list $batch)
+        [ -n "$hit" ] && { echo "$hit"; return 0; }
+    done
+    return 1
+}
+
+# quet cac gateway ung vien pho bien
+scan_gateways(){
+    list=""
+    for s3 in $SUBNETS; do
+        list="$list $s3.1 $s3.254"
+    done
+    scan_list $list
+}
+
+# MAC cua AP dang ket noi (uu tien gateway trung MAC nay)
+AP_MAC=$(iw dev $WAN_IF link 2>/dev/null | sed -n 's/^Connected to \([0-9A-Fa-f:]\{17\}\).*/\1/p' | tr 'A-F' 'a-f')
+
+# chon IP trong /24 cua gateway, tranh .1 va tranh IP dang bi dung
+pick_ip(){
+    net3=$1
+    c=200
+    while [ $c -le 250 ]; do
+        cand=$net3.$c
+        m=$(arp_mac $cand)
+        if [ -z "$m" ]; then
+            echo $cand
+            return 0
+        fi
+        c=$((c+1))
+    done
+    echo "$net3.200"
+}
+
+# ---- 5) xac dinh upstream ----------------------------------------------
+
+GW=""; NET=""; MYIP=""
+if [ -f $CONF ]; then
+    GW=$(sed -n 's/^GW=//p' $CONF | sed -n 1p)
+    NET=$(sed -n 's/^NET=//p' $CONF | sed -n 1p)
+    MYIP=$(sed -n 's/^IP=//p' $CONF | sed -n 1p)
+fi
+
+if [ -n "$GW" ]; then
+    if [ -z "$(arp_mac $GW)" ]; then
+        log "gateway cu $GW khong tra loi ARP -> do lai"
+        GW=""; NET=""; MYIP=""
+    fi
+fi
+
+if [ -z "$GW" ]; then
+    # 5a) hoc tu bang neighbor (neu con phien truoc)
+    for ip in $(ip neigh show dev $BR 2>/dev/null | sed -n 's/^\([0-9.]*\) .*lladdr.*/\1/p'); do
+        case "$ip" in
+            $MGMT_IP|192.168.22.*) continue ;;
+        esac
+        base=$(echo "$ip" | sed -n 's/^\([0-9]*\.[0-9]*\.[0-9]*\)\.[0-9]*$/\1/p')
+        [ -n "$base" ] || continue
+        m=$(arp_mac $base.1)
+        if [ -n "$m" ]; then
+            GW=$base.1; NET=$base.0/24; break
+        fi
+    done
+fi
+
+if [ -z "$GW" ]; then
+    # 5b) quet cac gateway pho bien
+    log "quet gateway ung vien..."
+    RES=$(scan_gateways)
+    if [ -n "$RES" ]; then
+        # uu tien gateway co MAC trung AP MAC (AP chinh la router)
+        GW=""
+        if [ -n "$AP_MAC" ]; then
+            GW=$(echo "$RES" | awk -v b="$AP_MAC" '$2==b{print $1; exit}')
+            [ -n "$GW" ] && log "gateway $GW trung MAC AP ($AP_MAC)"
+        fi
+        [ -n "$GW" ] || GW=$(echo "$RES" | sed -n '1s/ .*//p')
+        base=$(echo "$GW" | sed -n 's/^\([0-9]*\.[0-9]*\.[0-9]*\)\.[0-9]*$/\1/p')
+        NET=$base.0/24
+        log "tim thay gateway $GW (net $NET)"
+    fi
+fi
+
+if [ -z "$GW" ]; then
+    # 5c) khong tim thay: quet toan bo vai subnet pho bien nhat
+    log "quet toan bo /24..."
+    for s3 in 192.168.0 192.168.1 192.168.2 192.168.3 10.0.0 192.168.4 192.168.5; do
+        hit=$(scan_subnet24 $s3)
+        if [ -n "$hit" ]; then
+            GW=""
+            if [ -n "$AP_MAC" ]; then
+                GW=$(echo "$hit" | awk -v b="$AP_MAC" '$2==b{print $1; exit}')
+            fi
+            [ -n "$GW" ] || GW=$(echo "$hit" | sed -n '1s/ .*//p')
+            NET=$s3.0/24
+            log "quet /24: gateway $GW (net $NET)"
+            break
+        fi
+    done
+fi
+
+if [ -z "$GW" ]; then
+    log "ERR: khong tim thay gateway upstream (giu $MGMT_IP de quan tri)"
+    ip route del default 2>/dev/null
+    exit 1
+fi
+
+# 6) chon IP cho thiet bi trong subnet upstream
+base=$(echo "$GW" | sed -n 's/^\([0-9]*\.[0-9]*\.[0-9]*\)\.[0-9]*$/\1/p')
+
+# 6a) upstream trung subnet LAN: chi doi LAN khi IP quan tri bi thiet bi khac chiem.
+#     (giu 192.168.22.253 neu con trong de khong doi dia chi quan tri cua nguoi dung)
+if [ "$base" = "192.168.22" ]; then
+    occ=$(arp_mac $MGMT_IP)
+    if [ -n "$occ" ]; then
+        log "CANH BAO: $MGMT_IP da bi upstream dung ($occ) -> doi LAN sang 192.168.123.253"
+        OLD=$MGMT_IP
+        MGMT_IP=192.168.123.253
+        MGMT_NET=192.168.123.0/24
+        ip addr del $OLD/24 dev $BR 2>/dev/null
+        ip addr add $MGMT_IP/24 dev $BR 2>/dev/null
+        sendcmd 1 DB set IPv4Address 0 IPAddress $MGMT_IP >/dev/null 2>&1
+        sendcmd 1 DB set DHCP4sPool 0 MinAddress 192.168.123.1 >/dev/null 2>&1
+        sendcmd 1 DB set DHCP4sPool 0 MaxAddress 192.168.123.252 >/dev/null 2>&1
+        sendcmd 1 DB set DHCP4sPool 0 IPRouters $MGMT_IP >/dev/null 2>&1
+        sendcmd 1 DB set DHCP4sPool 0 SubnetMask 255.255.255.0 >/dev/null 2>&1
+        sendcmd 1 DB save >/dev/null 2>&1
+        log "LAN moi: $MGMT_IP"
+    else
+        log "upstream la 192.168.22.x nhung $MGMT_IP con trong -> giu nguyen"
+    fi
+fi
+
+case "$MYIP" in
+    $base.*) ;;   # con dung subnet -> kiem tra con trong
+    *) MYIP="" ;;
+esac
+if [ -n "$MYIP" ]; then
+    m=$(arp_mac $MYIP)
+    if [ -n "$m" ]; then
+        log "IP cu $MYIP da bi dung ($m) -> do lai"
+        MYIP=""
+    fi
+fi
+[ -n "$MYIP" ] || MYIP=$(pick_ip $base)
+
+# 7) gan IP + route
+CUR=$(ip -4 addr show $BR 2>/dev/null | sed -n 's/.*inet \([0-9.]*\)\/.*/\1/p' | grep -v "^$MGMT_IP$")
+for a in $CUR; do
+    [ "$a" = "$MYIP" ] || ip addr del $a/24 dev $BR 2>/dev/null
+done
+ip -4 addr show $BR 2>/dev/null | grep -q "inet $MYIP/" || ip addr add $MYIP/24 dev $BR 2>/dev/null
+
+# xoa route cu tro ra br0 (tru mang LAN + mang upstream moi)
+ip route 2>/dev/null | grep " dev $BR " | sed -n 's/^\([0-9./]*\) .*/\1/p' | while read -r r; do
+    case "$r" in
+        default|$NET|$MGMT_NET) ;;
+        *) ip route del "$r" dev $BR 2>/dev/null ;;
+    esac
+done
+ip route replace $NET dev $BR src $MYIP
+ip route replace default via $GW dev $BR
+
+# bang policy cua ZTE (bat buoc de "ping -o DEV.IP.IF1" chay)
+ip route flush table table.DEV.IP.IF1 2>/dev/null
+ip route replace $MGMT_NET dev $BR table table.DEV.IP.IF1 2>/dev/null
+ip route replace $NET dev $BR table table.DEV.IP.IF1 2>/dev/null
+ip route replace default via $GW dev $BR table table.DEV.IP.IF1 2>/dev/null
+ip route replace $MGMT_NET dev $BR table table.csplan 2>/dev/null
+ip route replace $NET dev $BR table table.csplan 2>/dev/null
+ip route replace default via $GW dev $BR table table.csplan 2>/dev/null
+
+echo "GW=$GW
+NET=$NET
+IP=$MYIP" > $CONF
+echo "$MYIP" > $IPFILE
+log "upstream: gw=$GW net=$NET ip=$MYIP"
+
+# 8) DNS: lay tu cau hinh router, khong hardcode
+dbget(){ sendcmd 1 DB p "$1" 2>/dev/null | sed -n "s/.*name=\"$2\" val=\"\\([^\"]*\\)\".*/\\1/p" | sed -n 1p; }
+valid(){ case "$1" in ""|0.0.0.0|::) return 1 ;; *) return 0 ;; esac; }
+
+DNS1=""; DNS2=""
+for pair in "DNSSettings:SerIPAddress1:SerIPAddress2" \
+            "DHCP4sPool:DNSServers1:DNSServers2" \
+            "IPv4Address:Dns1:Dns2" \
+            "IPInterface:OverridedDNS1:OverridedDNS2"; do
+    [ -z "$DNS1" ] || break
+    tb=${pair%%:*}; rest=${pair#*:}; k1=${rest%%:*}; k2=${rest#*:}
+    v=$(dbget "$tb" "$k1"); valid "$v" && DNS1=$v
+    v=$(dbget "$tb" "$k2"); valid "$v" && DNS2=$v
+done
+[ -n "$DNS1" ] || DNS1=$GW
+echo "$DNS1" > $DNSFILE
+log "DNS = $DNS1 ${DNS2:+$DNS2}"
+
+# 9) firewall + NAT chi cho client cu con lease $MGMT_NET
+echo 1 > /proc/sys/net/ipv4/ip_forward
+iptables -C FORWARD -s $MGMT_NET -j ACCEPT 2>/dev/null || iptables -I FORWARD 1 -s $MGMT_NET -j ACCEPT
+iptables -C FORWARD -d $MGMT_NET -m state --state ESTABLISHED,RELATED -j ACCEPT 2>/dev/null || \
+    iptables -I FORWARD 2 -d $MGMT_NET -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+# don rule SNAT/DNAT cu (IP hoac DNS cua lan chay truoc)
+iptables -t nat -S POSTROUTING 2>/dev/null | grep -- "-s $MGMT_NET -o $BR -j SNAT" | \
+    sed -n 's/^-A \(.*\)$/\1/p' | while IFS= read -r r; do iptables -t nat -D $r 2>/dev/null; done
+iptables -t nat -S PREROUTING 2>/dev/null | grep -- "-s $MGMT_NET -i $BR -p" | grep -- "--dport 53" | \
+    sed -n 's/^-A \(.*\)$/\1/p' | while IFS= read -r r; do iptables -t nat -D $r 2>/dev/null; done
+
+iptables -t nat -I POSTROUTING 1 -s $MGMT_NET -o $BR -j SNAT --to-source $MYIP
+for p in udp tcp; do
+    iptables -t nat -I PREROUTING 1 -i $BR -s $MGMT_NET -p $p --dport 53 -j DNAT --to-destination $DNS1
+done
+
+# 10) SUA LOI PING QUAN TRI: resolv dung TAB
+{
+    printf 'wancid\tDEV.IP.IF1\n'
+    printf 'IPMode\t.\n'
+    printf 'nameserver\t%s\n' "$DNS1"
+    [ -n "$DNS2" ] && printf 'nameserver\t%s\n' "$DNS2"
+} > /var/tmp/default_resolv.conf
+
+{
+    printf 'wancid\tDEV.IP.IF1\n'
+    printf 'IPMode\t.\n'
+    printf 'ifname\t%s\n' "$BR"
+    printf 'nameserver\t%s\n' "$DNS1"
+    [ -n "$DNS2" ] && printf 'nameserver\t%s\n' "$DNS2"
+} > /var/tmp/resolv.conf
+
+printf 'DEV.IP.IF1\t%s\nDEV.IP.IF2\t\nDEV.IP.IF3\t\n' "$BR" > /var/tmp/wancid_realname_map.conf
+
+# dnsmasq cua ZTE doc file proxy (format resolv.conf thuong, khong TAB)
+{
+    printf 'nameserver %s\n' "$DNS1"
+    [ -n "$DNS2" ] && printf 'nameserver %s\n' "$DNS2"
+} > /var/tmp/default_resolv_proxy.conf
+
+rm -f /var/tmp/dnscache /var/tmp/dnscachetmp
+log "resolv files ghi voi TAB, ifname=$BR"
+
+# 11) don mount cau hinh routed cu
+umount /etc/resolv.conf 2>/dev/null
+umount /etc/hosts 2>/dev/null
+
+log "done (ip=$MYIP gw=$GW DNS=$DNS1 LAN=$MGMT_IP, DHCP server OFF)"
+exit 0

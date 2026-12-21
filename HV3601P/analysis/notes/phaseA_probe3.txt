@@ -1,0 +1,196 @@
+===CMD ls -la /proc/tm/; cat /proc/tm/shell===
+ls -la /proc/tm/; cat /proc/tm/shell; echo __M''K__
+dr-xr-xr-x    2 root     root             0 Jan  1 00:06 .
+dr-xr-xr-x   82 root     root             0 Jan  1 00:00 ..
+-r--r--rwx    1 root     root             0 Jan  1 00:06 shell
+NULL
+__MK__
+/ # 
+===CMD echo h > /proc/tm/shell; echo RC=$?; cat /proc/tm/shell===
+echo h > /proc/tm/shell; echo RC=$?; cat /proc/tm/shell; echo __M''K__
+RC=0
+NULL
+__MK__
+/ # 
+===CMD echo jiffies > /proc/tm/shell; echo RC=$?; cat /proc/tm/shell===
+echo jiffies > /proc/tm/shell; echo RC=$?; cat /proc/tm/shell; echo __M''K__
+RC=0
+NULL
+__MK__
+/ # 
+===CMD echo -a jiffies > /proc/tm/shell; echo RC=$?; cat /proc/tm/shell===
+echo -a jiffies > /proc/tm/shell; echo RC=$?; cat /proc/tm/shell; echo __M''
+K__
+RC=0
+NULL
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE 'key|hardcode|scramble|otp|efuse' | grep -viE '\[(mtlk|mac80211|ieee80211|cfg80211|compat|mtlkroot)' | sed -n '1,120p'===
+cat /proc/kallsyms | grep -iE 'key|hardcode|scramble|otp|efuse' | grep -viE 
+'\[(mtlk|mac80211|ieee80211|cfg80211|compat|mtlkroot)' | sed -n '1,120p'; echo _
+_M''K__
+c000c500 T pdt_bootparam_init
+c000f41c T platform_can_cpu_hotplug
+c0030710 T __alloc_workqueue_key
+c0033520 W compat_sys_keyctl
+c0033520 W sys_add_key
+c0033520 W sys_keyctl
+c0033520 W sys_request_key
+c0046eec T __wake_up_locked_key
+c00473e8 T __wake_up_sync_key
+c0047cb4 t cpudl_change_key
+c0059778 T init_timer_key
+c00669f8 t get_futex_key_refs
+c0066a50 t get_futex_key
+c00673c8 t drop_futex_key_refs
+c0069b74 t hotplug_cfd
+c00adb44 T memblock_mark_hotplug
+c00adbcc T memblock_clear_hotplug
+c0156b14 t setkey
+c0158a8c t setkey
+c0159ad8 t setkey
+c015a9ec t setkey
+c015aabc t async_setkey
+c015bff8 t ahash_nosetkey
+c015c724 T crypto_ahash_setkey
+c015c8a4 t shash_no_setkey
+c015ca6c T crypto_shash_setkey
+c015caf8 t shash_async_setkey
+c015cb00 t shash_compat_setkey
+c015dbc8 t crypto_cmac_digest_setkey
+c015fd5c t crypto_ctr_setkey
+c0160058 t crypto_rfc3686_setkey
+c016043c t crypto_ccm_setkey
+c0160694 t crypto_rfc4309_setkey
+c016164c T crypto_aes_expand_key
+c0161ac4 T crypto_aes_set_key
+c0163f5c t arc4_set_key
+c016430c t chksum_setkey
+c0174830 T blk_mq_disable_hotplug
+c017483c T blk_mq_enable_hotplug
+c01b3530 T set_pcie_hotplug_bridge
+c01b555c T pci_ignore_hotplug
+c01b69e0 t pci_reset_hotplug_slot
+c01bd250 T pci_vpd_find_info_keyword
+c01c0e2c t quirk_hotplug_bridge
+c01da72c t sysrq_of_get_keyreset_config
+c01da810 t __sysrq_swap_key_ops
+c01da890 T register_sysrq_key
+c01da898 T unregister_sysrq_key
+c01da90c T __sysrq_get_key_op
+c01e6984 T lock_device_hotplug
+c01e6990 T unlock_device_hotplug
+c01e699c T lock_device_hotplug_sysfs
+c01eb4b0 T cpu_is_hotpluggable
+c0205974 T scsi_get_device_flags_keyed
+c0205b20 T scsi_dev_info_list_del_keyed
+c0205eb8 T scsi_dev_info_list_add_keyed
+c0218484 T ata_scsi_hotplug
+c0226a50 t otp_select_filemode
+c0228064 T AES_set_encrypt_key
+c0228454 T AES_set_decrypt_key
+c0230db0 t do_otp_write
+c02342e8 t do_otp_lock
+c02375ec t cfi_amdstd_otp_walk
+c02780f4 T ps2_is_keyboard_id
+c0278934 t input_fetch_keycode
+c0278970 t input_default_setkeycode
+c0278bf8 T input_get_keycode
+c027952c t input_default_getkeycode
+c0279f34 T input_set_keycode
+c027a050 t input_repeat_key
+c027a128 t input_dev_release_keys
+c027b1f8 t input_dev_show_cap_key
+c027bee8 T input_mt_get_slot_by_key
+c029bc3c T hid_check_keys_pressed
+c029cfb0 t match_keycode
+c029cfe0 t hidinput_find_key
+c02a2700 t hidinput_getkeycode
+c02a2770 t hidinput_setkeycode
+c02ccd20 T flow_hash_from_keys
+c02cd9c8 t proc_do_rss_key
+c02d88ac T netdev_rss_key_fill
+c02fd588 t u32_delete_key_freepf_rcu
+c02fe65c t u32_delete_key_rcu
+c03136e8 T nf_ct_gre_keymap_add
+c0313894 T nf_ct_gre_keymap_destroy
+c032fb74 t nft_hash_key
+c0337dec T __ip_route_output_key
+c0360c70 T tcp_ca_get_name_by_key
+c0360d30 T tcp_ca_get_key_by_name
+c0360d44 T tcp_ca_find_key
+c0363190 T tcp_fastopen_init_key_once
+c036ae8c t arp_key_eq
+c0383780 t proc_tcp_fastopen_key
+c03bd19c t ndisc_key_eq
+c0405b20 T led_key_pdt_init
+c0405b30 T KeyInstallCallbacks
+c0405bc0 T KeyInstallEventCallback
+c0406348 t ProcessKeyEvent
+c0406a80 t ProcKeyRead
+c0407294 t TestGetKeyGPIO
+c0407350 T CspSetKeyInfo
+c0407470 t ScanForLedAndKey
+c0408184 T GetKeyState
+c04082ec T SetKeyAutoTest
+c0408388 T LedkeymodIoctl
+c0408d58 T LedkeymodInit
+c04098cc T LedkeymodExit
+c04367b8 T ffe_get_flow_valid_key
+c04368e8 T ffe_copy_flow_key
+c0436a98 T ffe_init_flow_key
+c0437a18 T ffe_calc_key_len
+c043b45c t ffe_init_tuple_key_by_conntrack
+c0450078 T KeyGpioInit
+c0450088 T GetKeyGpio
+c0455d40 t pdt_bootparam_init.part.4
+c04a3eb0 R sata_deb_timing_hotplug
+c04ae48c r ethtool_stats_keys
+c04aeb64 r keyboard_ids.22816
+c04b2814 r hid_keyboard
+c04bc918 r ic_bootp_cookie
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE 'AES|aes_' | sed -n '1,60p'===
+cat /proc/kallsyms | grep -iE 'AES|aes_' | sed -n '1,60p'; echo __M''K__
+c016164c T crypto_aes_expand_key
+c0161ac4 T crypto_aes_set_key
+c0161aec t aes_encrypt
+c0162d18 t aes_decrypt
+c0228064 T AES_set_encrypt_key
+c0228454 T AES_set_decrypt_key
+c02286f8 T AES_encrypt
+c0228c2c T AES_decrypt
+c05d1248 R __ksymtab_crypto_aes_expand_key
+c05d1250 R __ksymtab_crypto_aes_set_key
+c05dca7b r __kstrtab_crypto_aes_set_key
+c05dca8e r __kstrtab_crypto_aes_expand_key
+c06260a4 t aes_init
+c063daa8 t aes_fini
+c0647c64 t __initcall_aes_init6
+c067d6d0 d aes_alg
+bf2824ac t ieee80211_aes_cmac_key_setup [mac80211]
+bf272784 t ieee80211_crypto_aes_cmac_encrypt    [mac80211]
+bf272cfc t ieee80211_crypto_aes_gmac_encrypt    [mac80211]
+bf282738 t ieee80211_aes_gmac_key_free  [mac80211]
+bf282398 t ieee80211_aes_cmac   [mac80211]
+bf2824f4 t ieee80211_aes_gmac   [mac80211]
+bf2826c0 t ieee80211_aes_gmac_key_setup [mac80211]
+bf2824ec t ieee80211_aes_cmac_key_free  [mac80211]
+bf272ea0 t ieee80211_crypto_aes_gmac_decrypt    [mac80211]
+bf28242c t ieee80211_aes_cmac_256       [mac80211]
+bf272a3c t ieee80211_crypto_aes_cmac_decrypt    [mac80211]
+bf2728e0 t ieee80211_crypto_aes_cmac_256_encrypt        [mac80211]
+bf272b9c t ieee80211_crypto_aes_cmac_256_decrypt        [mac80211]
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE ' (jiffies|init_task|init_cred|sys_call_table|init_mm)$'===
+cat /proc/kallsyms | grep -iE ' (jiffies|init_task|init_cred|sys_call_table|
+init_mm)$'; echo __M''K__
+c000a504 T sys_call_table
+c06500a0 D jiffies
+c0659678 D init_task
+c067a0b8 D init_cred
+c067bd30 D init_mm
+__MK__
+/ # 

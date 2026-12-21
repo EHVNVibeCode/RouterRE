@@ -1,0 +1,225 @@
+===CMD cat /proc/kallsyms | grep -i 'zx_denali' | sed -n '1,80p'===
+cat /proc/kallsyms | grep -i 'zx_denali' | sed -n '1,80p'; echo __M''K__
+__MK__
+/ # 
+===CMD ls /sys/module/zx_denali_nand/ 2>&1; ls /sys/module/zx_denali_nand/sections 2>&1===
+ls /sys/module/zx_denali_nand/ 2>&1; ls /sys/module/zx_denali_nand/sections 
+2>&1; echo __M''K__
+parameters  uevent
+ls: /sys/module/zx_denali_nand/sections: No such file or directory
+__MK__
+/ # 
+===CMD for f in /sys/module/zx_denali_nand/sections/*; do echo $f=$(cat $f); done 2>&1===
+for f in /sys/module/zx_denali_nand/sections/*; do echo $f=$(cat $f); done 2
+>&1; echo __M''K__
+cat: can't open '/sys/module/zx_denali_nand/sections/*': No such file or directory
+/sys/module/zx_denali_nand/sections/*=
+__MK__
+/ # 
+===CMD for f in /sys/module/zx_denali_nand/parameters/*; do echo $f=$(cat $f); done 2>&1===
+for f in /sys/module/zx_denali_nand/parameters/*; do echo $f=$(cat $f); done
+ 2>&1; echo __M''K__
+/sys/module/zx_denali_nand/parameters/onfi_timing_mode=-1
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE 'scramble|descramble|AES_decrypt|AES_encrypt|aes_decrypt|aes_encrypt'===
+cat /proc/kallsyms | grep -iE 'scramble|descramble|AES_decrypt|AES_encrypt|a
+es_decrypt|aes_encrypt'; echo __M''K__
+c0161aec t aes_encrypt
+c0162d18 t aes_decrypt
+c02286f8 T AES_encrypt
+c0228c2c T AES_decrypt
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE ' _text$| _etext$| _sdata$| _edata$| __bss'===
+cat /proc/kallsyms | grep -iE ' _text$| _etext$| _sdata$| _edata$| __bss'; e
+cho __M''K__
+c0008000 T _text
+c0615d10 T _etext
+c064e000 D _sdata
+c0696040 D _edata
+c0696040 B __bss_start
+c088afe8 B __bss_stop
+__MK__
+/ # 
+===CMD hexdump -C -s 0x40000000 -n 64 /dev/mem===
+hexdump -C -s 0x40000000 -n 64 /dev/mem; echo __M''K__
+40000000  65 00 63 73 70 5f 67 65  74 68 6f 73 74 62 79 6e  |e.csp_gethostbyn|
+40000010  61 6d 65 4d 69 78 00 72  65 6e 61 6d 65 00 63 73  |ameMix.rename.cs|
+40000020  70 55 6e 4c 6f 63 6b 00  73 74 72 63 61 74 00 62  |pUnLock.strcat.b|
+40000030  69 6e 64 00 69 66 5f 6e  61 6d 65 74 6f 69 6e 64  |ind.if_nametoind|
+40000040
+__MK__
+/ # 
+===CMD hexdump -C -s 0x40008000 -n 64 /dev/mem===
+hexdump -C -s 0x40008000 -n 64 /dev/mem; echo __M''K__
+40008000  b6 29 00 eb 00 90 0f e1  1a 90 29 e2 1f 00 19 e3  |.)........).....|
+40008010  1f 90 c9 e3 d3 90 89 e3  04 00 00 1a 01 9c 89 e3  |................|
+40008020  0c e0 8f e2 09 f0 6f e1  0e f3 2e e1 6e 00 60 e1  |......o.....n.`.|
+40008030  09 f0 21 e1 10 9f 10 ee  1b 05 00 eb 05 a0 b0 e1  |..!.............|
+40008040
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE 'nand_read|nand_write|denali|spifc' | sed -n '1,80p'===
+cat /proc/kallsyms | grep -iE 'nand_read|nand_write|denali|spifc' | sed -n '
+1,80p'; echo __M''K__
+c0240198 t nand_read_byte
+c02401b0 t nand_read_byte16
+c02401cc t nand_read_word
+c02401e4 t nand_write_byte
+c0240210 t nand_write_byte16
+c02403b4 t nand_read_page_raw_syndrome
+c02404a0 t nand_read_page_swecc
+c02405f0 t nand_read_subpage
+c02408ac t nand_read_page_hwecc
+c0240a20 t nand_read_page_hwecc_oob_first
+c0240b84 t nand_read_page_syndrome
+c0240cdc t nand_read_oob_std
+c0240d18 t nand_read_oob_syndrome
+c0240e14 t nand_write_oob_std
+c0240e84 t nand_write_oob_syndrome
+c024101c t nand_write_page_raw_syndrome
+c0241108 t nand_write_page_swecc
+c02411cc t nand_write_page_hwecc
+c02412a8 t nand_write_page_syndrome
+c0241a3c t nand_read_buf16
+c0241a4c t nand_read_buf
+c0241a58 t nand_write_buf16
+c0241a68 t nand_write_buf
+c0241a74 t nand_write_page
+c0241bc4 t nand_write_subpage_hwecc
+c0243194 t nand_write_oob
+c0243248 t panic_nand_write
+c02432cc t nand_write
+c0243394 t nand_read_page_raw
+c02433d8 t nand_write_page_raw
+c0245494 t nand_read_oob
+c02457e4 t nand_read
+c02481e4 T denali_dt_probe
+c02483cc t denali_dt_remove
+c02483ec t zte_spifc_dt_remove
+c024840c t zte_spifc_dt_probe
+c0248644 t zx_nand_read_byte
+c02486a4 t denali_select_chip
+c02487a8 t denali_erase
+c02489f4 t denali_isr
+c0248b28 T denali_remove
+c0248ba8 t denali_setup_dma.constprop.6
+c02491d4 t denali_read_oob
+c0249ce4 t denali_write_oob
+c024a044 T denali_drv_init
+c024a080 T denali_read_status
+c024a148 T denali_bank_reset
+c024a1c8 T denali_readid
+c024a85c T denali_init
+c024aeac t spifcnand_nand_select_chip
+c024aeb0 T spifcnand_block_markbad
+c024af40 t spifcnand_nand_read_page_std
+c024af5c t spifcnand_nand_write_page_lowlevel
+c024af64 t spifcnand_nand_write_oob_std
+c024af7c t spifcnand_nand_read_oob_std
+c024b0d4 t spifcnand_nand_write_page_pre
+c024b204 T spifcnand_nand_remove
+c024b358 T spifc_clkpause_en
+c024b374 T spifc_enable
+c024b390 T spifc_start
+c024b3a4 T spifc_clear_fifo
+c024b3bc T spifc_clear_int
+c024b3ec T spifc_cmd_end
+c024b400 T spifc_read_fifo
+c024b504 t spifcnand_read_byte
+c024b590 T spifc_write_fifo
+c024b654 T spifc_config_cmd
+c024bce0 T spifc_config_mode
+c024be10 T spifcnand_nand_wait
+c024c9d0 t spifcnand_nand_wait_common
+c024cb30 T spi_nand_write_enable
+c024cf08 t spifcnand_nand_write_oob
+c024d0b4 t spifcnand_nand_cmdfunc
+c024d254 T spifcnand_nand_int
+c024d888 t spifcnand_nand_read_oob
+c024d914 t spifcnand_nand_read_page
+c024dcb0 t spifcnand_nand_write_page
+c04a7d04 r denali_nand_dt_ids
+c04a7e8c r zte_spifc_dt_ids
+c05ca7d0 R __ksymtab_denali_init
+__MK__
+/ # 
+===CMD ls /sys/class/mtd/; for f in /sys/class/mtd/mtd8/*; do echo $f=$(cat $f 2>/dev/null); done 2>&1===
+ls /sys/class/mtd/; for f in /sys/class/mtd/mtd8/*; do echo $f=$(cat $f 2>/d
+ev/null); done 2>&1; echo __M''K__
+mtd0     mtd10    mtd11ro  mtd2ro   mtd4     mtd5ro   mtd7     mtd8ro
+mtd0ro   mtd10ro  mtd1ro   mtd3     mtd4ro   mtd6     mtd7ro   mtd9
+mtd1     mtd11    mtd2     mtd3ro   mtd5     mtd6ro   mtd8     mtd9ro
+/sys/class/mtd/mtd8/bad_blocks=0
+/sys/class/mtd/mtd8/bbt_blocks=0
+/sys/class/mtd/mtd8/bitflip_threshold=1
+/sys/class/mtd/mtd8/corrected_bits=0
+/sys/class/mtd/mtd8/dev=90:16
+/sys/class/mtd/mtd8/ecc_failures=0
+/sys/class/mtd/mtd8/ecc_step_size=512
+/sys/class/mtd/mtd8/ecc_strength=1
+/sys/class/mtd/mtd8/erasesize=131072
+/sys/class/mtd/mtd8/flags=0x400
+/sys/class/mtd/mtd8/mtdblock8=
+/sys/class/mtd/mtd8/name=rootfs
+/sys/class/mtd/mtd8/numeraseregions=0
+/sys/class/mtd/mtd8/offset=10878976
+/sys/class/mtd/mtd8/oobsize=64
+/sys/class/mtd/mtd8/power=
+/sys/class/mtd/mtd8/size=17039360
+/sys/class/mtd/mtd8/subpagesize=2048
+/sys/class/mtd/mtd8/subsystem=
+/sys/class/mtd/mtd8/type=nand
+/sys/class/mtd/mtd8/uevent=MAJOR=90 MINOR=16 DEVNAME=mtd8 DEVTYPE=mtd
+/sys/class/mtd/mtd8/writesize=2048
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE 'mtdchar|mtd_read|mtdblock' | sed -n '1,40p'===
+cat /proc/kallsyms | grep -iE 'mtdchar|mtd_read|mtdblock' | sed -n '1,40p'; 
+echo __M''K__
+c02221d0 T mtd_read_fact_prot_reg
+c0222248 T mtd_read_user_prot_reg
+c0222690 T mtd_read_oob
+c0222e78 T mtd_read
+c02265c4 t mtdchar_mmap
+c02265cc t mtdchar_close
+c022661c t mtdchar_open
+c0226700 t mtdchar_erase_callback
+c0226714 t mtdchar_writeoob
+c02268b0 t mtdchar_readoob
+c0226b00 t mtdchar_ioctl
+c0227b84 t mtdchar_unlocked_ioctl
+c0227bc8 t mtdchar_write
+c0227e34 t mtdchar_read
+c0228038 t mtdchar_lseek
+c022ab58 t mtdblock_remove_dev
+c022ab5c t mtdblock_add_mtd
+c022ad6c t mtdblock_flush
+c022adc0 t mtdblock_release
+c022ae24 t mtdblock_open
+c022ae94 t mtdblock_readsect
+c022af98 t mtdblock_writesect
+c05d29c0 R __ksymtab_mtd_read
+c05d29c8 R __ksymtab_mtd_read_fact_prot_reg
+c05d29d0 R __ksymtab_mtd_read_oob
+c05d29d8 R __ksymtab_mtd_read_user_prot_reg
+c05e520d r __kstrtab_mtd_read_user_prot_reg
+c05e523b r __kstrtab_mtd_read_fact_prot_reg
+c05e5269 r __kstrtab_mtd_read_oob
+c05e5290 r __kstrtab_mtd_read
+c062a610 T init_mtdchar
+c062a6c4 t init_mtdblock
+c063dd1c T cleanup_mtdchar
+c063dd7c t cleanup_mtdblock
+c0647cd8 t __initcall_init_mtdblock6
+c0681600 d mtdblock_tr
+__MK__
+/ # 
+===CMD dmesg 2>&1 | sed -n '1,5p'; cat /proc/sys/kernel/dmesg_restrict 2>&1===
+dmesg 2>&1 | sed -n '1,5p'; cat /proc/sys/kernel/dmesg_restrict 2>&1; echo _
+_M''K__
+/bin/sh: dmesg: not found
+0
+__MK__
+/ # 

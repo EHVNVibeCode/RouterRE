@@ -1,0 +1,42 @@
+===CMD hexdump -C -s 0x0 -n 64 /dev/mtd11===
+hexdump -C -s 0x0 -n 64 /dev/mtd11; echo __M''K__
+00000000  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+00000040
+__MK__
+/ # 
+===CMD chmod 755 /tmp/wmtd11; /tmp/wmtd11; echo "WRET=$?"===
+chmod 755 /tmp/wmtd11; /tmp/wmtd11; echo "WRET=$?"; echo __M''K__
+WRET=0
+__MK__
+/ # 
+===CMD hexdump -C -s 0x0 -n 96 /dev/mtd11===
+hexdump -C -s 0x0 -n 96 /dev/mtd11; echo __M''K__
+00000000  00 01 02 03 04 05 06 07  08 09 0a 0b 0c 0d 0e 0f  |................|
+00000010  10 11 12 13 14 15 16 17  18 19 1a 1b 1c 1d 1e 1f  |................|
+00000020  20 21 22 23 24 25 26 27  28 29 2a 2b 2c 2d 2e 2f  | !"#$%&'()*+,-./|
+00000030  30 31 32 33 34 35 36 37  38 39 3a 3b 3c 3d 3e 3f  |0123456789:;<=>?|
+00000040  40 41 42 43 44 45 46 47  48 49 4a 4b 4c 4d 4e 4f  |@ABCDEFGHIJKLMNO|
+00000050  50 51 52 53 54 55 56 57  58 59 5a 5b 5c 5d 5e 5f  |PQRSTUVWXYZ[\]^_|
+00000060
+__MK__
+/ # 
+===CMD hexdump -C -s 0x7f0 -n 64 /dev/mtd11===
+hexdump -C -s 0x7f0 -n 64 /dev/mtd11; echo __M''K__
+000007f0  f0 f1 f2 f3 f4 f5 f6 f7  f8 f9 fa fb fc fd fe ff  |................|
+00000800  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+*
+00000830
+__MK__
+/ # 
+===CMD for f in ecc_failures corrected_bits bad_blocks; do echo -n "$f="; cat /sys/class/mtd/mtd11/$f 2>/dev/null; echo; done===
+for f in ecc_failures corrected_bits bad_blocks; do echo -n "$f="; cat /sys/
+class/mtd/mtd11/$f 2>/dev/null; echo; done; echo __M''K__
+ecc_failures=0
+
+corrected_bits=0
+
+bad_blocks=0
+
+__MK__
+/ # 

@@ -1,0 +1,412 @@
+===CMD id; uname -a; cat /proc/version===
+id; uname -a; cat /proc/version; echo __M''K__
+uid=0(root) gid=0(root)
+Linux HV3601P V9.2 4.1.25 #2 SMP Tue Aug 20 16:21:49 CST 2024 armv7l GNU/Linux
+Linux version 4.1.25 (root@75e1af70952f) (gcc version 4.9.3 (Buildroot 2015.08.1-svn1486) ) #2 SMP Tue Aug 20 16:21:49 CST 2024
+__MK__
+/ # 
+===CMD cat /proc/cmdline; cat /proc/mtd===
+cat /proc/cmdline; cat /proc/mtd; echo __M''K__
+console=ttyAMA0,115200n8 root=/dev/mtdblock8 ro rootfstype=jffs2 mem=256M; U-Boot V1.0.0 20240402171333 0x700000 0x0 0xaf 0xa3
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "Whole flash"
+mtd1: 00100000 00020000 "Bootloader"
+mtd2: 00100000 00020000 "tag"
+mtd3: 00100000 00020000 "wifi"
+mtd4: 00200000 00020000 "usercfg"
+mtd5: 00200000 00020000 "defcfg"
+mtd6: 00360000 00020000 "kernel1"
+mtd7: 00360000 00020000 "kernel2"
+mtd8: 01040000 00020000 "rootfs"
+mtd9: 00500000 00020000 "cuInformbin"
+mtd10: 00100000 00020000 "cuInformconf"
+mtd11: 00200000 00020000 "other"
+__MK__
+/ # 
+===CMD lsmod; cat /proc/modules===
+lsmod; cat /proc/modules; echo __M''K__
+
+mtlk 1578556 0 - Live 0xbf32d000 (O)
+mtlkroot 273888 1 mtlk, Live 0xbf2df000 (O)
+mac80211 394739 1 mtlk, Live 0xbf269000 (O)
+cfg80211 307685 2 mtlk,mac80211, Live 0xbf20b000 (O)
+compat 38415 4 mtlk,mtlkroot,mac80211,cfg80211, Live 0xbf1fa000 (O)
+idmfdb 54075 0 - Live 0xbf1e7000 (O)
+switch 161439 1 idmfdb, Live 0xbf1b1000 (O)
+tm 1176859 2 mtlk,switch, Live 0xbf055000 (O)
+plat_zxylzb_9128S 169269 7 mtlk,mtlkroot,mac80211,cfg80211,idmfdb,switch,tm, Live 0xbf01f000 (O)
+zx_ponreg 2256 2 switch,tm, Live 0xbf01b000 (O)
+patch 2057 0 - Live 0xbf017000 (O)
+shellproc 47904 1 patch,[permanent], Live 0xbf007000 (O)
+bspdriver 8607 0 - Live 0xbf000000 (O)
+mtlk 1578556 0 - Live 0xbf32d000 (O)
+mtlkroot 273888 1 mtlk, Live 0xbf2df000 (O)
+mac80211 394739 1 mtlk, Live 0xbf269000 (O)
+cfg80211 307685 2 mtlk,mac80211, Live 0xbf20b000 (O)
+compat 38415 4 mtlk,mtlkroot,mac80211,cfg80211, Live 0xbf1fa000 (O)
+idmfdb 54075 0 - Live 0xbf1e7000 (O)
+switch 161439 1 idmfdb, Live 0xbf1b1000 (O)
+tm 1176859 2 mtlk,switch, Live 0xbf055000 (O)
+plat_zxylzb_9128S 169269 7 mtlk,mtlkroot,mac80211,cfg80211,idmfdb,switch,tm, Live 0xbf01f000 (O)
+zx_ponreg 2256 2 switch,tm, Live 0xbf01b000 (O)
+patch 2057 0 - Live 0xbf017000 (O)
+shellproc 47904 1 patch,[permanent], Live 0xbf007000 (O)
+bspdriver 8607 0 - Live 0xbf000000 (O)
+__MK__
+/ # 
+===CMD cat /proc/crypto===
+cat /proc/crypto; echo __M''K__
+name         : ccm(aes)
+driver       : ccm_base(ctr(aes-generic),aes-generic)
+module       : kernel
+priority     : 200
+refcnt       : 4
+selftest     : passed
+internal     : no
+type         : aead
+async        : no
+blocksize    : 1
+ivsize       : 16
+maxauthsize  : 16
+geniv        : <built-in>
+
+name         : ctr(aes)
+driver       : ctr(aes-generic)
+module       : kernel
+priority     : 100
+refcnt       : 4
+selftest     : passed
+internal     : no
+type         : givcipher
+async        : no
+blocksize    : 1
+min keysize  : 16
+max keysize  : 32
+ivsize       : 16
+geniv        : chainiv
+
+name         : ctr(aes)
+driver       : ctr(aes-generic)
+module       : kernel
+priority     : 100
+refcnt       : 4
+selftest     : passed
+internal     : no
+type         : blkcipher
+blocksize    : 1
+min keysize  : 16
+max keysize  : 32
+ivsize       : 16
+geniv        : chainiv
+
+name         : stdrng
+driver       : krng
+module       : kernel
+priority     : 200
+refcnt       : 2
+selftest     : passed
+internal     : no
+type         : rng
+seedsize     : 0
+
+name         : lzo
+driver       : lzo-generic
+module       : kernel
+priority     : 0
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : compression
+
+name         : crct10dif
+driver       : crct10dif-generic
+module       : kernel
+priority     : 100
+refcnt       : 2
+selftest     : passed
+internal     : no
+type         : shash
+blocksize    : 1
+digestsize   : 2
+
+name         : crc32c
+driver       : crc32c-generic
+module       : kernel
+priority     : 100
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : shash
+blocksize    : 1
+digestsize   : 4
+
+name         : deflate
+driver       : deflate-generic
+module       : kernel
+priority     : 0
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : compression
+
+name         : ecb(arc4)
+driver       : ecb(arc4)-generic
+module       : kernel
+priority     : 100
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : blkcipher
+blocksize    : 1
+min keysize  : 1
+max keysize  : 256
+ivsize       : 0
+geniv        : <default>
+
+name         : arc4
+driver       : arc4-generic
+module       : kernel
+priority     : 0
+refcnt       : 15
+selftest     : passed
+internal     : no
+type         : cipher
+blocksize    : 1
+min keysize  : 1
+max keysize  : 256
+
+name         : aes
+driver       : aes-generic
+module       : kernel
+priority     : 100
+refcnt       : 7
+selftest     : passed
+internal     : no
+type         : cipher
+blocksize    : 16
+min keysize  : 16
+max keysize  : 32
+
+name         : sha224
+driver       : sha224-generic
+module       : kernel
+priority     : 0
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : shash
+blocksize    : 64
+digestsize   : 28
+
+name         : sha256
+driver       : sha256-generic
+module       : kernel
+priority     : 0
+refcnt       : 1
+selftest     : passed
+internal     : no
+type         : shash
+blocksize    : 64
+digestsize   : 32
+
+__MK__
+/ # 
+===CMD ls /sys/kernel/debug/ 2>&1; ls /sys/kernel/debug/mtd 2>&1; ls /sys/kernel/debug/nand 2>&1===
+ls /sys/kernel/debug/ 2>&1; ls /sys/kernel/debug/mtd 2>&1; ls /sys/kernel/de
+bug/nand 2>&1; echo __M''K__
+bdi                 gpio                pinctrl             sleep_time
+clk                 hid                 pm_qos              ubi
+extfrag             ieee80211           ras
+fault_around_bytes  memblock            regmap
+ls: /sys/kernel/debug/mtd: No such file or directory
+ls: /sys/kernel/debug/nand: No such file or directory
+__MK__
+/ # 
+===CMD cat /proc/iomem===
+cat /proc/iomem; echo __M''K__
+00800620-0080063f : /soc/watchdog@00800620
+10000000-17ffffff : pcie0 mem space
+  10000000-11ffffff : 0000:00:00.0
+20000000-27ffffff : pcie1 mem space
+40000000-4fffffff : System RAM
+  40008000-40615d0f : Kernel code
+  4064e000-4088afe7 : Kernel data
+94100034-9410003f : /soc/temp@94100034
+94404000-94404fff : /soc/serial@0x94404000
+94405000-94405fff : /soc/serial@0x94405000
+94406000-94406fff : spifc_reg
+9a102000-9a10203f : /soc/i2c@9a102000
+9a105000-9a105fff : /soc/ssp@9a105000
+__MK__
+/ # 
+===CMD ls -l /dev/mem /dev/kmsg 2>&1; ls -l /proc/kcore 2>&1; cat /proc/sys/kernel/kptr_restrict===
+ls -l /dev/mem /dev/kmsg 2>&1; ls -l /proc/kcore 2>&1; cat /proc/sys/kernel/
+kptr_restrict; echo __M''K__
+ls: /dev/kmsg: No such file or directory
+crw-r--r--    1 root     root        1,   1 Aug 20  2024 /dev/mem
+ls: /proc/kcore: No such file or directory
+0
+__MK__
+/ # 
+===CMD cat /proc/config.gz 2>/dev/null | gzip -dc | grep -E 'CONFIG_(STRICT_DEVMEM|DEVMEM|KALLSYMS|PROC_KCORE|CRYPTO_ECB|CRYPTO_AES|CRYPTO_CBC|CRYPTO_XTS|CRYPTO_CTR|MTD_NAND_ZTE|MTD_NAND_DENALI|IO_STRICT_DEVMEM)'===
+cat /proc/config.gz 2>/dev/null | gzip -dc | grep -E 'CONFIG_(STRICT_DEVMEM|
+DEVMEM|KALLSYMS|PROC_KCORE|CRYPTO_ECB|CRYPTO_AES|CRYPTO_CBC|CRYPTO_XTS|CRYPTO_CT
+R|MTD_NAND_ZTE|MTD_NAND_DENALI|IO_STRICT_DEVMEM)'; echo __M''K__
+CONFIG_KALLSYMS=y
+CONFIG_KALLSYMS_ALL=y
+# CONFIG_MTD_NAND_DENALI is not set
+CONFIG_MTD_NAND_ZTE_DENALI=y
+CONFIG_MTD_NAND_ZTE_SPIFC=y
+CONFIG_MTD_NAND_DENALI_DT=y
+CONFIG_MTD_NAND_ZTE_SPIFC_DT=y
+CONFIG_DEVMEM=y
+# CONFIG_STRICT_DEVMEM is not set
+# CONFIG_CRYPTO_CBC is not set
+CONFIG_CRYPTO_CTR=y
+# CONFIG_CRYPTO_ECB is not set
+# CONFIG_CRYPTO_XTS is not set
+CONFIG_CRYPTO_AES=y
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -icE 'aes|decrypt|crypt'===
+cat /proc/kallsyms | grep -icE 'aes|decrypt|crypt'; echo __M''K__
+545
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE 'aes|decrypt' | sed -n '1,80p'===
+cat /proc/kallsyms | grep -iE 'aes|decrypt' | sed -n '1,80p'; echo __M''K__
+c0156a8c t cipher_decrypt_unaligned
+c01587ac t aead_null_givdecrypt
+c0159144 T skcipher_null_givdecrypt
+c01591c8 t no_givdecrypt
+c0159f80 t async_decrypt
+c016064c t crypto_rfc4309_decrypt
+c0160d4c t crypto_ccm_decrypt
+c0160f78 t crypto_ccm_decrypt_done
+c016164c T crypto_aes_expand_key
+c0161ac4 T crypto_aes_set_key
+c0161aec t aes_encrypt
+c0162d18 t aes_decrypt
+c0228064 T AES_set_encrypt_key
+c0228454 T AES_set_decrypt_key
+c02286f8 T AES_encrypt
+c0228c2c T AES_decrypt
+c05d1248 R __ksymtab_crypto_aes_expand_key
+c05d1250 R __ksymtab_crypto_aes_set_key
+c05dca7b r __kstrtab_crypto_aes_set_key
+c05dca8e r __kstrtab_crypto_aes_expand_key
+c06260a4 t aes_init
+c063daa8 t aes_fini
+c0647c64 t __initcall_aes_init6
+c067d6d0 d aes_alg
+bf38ed70 t mtlk_core_crypto_decrypt     [mtlk]
+bf2824ac t ieee80211_aes_cmac_key_setup [mac80211]
+bf272784 t ieee80211_crypto_aes_cmac_encrypt    [mac80211]
+bf2711d0 t aead_decrypt [mac80211]
+bf272cfc t ieee80211_crypto_aes_gmac_encrypt    [mac80211]
+bf282738 t ieee80211_aes_gmac_key_free  [mac80211]
+bf282398 t ieee80211_aes_cmac   [mac80211]
+bf2824f4 t ieee80211_aes_gmac   [mac80211]
+bf2826c0 t ieee80211_aes_gmac_key_setup [mac80211]
+bf271ec8 t ieee80211_crypto_ccmp_decrypt        [mac80211]
+bf2824ec t ieee80211_aes_cmac_key_free  [mac80211]
+bf272ea0 t ieee80211_crypto_aes_gmac_decrypt    [mac80211]
+bf28242c t ieee80211_aes_cmac_256       [mac80211]
+bf272a3c t ieee80211_crypto_aes_cmac_decrypt    [mac80211]
+bf270cf0 t ieee80211_wep_decrypt_data   [mac80211]
+bf270d90 t ieee80211_crypto_wep_decrypt [mac80211]
+bf2730fc t ieee80211_crypto_hw_decrypt  [mac80211]
+bf27245c t ieee80211_crypto_gcmp_decrypt        [mac80211]
+bf271b40 t ieee80211_crypto_tkip_decrypt        [mac80211]
+bf282154 t ieee80211_tkip_decrypt_data  [mac80211]
+bf2728e0 t ieee80211_crypto_aes_cmac_256_encrypt        [mac80211]
+bf272b9c t ieee80211_crypto_aes_cmac_256_decrypt        [mac80211]
+__MK__
+/ # 
+===CMD cat /proc/kallsyms | grep -iE 'nand|mtd' | sed -n '1,60p'===
+cat /proc/kallsyms | grep -iE 'nand|mtd' | sed -n '1,60p'; echo __M''K__
+c000c4e0 T get_ft_nand_partitions
+c0145974 T jffs2_check_nand_cleanmarker
+c0145a6c T jffs2_write_nand_cleanmarker
+c0145b5c T jffs2_write_nand_badblock
+c0145bc4 T jffs2_nand_flash_setup
+c0145cd8 T jffs2_nand_flash_cleanup
+c0221ee0 t mtd_cls_suspend
+c0221f04 t mtd_cls_resume
+c0221f34 t mtd_reboot_notifier
+c0221f50 T mtd_point
+c0221ff8 T mtd_get_unmapped_area
+c022205c T mtd_write
+c02220f8 T mtd_panic_write
+c022219c T mtd_get_fact_prot_info
+c02221d0 T mtd_read_fact_prot_reg
+c0222214 T mtd_get_user_prot_info
+c0222248 T mtd_read_user_prot_reg
+c022228c T mtd_write_user_prot_reg
+c0222300 T mtd_lock_user_prot_reg
+c022232c T mtd_lock
+c02223a0 T mtd_unlock
+c0222414 T mtd_is_locked
+c0222488 T mtd_block_isreserved
+c02224d0 T mtd_block_isbad
+c0222518 T mtd_block_markbad
+c0222578 T mtd_writev
+c022266c T __mtd_next_device
+c0222690 T mtd_read_oob
+c02226fc T register_mtd_user
+c02227a0 t mtd_release
+c02227c0 t mtd_bitflip_threshold_store
+c02227f8 t mtd_bitflip_threshold_show
+c0222814 t mtd_bbtblocks_show
+c0222830 t mtd_badblocks_show
+c022284c t mtd_ecc_stats_errors_show
+c0222868 t mtd_ecc_stats_corrected_show
+c0222884 t mtd_ecc_step_size_show
+c02228a0 t mtd_ecc_strength_show
+c02228bc t mtd_name_show
+c02228d8 t mtd_numeraseregions_show
+c02228f4 t mtd_oobsize_show
+c0222910 t mtd_subpagesize_show
+c022293c t mtd_writesize_show
+c0222958 t mtd_erasesize_show
+c0222974 t mtd_size_show
+c02229a4 t mtd_flags_show
+c02229c0 t mtd_type_show
+c02229f4 T unregister_mtd_user
+c0222a9c T __get_mtd_device
+c0222afc T get_mtd_device
+c0222c14 T get_mtd_device_nm
+c0222cb8 T mtd_kmalloc_up_to
+c0222d38 t mtd_proc_open
+c0222d4c t mtd_proc_show
+c0222df8 T mtd_unpoint
+c0222e78 T mtd_read
+c0222f24 T __put_mtd_device
+c0222f60 T put_mtd_device
+c0222f8c T mtd_erase
+c0223010 T add_mtd_device
+__MK__
+/ # 
+===CMD ls /sys/module | tr '\n' ' '; echo===
+ls /sys/module | tr '\n' ' '; echo; echo __M''K__
+8021q block bridge bspdriver cfg80211 ch compat firmware_class hid idmfdb ip6_tunnel ipv6 kernel libata mac80211 mmcblk mtlk mtlkroot nf_conntrack nf_conntrack_ftp nf_conntrack_h323 nf_conntrack_ipv4 nf_conntrack_irc nf_conntrack_sip nf_conntrack_tftp ntfs patch plat_zxylzb_9128S printk rcupdate rcutree rng_core sch_htb scsi_mod sg shellproc sit smsc911x spidev spurious switch sysrq tcp_cubic tm ubi workqueue xt_layer7 xz_dec zx_denali_nand zx_ponreg 
+__MK__
+/ # 
+===CMD cat /proc/partitions===
+cat /proc/partitions; echo __M''K__
+major minor  #blocks  name
+
+  31        0     131072 mtdblock0
+  31        1       1024 mtdblock1
+  31        2       1024 mtdblock2
+  31        3       1024 mtdblock3
+  31        4       2048 mtdblock4
+  31        5       2048 mtdblock5
+  31        6       3456 mtdblock6
+  31        7       3456 mtdblock7
+  31        8      16640 mtdblock8
+  31        9       5120 mtdblock9
+  31       10       1024 mtdblock10
+  31       11       2048 mtdblock11
+__MK__
+/ # 

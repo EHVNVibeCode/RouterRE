@@ -1,0 +1,68 @@
+local boot.sh: 915 bytes sha256=8a7263eae6cbf7cf06e67071c371424a47a4f54dcac88a64d70950bdddae8334
+
+== mount /usercfg ==
+mount | grep -E 'usercfg|mtd4'; df | grep -E 'usercfg|mtd4'; echo __M''K__
+/dev/mtdblock4 on /usercfg type jffs2 (rw,relatime)
+/dev/mtdblock4            2048       436      1612  21% /usercfg
+
+
+== current /usercfg ==
+ls -la /usercfg; echo __M''K__
+drwxr-xr-x    3 root     root             0 Jan  1 00:00 .
+drwxr-xr-x   23 root     root             0 Jan  1 00:00 ..
+-rw-r--r--    1 root     root             0 Jan  1 00:00 SecLog
+-rw-r--r--    1 root     root         15960 Jan  1 00:19 db_backup_cfg.xml
+-rw-r--r--    1 root     root         15960 Jan  1 00:19 db_user_cfg.xml
+-rw-r--r--    1 root     root           248 Jan  1 00:00 diagnose_info.bin
+-rwxr-xr-x    1 root     root             0 Jan  1 00:00 env_parm.bin
+-rw-r--r--    1 root     root            28 Jan  1 00:00 ftest_result
+-rw-r--r--    1 root     root             0 Jan  1 00:00 log
+-rw-r--r--    1 root     root            10 Jan  1 00:00 logconf
+
+
+== write test ==
+touch /usercfg/.wtest; echo TOUCH=$?; rm -f /usercfg/.wtest; echo RM=$?; ech
+o __M''K__
+TOUCH=0
+RM=0
+
+
+== pushed 3 chunks to /usercfg/boot.sh ==
+ls -l /usercfg/boot.sh; cat /usercfg/boot.sh; echo __M''K__
+-rw-r--r--    1 root     root           915 Jan  1 00:26 /usercfg/boot.sh
+#!/bin/sh
+# /usercfg/boot.sh
+# Hook chay MOT LAN luc boot, duoc goi tu /etc/inittab:
+#     ::once:/bin/sh /usercfg/boot.sh
+# Dat file nay tai /usercfg/boot.sh (mtd4, phan vung ghi duoc).
+# Khong can quyen thuc thi: init goi qua /bin/sh.
+
+LOG=/usercfg/boot.log
+
+{
+    echo "=== boot hook $(date) ==="
+    echo "uptime: $(cat /proc/uptime)"
+    echo "id: $(id)"
+    echo "--- mount ---"
+    mount
+} >> "$LOG" 2>&1
+
+# ---------------------------------------------------------------------------
+# Vi du: bat telnetd
+# ---------------------------------------------------------------------------
+# /sbin/telnetd -l /bin/sh -p 23 >> "$LOG" 2>&1
+
+# ---------------------------------------------------------------------------
+# Vi du: chay script rieng tren /usercfg
+# ---------------------------------------------------------------------------
+# [ -f /usercfg/extra.sh ] && /bin/sh /usercfg/extra.sh >> "$LOG" 2>&1
+
+exit 0
+
+rm -f /usercfg/boot.log; echo RM_LOG=$?; ls -l /usercfg/boot.log 2>&1; echo 
+__M''K__
+RM_LOG=0
+ls: /usercfg/boot.log: No such file or directory
+
+
+remote bytes=915 match_local=True

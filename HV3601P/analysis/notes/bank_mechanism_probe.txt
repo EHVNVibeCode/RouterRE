@@ -1,0 +1,62 @@
+== mtd1 @0xC0000 (env) tren thiet bi ==
+  read=768  identical_to_dump=False
+  first diff @0xc0000 now=36 dump=17
+    6ýTbaudrate=115200
+    bootcmd=setenv bootargs console=$(console) root=/dev/mtdblock8 ro rootfstype=jffs2  mem=$(memsize);
+    bootdelay=3
+    bootfile=uboot.bin
+    bootloaderfile=bootloader.bin
+    console=ttyAMA0,115200n8
+    ethact=eth0
+    ethaddr=00:41:71:00:00:50
+    fullfile=upgrade.bin
+    gatewayip=192.168.1.1
+    hostname=unknown
+    ipaddr=192.168.1.1
+    linuzfile=vmlinuz.bin
+    loadaddr=0x42000000
+    memsize=256M
+    netmask=255.255.255.0
+    netretry=5
+    serverip=192.168.1.100
+    stderr=serial
+    stdin=serial
+    stdout=serial
+    versioninfo=U-Boot V1.0.0 20240402171333 0x2500000 0x1 0xaf 0x00
+
+== mtd2 @0 (tag) tren thiet bi ==
+  read=704  identical_to_dump=True
+  diff bytes: 0 []
+
+== bank A block129 @mtd0 0x1A80000 ==
+  head  : ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  expect: a0 a3 bb 11 0e 85 ef ea 3e d7 04 dc da 2e f8 f0 11 0b dc 7d af 16 1e aa 43 6c 22 ff 19 66 6c 2c 8e 33 82 00 3d 8e 78 88 d5 7f 49 a9 dc 8d 40 10 ec b9 06 f3 c6 5a 28 4a b2 37 92 39 ed 64 30 3f
+  head match : False
+  tail match : False
+
+== AES model bank B: mtd0 @0x2860000 vs mtd8 @0 ==
+  plain mtd8 : 85 19 01 e0 30 00 00 00 78 be 3e fa 01 00 00 00 00 00 00 00 02 00 00 00 3d 50 c4 66 08 04 00 00 be 54 f7 ea 59 8a db 64 43 75 49 6e 66 6f 72 6d 85 19 02 e0 44 00 00 00 1d fb f7 98 02 00 00 00
+  cipher mtd0: ce 9b 01 0c 40 1f 1d 3f cd c6 b9 fa 65 15 26 b5 d6 f8 70 98 40 fc 20 dc 6f 24 d8 e2 01 ba 54 75 10 b8 f4 b2 5f 78 fb 60 10 23 e7 37 96 96 f1 ab 9c f5 27 6b c8 7a a9 c6 f9 22 5e f4 74 d4 87 f6
+  AES(plain) : ce 9b 01 0c 40 1f 1d 3f cd c6 b9 fa 65 15 26 b5 d6 f8 70 98 40 fc 20 dc 6f 24 d8 e2 01 ba 54 75 10 b8 f4 b2 5f 78 fb 60 10 23 e7 37 96 96 f1 ab 9c f5 27 6b c8 7a a9 c6 f9 22 5e f4 74 d4 87 f6
+  cipher == AES(plain): True
+
+== so sanh bank B (mtd8 hien tai) voi bank A goc (mtd8_rootfs.bin) ==
+  @0x00000000 SAME  85 19 01 e0 30 00 00 00 78 be 3e fa 01 00 00 00 00 00 00 00 02 00 00 00 3d 50 c4 66 08 04 00 00
+  @0x00000200 SAME  44 00 00 00 1d fb f7 98 06 00 00 00 01 00 00 00 ed 41 00 00 00 00 00 00 00 00 00 00 3e 50 c4 66
+  @0x00001000 SAME  ab 26 93 45 80 31 95 13 74 36 b3 99 fc 77 68 b1 8b 89 74 51 18 79 bd 98 c9 9b 29 6a c8 6a 79 51
+  @0x00010000 SAME  7f 0d ef 9a 72 b9 b7 c4 f9 4c 88 7f 78 57 f6 59 e4 b1 93 b8 16 c0 d3 d1 45 1f 79 29 35 a8 e3 23
+  @0x00100000 SAME  85 19 02 e0 a1 04 00 00 cb e2 5f 7e 29 00 00 00 d8 00 00 00 ed 81 00 00 00 00 00 00 10 dd 2b 00
+  @0x004850d4 SAME  85 19 02 e0 9b 00 00 00 d2 52 c0 e6 eb 01 00 00 01 00 00 00 ed 81 00 00 00 00 00 00 57 00 00 00
+  @0x00500000 SAME  85 19 02 e0 74 05 00 00 57 c1 17 6e 40 02 00 00 03 00 00 00 ed 81 00 00 00 00 00 00 e0 4c 00 00
+  @0x00800000 SAME  85 19 02 e0 dc 03 00 00 0f 8c 45 e2 1b 05 00 00 0b 00 00 00 a4 81 00 00 00 00 00 00 74 a9 1c 00
+  @0x00a00000 SAME  85 19 02 e0 10 02 00 00 86 b7 1c df 2f 05 00 00 57 00 00 00 ed 81 00 00 00 00 00 00 56 d5 14 00
+  @0x00f00000 SAME  85 19 02 e0 f1 03 00 00 ec fb 1d b0 b8 05 00 00 de 00 00 00 ed 81 00 00 00 00 00 00 ed 63 1b 00
+  @0x01000000 SAME  85 19 02 e0 b5 00 00 00 df 8a 2d a6 cb 05 00 00 ab 00 00 00 ed 81 00 00 00 00 00 00 ea f3 12 00
+  @0x01020000 SAME  85 19 02 e0 3a 03 00 00 eb 92 51 11 cb 05 00 00 ef 00 00 00 ed 81 00 00 00 00 00 00 ea f3 12 00
+  @0x0103c308 SAME  ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  @0x0103fff0 SAME  ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+
+== inittab node bank B @0x4850d4 ==
+  now   : 85 19 02 e0 9b 00 00 00 d2 52 c0 e6 eb 01 00 00 01 00 00 00 ed 81 00 00 00 00 00 00 57 00 00 00 3d 50 c4 66 3d 50 c4 66 3d 50 c4 66 00 00 00 00 57 00 00 00 57 00 00 00 00 00 00 00 a3 7f 45 ed
+  orig  : 85 19 02 e0 9b 00 00 00 d2 52 c0 e6 eb 01 00 00 01 00 00 00 ed 81 00 00 00 00 00 00 57 00 00 00 3d 50 c4 66 3d 50 c4 66 3d 50 c4 66 00 00 00 00 57 00 00 00 57 00 00 00 00 00 00 00 a3 7f 45 ed
+  match : True

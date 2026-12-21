@@ -1,0 +1,6 @@
+[submodule "vG-421WD/unlock-421wd"]
+	path = vG-421WD/unlock-421wd
+	url = https://github.com/EHVNArchive/unlock-421wd.git
+[submodule "zte-config-utility-viettel"]
+	path = zte-config-utility-viettel
+	url = https://github.com/ElectroHeavenVN/zte-config-utility-viettel.git
