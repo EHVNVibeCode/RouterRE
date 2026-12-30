@@ -1,6 +1,6 @@
 # vG-421WD — cấu trúc thư mục
 
-Cập nhật: 2026-12-21
+Cập nhật: 2026-12-30
 
 Thiết bị: `192.168.2.254` (telnet `admin` / `<telnet-password>`). `/data` trên ONT này
 tương đương `/usercfg` trên HV3601P: hook `/data/boot.sh` chạy mọi feature trong
@@ -19,6 +19,13 @@ mà không vá firmware, không ghi bootloader/kernel/rootfs, **không đụng b
 
 Module `mtdadd.ko` (tên `mtdadd9`) tự load qua `/data/features/30_storage/apply.sh`.
 Chi tiết: `analysis/FREE_SPACE_ANALYSIS.md` (mục 5), `kernel-module/README.md`.
+
+**TR-069/CWMP đã tắt (2026-12-30).** Feature `45_disable_tr69` đặt
+`Cwmp_Entry Tr069Enable=0` qua `tcapi` và bind-mount `/dev/null` đè lên
+`/userfs/bin/tr69`, chặn `checkTR69Process` trong `libcentral_ctrl_svc.so` tự
+respawn tiến trình (~10 giây/lần). Không cần reboot; feature tự chạy lại mỗi lần
+boot qua `/data/boot.sh`. Rollback: `umount /userfs/bin/tr69`, đặt lại
+`Tr069Enable=1` (`tcapi set/commit/save`), rồi chạy `/userfs/bin/tr69 &`.
 
 ## Cây thư mục
 
@@ -50,7 +57,8 @@ Z:\VMShare\Router\vG-421WD\
 │  ├─ 20_lan_network\
 │  ├─ 35_time_sync\
 │  ├─ 40_datanro\
-│  └─ 40_discord_bot\
+│  ├─ 40_discord_bot\
+│  └─ 45_disable_tr69\        >>> tắt TR-069/CWMP (bind /dev/null + Tr069Enable=0)
 ├─ hook\                      Bộ hook legacy, được serve tại http://...:8000/hook
 │  └─ boot_delegate.sh, boot.sh, common.sh, modules\
 ├─ kernel-module\             Nguồn + build + deploy module mtdadd.ko
