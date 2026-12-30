@@ -11,18 +11,15 @@ mkdir -p "$BASE"
 CUR=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
 PREV=""
 [ -f "$BASE/boot_id" ] && PREV=$(cat "$BASE/boot_id" 2>/dev/null)
-UP_LAST=""
-[ -f "$BASE/uptime_last.txt" ] && UP_LAST=$(cat "$BASE/uptime_last.txt" 2>/dev/null)
 
 if [ -n "$PREV" ] && [ "$PREV" != "$CUR" ]; then
-    # boot truoc ket thuc khong sach (sap nguon / panic): ghi lai moc cuoi cung
-    printf '%s CRASH? prev_boot=%s uptime_cuoi=%s\n' "$(date '+%F %T')" "$PREV" "$UP_LAST" >> "$BASE/crash_events.txt"
-    log "crashlog: phat hien boot truoc ket thuc bat thuong ($PREV, uptime $UP_LAST)"
-    # giu lai ban cuoi cua health truoc khi daemon moi ghi tiep
-    [ -f "$BASE/health.log" ] && cp "$BASE/health.log" "$BASE/health_prev_crash.log"
-    [ -f "$BASE/kmsg.txt" ] && cp "$BASE/kmsg.txt" "$BASE/kmsg_prev_crash.txt"
+    # boot truoc ket thuc khong sach (sap mem / rut dien): luu lai log cu
+    cp "$BASE/health.log" "$BASE/health_prev_crash.log" 2>/dev/null
+    printf '%s CRASH prev_boot=%s uptime_cuoi=%s\n' "$(date '+%F %T')" "$PREV" "$(cat "$BASE/uptime_last.txt" 2>/dev/null)" >> "$BASE/crash_events.txt"
+    log "crashlog: boot truoc ket thuc bat thuong ($PREV, uptime $(cat "$BASE/uptime_last.txt" 2>/dev/null))"
 fi
 echo "$CUR" > "$BASE/boot_id"
+: > "$BASE/health.log"
 printf '%s boot id=%s uptime=%s\n' "$(date '+%F %T')" "$CUR" "$(cat /proc/uptime)" >> "$BASE/boot_history.txt"
 awk '{a[NR%201]=$0} END{for(i=NR-200;i<=NR;i++) if(i>0) print a[i%201]}' "$BASE/boot_history.txt" > "$BASE/boot_history.t" && mv "$BASE/boot_history.t" "$BASE/boot_history.txt"
 

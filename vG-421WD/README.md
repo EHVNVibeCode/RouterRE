@@ -27,6 +27,17 @@ respawn tiến trình (~10 giây/lần). Không cần reboot; feature tự chạ
 boot qua `/data/boot.sh`. Rollback: `umount /userfs/bin/tr69`, đặt lại
 `Tr069Enable=1` (`tcapi set/commit/save`), rồi chạy `/userfs/bin/tr69 &`.
 
+**Đã tắt dịch vụ không dùng (2026-12-30).** Feature `50_trim_unused` tắt
+`tcpdump` DNS, nhóm PON/OMCI (`omci`, `ponmgr`, `check_status.sh`) và nhóm
+Wi-Fi/Mesh (`svchost` wlan.svc/mesh.svc) do cổng quang và Wi-Fi đã hỏng; giữ
+nguyên `ehvnbot`, cron DataNRO, LAN/WAN, DNS/DHCP, web UI, telnet. Các
+binary/script/module (kể cả `mt7615_ap.ko`) bị bind-mount `/dev/null` để không
+thể nạp lại, kèm keeper loop kiểm tra mỗi 10s/60s; giải phóng ~17–20 MB RSS.
+**Không `rmmod mt7615_ap`**: đã thử và gây kernel panic (`Oops`, `SWREBOOT_BY_PANIC`)
+làm router tự khởi động lại. Keeper ghi PID thật bằng `$!` (không dùng `$$`
+trong subshell) nên rollback chỉ cần `kill $(cat /var/run/trim_unused.pid)`.
+Rollback chi tiết: xem comment đầu file `features/50_trim_unused/apply.sh`.
+
 ## Cây thư mục
 
 ```
@@ -58,7 +69,8 @@ Z:\VMShare\Router\vG-421WD\
 │  ├─ 35_time_sync\
 │  ├─ 40_datanro\
 │  ├─ 40_discord_bot\
-│  └─ 45_disable_tr69\        >>> tắt TR-069/CWMP (bind /dev/null + Tr069Enable=0)
+│  ├─ 45_disable_tr69\        >>> tắt TR-069/CWMP (bind /dev/null + Tr069Enable=0)
+│  └─ 50_trim_unused\         >>> tắt tcpdump DNS, PON/OMCI, Wi-Fi/Mesh không dùng
 ├─ hook\                      Bộ hook legacy, được serve tại http://...:8000/hook
 │  └─ boot_delegate.sh, boot.sh, common.sh, modules\
 ├─ kernel-module\             Nguồn + build + deploy module mtdadd.ko
