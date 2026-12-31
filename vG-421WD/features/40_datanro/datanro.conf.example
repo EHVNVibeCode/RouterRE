@@ -1,0 +1,16 @@
+# Template for /data/datanro.conf (deploy on router, chmod 600).
+# Kept outside /data/features/40_datanro so secrets never enter git.
+# run.sh sources this file; override its path with DATANRO_CONF.
+
+ENC_KEY='<encryption-passphrase>'
+GITHUB_TOKEN='<github-token-with-release-write-access>'
+
+# Optional overrides (defaults shown; usually no need to change)
+REPO='ElectroHeavenVN/DataNRO'
+CLIENT_TAG='datanro-headless-client'
+DATA_TAG='data'
+ICON_PARTS=4
+DISPATCH_EVENT='deploy-pages'
+
+# Alternative to GITHUB_TOKEN: plain token file (chmod 600), read if GITHUB_TOKEN is empty
+TOKEN_FILE='/data/datanro.token'

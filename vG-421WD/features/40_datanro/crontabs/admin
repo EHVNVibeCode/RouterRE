@@ -1,0 +1,2 @@
+0 6,14,22 * * * /bin/sh /data/features/40_datanro/run.sh
+* * * * * /bin/sh /data/hook/modules/ehvnbot/watchdog.sh
