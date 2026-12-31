@@ -98,4 +98,5 @@ desktop.ini
 *.private
 secrets.*
 
+CREDS.md
 vG-421WD/features/40_datanro/*

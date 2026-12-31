@@ -13,7 +13,7 @@ Không dùng chung payload của `Router_final_HV3601P` (đó là bản P4, CRC 
 | `globalenv_register.lua` | 13.030 B | **13.073 B** → `payload/globalenv_register_p3_patched.lua` |
 | 50_wlansync | lưu/khôi phục `sync.conf` | **mặc định TẮT**, bỏ `sync.conf` |
 | 60_repeater_bridge | bridge thuần (bật) | **TẮT** (`apply.sh.off`) — gây lỗi phân chia IP |
-| 65_wisp | không có | **WiFi upstream → WAN, DHCP riêng 192.168.2.x** |
+| 70_wisp | không có | **WiFi upstream → WAN, DHCP riêng 192.168.2.x** |
 
 ## Nội dung
 
@@ -25,7 +25,7 @@ payload/
   globalenv_register_p3_orig.lua   Lua gốc P3
   mtd11_patch_p3.elf               ELF mở rộng other 2MB -> 44MB
   config_admin_admin.bin           config type 0: web + telnet admin/admin
-usercfg/                           cây /usercfg đầy đủ (8 feature: 20_, 50_, 60_ tắt, 65_wisp)
+usercfg/                           cây /usercfg đầy đủ (8 feature: 10_..80_, 60_ tắt; 70_wisp, 80_cloudflared)
 tools/                             script sinh/triển khai (p3_*.py, tftp_server.py, make_mtd11_patch.py)
 MANIFEST.sha256                    sha256 toàn bộ file
 ```
@@ -40,7 +40,7 @@ MANIFEST.sha256                    sha256 toàn bộ file
    nếu nhảy sang `0x02500000` → khôi phục ngay (xem mục Rollback).
 6. Feature `20_workmode` sẽ copy Lua P3 từ `usercfg/` → bind mount → restart httpd.
 7. cloudflared: build `GOOS=linux GOARCH=arm GOARM=5 CGO_ENABLED=0` (bản mới nhất),
-   nén UPX, đặt `/mnt/other/cloudflared.upx` (feature `70_` tự chạy).
+   nén UPX, đặt `/mnt/other/cloudflared.upx` (feature `80_` tự chạy).
 
 ## Cấu hình mạng hiện tại (WISP)
 
@@ -57,13 +57,13 @@ mạng riêng `192.168.2.0/24` do chính router phát DHCP:
   `192.168.2.253`.
 - NAT `MASQUERADE 192.168.2.0/24 -> apcli0`, `ip_forward=1`;
   dnsmasq upstream `192.168.1.1` + `8.8.8.8`.
-- Đổi thông số tại `usercfg/features/65_wisp/wisp.conf` (không sửa script).
+- Đổi thông số tại `usercfg/features/70_wisp/wisp.conf` (không sửa script).
 - Script: `tools/p3_setup_wisp.py` (set STAProfile), `p3_wisp_apply.py`
   (áp live), `p3_push_wisp.py` (đẩy feature), `p3_wisp_verify.py`.
 
 ### cloudflared
 
-Token tunnel được lưu trong `usercfg/features/70_cloudflared/apply.sh`
+Token tunnel được lưu trong `usercfg/features/80_cloudflared/apply.sh`
 (**không in ra log**). `apply.sh` ghi nameserver vào `/var/tmp/default_resolv.conf`
 (bắt buộc vì `/etc/resolv.conf` là symlink tới file này trên tmpfs) rồi chạy
 `cloudflared.upx tunnel --protocol http2 ... run`. Dùng `setsid` khi khởi động

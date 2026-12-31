@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Day feature 65_wisp len router qua HTTP va kiem tra cu phap."""
+"""Day feature 70_wisp len router qua HTTP va kiem tra cu phap."""
 import os
 import sys
 
@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)),
 from tnclient import login, run  # noqa: E402
 
 FILES = ['common.sh', 'apply.sh', 'watchdog.sh', 'wisp.conf']
-DEST = '/usercfg/features/65_wisp'
+DEST = '/usercfg/features/70_wisp'
 URL = 'http://192.168.2.1:18080'
 
 

@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)),
                                 'Router_final_HV3601P', 'tools'))
 from tnclient import login, run  # noqa: E402
 
-DEST = '/usercfg/features/70_cloudflared/apply.sh'
+DEST = '/usercfg/features/80_cloudflared/apply.sh'
 URL = 'http://192.168.2.1:18080/apply.sh'
 
 
@@ -20,7 +20,7 @@ def main():
     try:
         # 1) kill stale apply.sh loop (con dung token cu)
         cmd = ('for p in /proc/[0-9]*; do c=$(tr "\\0" " " < $p/cmdline 2>/dev/null); '
-               'case "$c" in *70_cloudflared/apply.sh*) kill ${p##*/} 2>/dev/null '
+               'case "$c" in *80_cloudflared/apply.sh*) kill ${p##*/} 2>/dev/null '
                '&& echo KILLED=${p##*/};; esac; done')
         print(run(t, cmd).decode('latin1', 'replace'))
 

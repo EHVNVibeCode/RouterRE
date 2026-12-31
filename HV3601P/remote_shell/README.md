@@ -31,7 +31,7 @@ tunnel bọc TLS. Access policy là lớp xác thực duy nhất — sai cấu h
 
 | Thành phần | Trạng thái |
 |---|---|
-| `cloudflared` | `/mnt/other/cloudflared.upx`, tự start bởi `/usercfg/features/70_cloudflared/apply.sh` (đã có token + CA bundle trong `/usercfg/features/70_cloudflared/cacert.pem`) |
+| `cloudflared` | `/mnt/other/cloudflared.upx`, tự start bởi `/usercfg/features/80_cloudflared/apply.sh` (đã có token + CA bundle trong `/usercfg/features/80_cloudflared/cacert.pem`) |
 | `telnetd` | `/bin/telnetd` của ZTE, do `cspd`/`cliagent` quản lý (`Startup_CLI_Telnet`, `PROCESSTELNETD`), đọc row DB `TelnetCfg` (`TS_Enable=1`, `TS_Port=23`, `Lan_Enable=1`, `Wan_Enable=0`, `ProcType=0`, `Max_Con_Num=5`) |
 | Socket | `telnetd` listen `0.0.0.0:23` → `127.0.0.1:23` dùng được (đã xác nhận trong `analysis/notes/key_symbol.txt`) |
 | PTY | CLI của ZTE chạy trên PTY (`CLIFileDirectToPty`, `open pty(pts)`); kernel có `pty_init` + `init_devpts_fs` |
@@ -66,7 +66,7 @@ Kỳ vọng: `date` đúng năm, `curl` trả `HTTP/1.1 200` (hoặc `HTTP/2 200
 cloudflared + telnetd, `/proc/net/tcp` có ít nhất 1 dòng `:0017` trạng thái `0A`
 (LISTEN).
 
-Nếu clock sai (1970) → tunnel sẽ không kết nối được; `70_cloudflared/apply.sh`
+Nếu clock sai (1970) → tunnel sẽ không kết nối được; `80_cloudflared/apply.sh`
 đã có vòng lấy giờ từ header `Date:` của `https://www.google.com` bằng `curl`
 (có sẵn `/bin/curl` trên rootfs). Chờ tối đa ~5 phút sau boot rồi kiểm tra lại.
 
@@ -74,7 +74,7 @@ Nếu clock sai (1970) → tunnel sẽ không kết nối được; `70_cloudfla
 
 ## 2. Bước 0 — cấu hình dashboard Cloudflare (Zero Trust)
 
-Điều kiện: tunnel hiện tại là **named tunnel** (token nhúng trong `70_cloudflared`
+Điều kiện: tunnel hiện tại là **named tunnel** (token nhúng trong `80_cloudflared`
 ứng với tunnel ID `4587997c-…`), nên cần một domain đã add vào Cloudflare. Quick
 tunnel (`trycloudflare.com`) chỉ hỗ trợ HTTP/WebSocket, **không** dùng cho TCP.
 
@@ -179,7 +179,7 @@ tty
 * Khi bước 1 (SSH key-only) chạy ổn: tắt telnetd bằng
   `sendcmd 1 DB set TelnetCfg 0 TS_Enable 0` + `sendcmd 1 DB save` → bỏ hẳn
   đường plaintext, chỉ còn SSH qua tunnel.
-* Token tunnel hiện được nhúng trong `70_cloudflared/apply.sh` (và có cả comment
+* Token tunnel hiện được nhúng trong `80_cloudflared/apply.sh` (và có cả comment
   tài khoản admin cũ trong file). Nên chuyển token sang `/mnt/other/cf.token`
   và xoá comment trước khi chia sẻ kit.
 
@@ -189,7 +189,7 @@ tty
 
 | Hiện tượng | Nguyên nhân / xử lý |
 |---|---|
-| Tunnel `DOWN`, log `certificate signed by unknown authority` | Thiếu/sai `SSL_CERT_FILE`; kiểm tra `/usercfg/features/70_cloudflared/cacert.pem` |
+| Tunnel `DOWN`, log `certificate signed by unknown authority` | Thiếu/sai `SSL_CERT_FILE`; kiểm tra `/usercfg/features/80_cloudflared/cacert.pem` |
 | Tunnel `DOWN`, log `x509: certificate has expired` / `failed to verify` | Clock sai → chờ bước lấy giờ bằng `curl`, hoặc `date -u -s "YYYY-MM-DD hh:mm:ss"` |
 | `cloudflared access tcp` treo ở "Requesting new certificate" | Chưa login Access; mở URL in ra trong browser |
 | Tunnel HEALTHY nhưng telnet không vào | Sai service (`localhost:23` vs `127.0.0.1:23`), hoặc telnetd đã tắt (`TelnetCfg.TS_Enable=0`) |

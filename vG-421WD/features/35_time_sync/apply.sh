@@ -1,6 +1,6 @@
 #!/bin/sh
 # Boot feature 35_time_sync: sync system clock (UTC) via NTP,
-# falling back to HTTPS Date header (similar to HV3601P 70_cloudflared).
+# falling back to HTTPS Date header (similar to HV3601P 80_cloudflared).
 # Runs in background so it never blocks boot.
 
 NTPCLIENT=/userfs/bin/ntpclient

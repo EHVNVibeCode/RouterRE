@@ -82,10 +82,11 @@ cat /usercfg/boot.log       -> BEGIN/END rc=0 cho từng feature
 | `40_utf8ssid` | Bind-mount `common_lib.js` → cho phép **SSID UTF-8**. |
 | `50_wlansync` | Mặc định **TẮT** Wireless Configuration Sync mỗi lần vào repeater (không lưu trạng thái; cspd ép 1 thì ép về 0 trong 300s). |
 | `60_repeater_bridge` | **Đã tắt** (`apply.sh.off`) — bridge thuần làm mất DHCP riêng, gây lỗi phân chia IP. Giữ `mode.sh` cho `50_wlansync`. |
-| `65_wisp` | Cấu hình đang dùng: `apcli0` (WiFi 2.4GHz `VNPT CHI`) = WAN qua NAT, `br0` = LAN `192.168.2.0/24` do router phát DHCP. Đọc `features/65_wisp/wisp.conf` để đổi WANIP/gateway/DNS. |
+| `70_wisp` | Cấu hình đang dùng: `apcli0` (WiFi 2.4GHz `VNPT CHI`) = WAN qua NAT, `br0` = LAN `192.168.2.0/24` do router phát DHCP. Đọc `features/70_wisp/wisp.conf` để đổi WANIP/gateway/DNS. |
+| `80_cloudflared` | Cloudflare Tunnel (`cloudflared.upx` trong `/mnt/other`), tự chờ mạng + đồng bộ giờ rồi chạy tunnel. Token và `cacert.pem` nằm trong `features/80_cloudflared/`. |
 
 Chỉ **50_wlansync** phụ thuộc chế độ (chỉ áp khi `WanMode.ShowWorkMode` trỏ
-tới row `WorkMode="repeater"`). `65_wisp` chạy mọi lúc: chờ `apcli0` associate
+tới row `WorkMode="repeater"`). `70_wisp` chạy mọi lúc: chờ `apcli0` associate
 rồi tách khỏi `br0`, gán IP WAN, DEFAULT route, NAT, DNS; watchdog 15s tự sửa
 khi vendor ghi đè.
 
@@ -179,7 +180,8 @@ Router_final\
 │     ├─ 40_utf8ssid\     apply.sh + common_lib.js
 │     ├─ 50_wlansync\     apply.sh
 │     ├─ 60_repeater_bridge\ apply.sh.off + mode.sh + watchdog.sh
-│     └─ 65_wisp\         common.sh + apply.sh + watchdog.sh + wisp.conf
+│     ├─ 70_wisp\         common.sh + apply.sh + watchdog.sh + wisp.conf
+│     └─ 80_cloudflared\ apply.sh + cacert.pem
 └─ tools\
    ├─ flash_hook.py       cài hook boot + chép /usercfg (mặc định dry-run)
    ├─ push_usercfg.py     chỉ chép /usercfg (router đã có hook)

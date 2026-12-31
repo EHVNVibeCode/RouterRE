@@ -16,7 +16,7 @@ printf 'nameserver %s\nnameserver %s\n' \
         [ "$(date +%Y)" -lt 2026 ] && sleep 5
     done
 	cd /mnt/other
-	export SSL_CERT_FILE=/usercfg/features/70_cloudflared/cacert.pem
+	export SSL_CERT_FILE=/usercfg/features/80_cloudflared/cacert.pem
 	export TUNNEL_TOKEN=eyJhIjoiYTI2NjY5NWM4MDVjMzk3NzlmYmI2N2QzNzlhODhmOTAiLCJ0IjoiYTI3NmQ4NzctMjMyYi00NWJmLThmNzUtNWQ4N2Y2NzEyNDQ0IiwicyI6Ik5EZGpOMll6WkdNdFlqZGlNaTAwTXpneUxUaGhZV0V0T0dObU16VXdaV0ptWkRKaiJ9
 	exec ./cloudflared.upx tunnel --no-autoupdate --protocol http2 --log-directory /var/tmp/cflog --loglevel warn run
 ) </dev/null >/dev/null 2>&1 &

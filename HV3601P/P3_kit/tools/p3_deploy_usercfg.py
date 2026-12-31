@@ -20,7 +20,7 @@ def main():
         'chmod 755 /usercfg/boot.sh',
         'for f in /usercfg/features/*/apply.sh; do chmod 755 "$f"; done',
         'find /usercfg -type f',
-        'ls -l /usercfg/boot.sh /usercfg/features/70_cloudflared/apply.sh',
+        'ls -l /usercfg/boot.sh /usercfg/features/80_cloudflared/apply.sh',
     ]
     try:
         for c in cmds:

@@ -303,7 +303,7 @@ Cả 3 đều đặt sau **Cloudflare Access** (email OTP / service token) nên 
    rồi telnet vào. Xong bước này là đã có shell từ xa (tạm thời).
 2. **Bước 1**: build SSH server Go, đặt `/mnt/other/sshd` (hoặc `/usercfg/bin/`),
    key trong `/mnt/other/authorized_keys`, log `/var/tmp/sshd.log`.
-3. **Bước 2**: feature `70_cloudflared/apply.sh` + `71_sshd/apply.sh`:
+3. **Bước 2**: feature `80_cloudflared/apply.sh` + `71_sshd/apply.sh`:
    NTP → DNS → `mount -t devpts` → start sshd → start cloudflared; watchdog/retry.
 4. **Bước 3 (tuỳ chọn)**: thêm web terminal (cùng binary hoặc binary riêng) cho điện thoại.
 5. **Bước 4**: khoá bảo mật: iptables chặn 2222/7681 từ br0; kill switch

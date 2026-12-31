@@ -228,7 +228,7 @@ export SSL_CERT_FILE=/mnt/other/ca-certificates.crt
 /mnt/other/cloudflared-ctl.sh start
 ```
 
-Nếu muốn tự chạy khi boot, thêm một feature folder `/usercfg/features/70_cloudflared/apply.sh`
+Nếu muốn tự chạy khi boot, thêm một feature folder `/usercfg/features/80_cloudflared/apply.sh`
 gọi `cloudflared-ctl.sh start` (chỉ khi `/mnt/other/cf.token` tồn tại) — theo
 đúng cấu trúc `boot.sh` hiện tại. **Chưa đụng gì trên thiết bị.**
 

@@ -1,6 +1,6 @@
 #!/bin/sh
-# 65_wisp/apply.sh - chay mot lan luc boot, khoi dong watchdog.
-. /usercfg/features/65_wisp/common.sh
+# 70_wisp/apply.sh - chay mot lan luc boot, khoi dong watchdog.
+. /usercfg/features/70_wisp/common.sh
 
 PIDF=/var/tmp/wisp.wd.pid
 
@@ -18,7 +18,7 @@ wisp_net && wlog "apply OK (WAN=$WANIP gw=$GW LAN=$LANIP NAT=ON)" || wlog "ERR: 
 if [ -f "$PIDF" ] && kill -0 $(cat "$PIDF") 2>/dev/null; then
     wlog "watchdog da chay pid=$(cat $PIDF)"
 else
-    setsid /bin/sh /usercfg/features/65_wisp/watchdog.sh >/dev/null 2>&1 &
+    setsid /bin/sh /usercfg/features/70_wisp/watchdog.sh >/dev/null 2>&1 &
     echo $! > "$PIDF"
     wlog "watchdog bat dau pid=$!"
 fi

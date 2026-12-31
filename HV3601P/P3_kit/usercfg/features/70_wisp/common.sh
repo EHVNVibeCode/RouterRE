@@ -1,5 +1,5 @@
 #!/bin/sh
-# 65_wisp/common.sh - dung chung cho apply.sh va watchdog.sh
+# 70_wisp/common.sh - dung chung cho apply.sh va watchdog.sh
 # apcli0 (WiFi 2.4GHz) = WAN; br0 = LAN, DHCP server 192.168.2.x, NAT.
 
 LOG=/usercfg/boot.log

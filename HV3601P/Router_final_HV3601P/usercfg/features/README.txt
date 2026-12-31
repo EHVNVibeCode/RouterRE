@@ -17,7 +17,7 @@
                 [type bridge thuan, TAT DHCP server, apcli0 nam trong br0 -
                  chinh la nguyen nhan "loi phan chia IP". Khong dung cho cau
                  hinh hien tai. mode.sh VAN DUOC 50_wlansync dung.]
-65_wisp        : Cau hinh dang dung: WiFi lam WAN + DHCP rieng 192.168.2.x.
+70_wisp        : Cau hinh dang dung: WiFi lam WAN + DHCP rieng 192.168.2.x.
                  - STAProfile1 (card 1 / 2.4GHz / apcli0) = "VNPT CHI" /
                    <wifi-password>, Valid=1; STAIF.SyncEnable=0 (50_wlansync giu).
                  - apcli0 KHONG nam trong br0; la WAN, IP tinh 192.168.1.200/24
@@ -34,7 +34,7 @@
                    route / tat DHCP.
                  - Hien tai WanMode.ShowWorkMode=7 (repeater) de vendor giu
                    apcli0 len; phan routing do feature nay lam.
-70_cloudflared : cai/check cloudflared (binary /mnt/other/cloudflared.upx).
+80_cloudflared : cai/check cloudflared (binary /mnt/other/cloudflared.upx).
 
 Moi thu muc co apply.sh. /usercfg/boot.sh goi lan luot cac apply.sh
 theo thu tu ten thu muc, sau do restart httpd mot lan.
